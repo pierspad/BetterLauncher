@@ -9,6 +9,8 @@ import android.view.LayoutInflater
 import android.view.View
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.view.ContextThemeWrapper
+import app.olauncher.R
 import app.olauncher.data.Prefs
 
 /**
@@ -67,8 +69,10 @@ object FontHelper {
         val config = Configuration(inflater.context.resources.configuration).apply {
             fontScale = prefs.surfaceTextSizeScale(home)
         }
-        val configured = android.view.ContextThemeWrapper(inflater.context.createConfigurationContext(config), 0).apply {
-            theme.setTo(inflater.context.theme)
+        // Keep AppCompat's theme attached to the scaled resources. Copying a theme
+        // onto a framework wrapper with theme ID 0 loses AppCompat attributes on API 29.
+        val configured = ContextThemeWrapper(inflater.context, R.style.AppTheme).apply {
+            applyOverrideConfiguration(config)
         }
         val context = SurfaceContext(configured, prefs.surfaceFontFamily(home), inflater)
         return LayoutInflater.from(context)

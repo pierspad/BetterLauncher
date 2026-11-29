@@ -236,6 +236,14 @@ fun runFontAppearanceRegression(instrumentation: android.app.Instrumentation) {
             isolatedPrefs.fontsLinked = false
             FontHelper.reload(isolatedContext)
             val isolatedInflater = activity.layoutInflater.cloneInContext(isolatedContext)
+            for (home in listOf(true, false)) {
+                val surfaceInflater = FontHelper.surfaceInflater(isolatedInflater, home)
+                val background = android.util.TypedValue()
+                check(surfaceInflater.context.theme.resolveAttribute(
+                    androidx.appcompat.R.attr.selectableItemBackgroundBorderless, background, true,
+                ) && background.resourceId != 0) { "Scoped font context lost its AppCompat ripple theme" }
+                surfaceInflater.inflate(if (home) R.layout.fragment_home else R.layout.fragment_app_drawer, null)
+            }
             val homeView = FontHelper.surfaceInflater(isolatedInflater, home = true)
                 .inflate(R.layout.debug_font_textview, null) as TextView
             val drawerView = FontHelper.surfaceInflater(isolatedInflater, home = false)

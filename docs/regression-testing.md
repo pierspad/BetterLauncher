@@ -35,3 +35,23 @@ API 29; also run on the connected phone for manufacturer-specific behavior.
 For a bug fix, add the smallest behavior check that fails without the fix. Avoid
 asserting incidental layout details or duplicating implementation logic. Keep
 real-device smoke checks for platform behavior that the emulator cannot verify.
+
+## Local release preflight
+
+Before pushing a release, run the same checks on an Android 10 emulator. Testing
+only a newer Android version or a phone can miss compatibility regressions.
+Create an isolated AVD once with Android SDK command-line tools:
+
+```sh
+sdkmanager 'system-images;android-29;default;x86_64'
+echo no | avdmanager create avd -n BetterLauncher_CI_API_29 -k 'system-images;android-29;default;x86_64'
+emulator -avd BetterLauncher_CI_API_29 -port 5580 -no-snapshot
+# Once Android has finished booting:
+ANDROID_SERIAL=emulator-5580 bash scripts/check-before-release.sh
+```
+
+The preflight rejects a device with a different API level or architecture. CI and
+local Android tests save instrumentation output and logcat under
+`app/build/reports/android-regressions/`; CI uploads these diagnostics even when
+the app crashes. Scoped typography checks inflate the complete Home and drawer,
+including AppCompat backgrounds, rather than testing text widgets alone.
