@@ -398,4 +398,5 @@
     <string name="reorder_group_app">Изменить порядок приложения в группе</string>
     <string name="move_group_app_up">Переместить приложение выше в группе</string>
     <string name="move_group_app_down">Переместить приложение ниже в группе</string>
+    <string name="select_app">Выберите приложение</string>
 </resources><!-- Russian -->

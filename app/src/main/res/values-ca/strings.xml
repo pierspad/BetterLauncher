@@ -422,4 +422,5 @@ No es permet amagar dreceres fixades</string>
     <string name="reorder_group_app">Reordena l’aplicació dins del grup</string>
     <string name="move_group_app_up">Mou l’aplicació amunt dins del grup</string>
     <string name="move_group_app_down">Mou l’aplicació avall dins del grup</string>
+    <string name="select_app">Selecciona una aplicació</string>
 </resources>

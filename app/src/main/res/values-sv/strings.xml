@@ -395,4 +395,5 @@ För att ta bort måste den vara ≤ 2</string>
     <string name="reorder_group_app">Ordna om appen i gruppen</string>
     <string name="move_group_app_up">Flytta upp appen i gruppen</string>
     <string name="move_group_app_down">Flytta ned appen i gruppen</string>
+    <string name="select_app">Välj en app</string>
 </resources><!-- Swedish -->

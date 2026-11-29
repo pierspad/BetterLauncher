@@ -395,4 +395,5 @@ Untuk menghapus harus ≤ 2</string>
     <string name="reorder_group_app">Atur ulang aplikasi di dalam grup</string>
     <string name="move_group_app_up">Pindahkan aplikasi ke atas dalam grup</string>
     <string name="move_group_app_down">Pindahkan aplikasi ke bawah dalam grup</string>
+    <string name="select_app">Pilih aplikasi</string>
 </resources><!-- Indonesian -->

@@ -396,4 +396,5 @@
     <string name="reorder_group_app">グループ内でアプリを並べ替え</string>
     <string name="move_group_app_up">グループ内でアプリを上へ移動</string>
     <string name="move_group_app_down">グループ内でアプリを下へ移動</string>
+    <string name="select_app">アプリを選択</string>
 </resources> <!-- Japanese -->

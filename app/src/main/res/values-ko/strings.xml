@@ -381,4 +381,5 @@
     <string name="reorder_group_app">그룹 내 앱 순서 변경</string>
     <string name="move_group_app_up">그룹에서 앱 위로 이동</string>
     <string name="move_group_app_down">그룹에서 앱 아래로 이동</string>
+    <string name="select_app">앱 선택</string>
 </resources>

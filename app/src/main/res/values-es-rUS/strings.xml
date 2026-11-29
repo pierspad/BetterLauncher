@@ -395,4 +395,5 @@ Para eliminarlo debe ser ≤ 2</string>
     <string name="reorder_group_app">Reordenar la app dentro del grupo</string>
     <string name="move_group_app_up">Subir la app dentro del grupo</string>
     <string name="move_group_app_down">Bajar la app dentro del grupo</string>
+    <string name="select_app">Selecciona una aplicación</string>
 </resources><!-- Spanish -->

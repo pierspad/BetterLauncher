@@ -463,4 +463,5 @@ Hiding pinned shortcuts is not allowed</string>
     <string name="reorder_group_app">Reorder app within group</string>
     <string name="move_group_app_up">Move app up in group</string>
     <string name="move_group_app_down">Move app down in group</string>
+    <string name="select_app">Select an app</string>
 </resources>

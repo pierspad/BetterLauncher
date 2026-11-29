@@ -399,4 +399,5 @@ Az eltávolításhoz ≤ 2-nek kell lennie</string>
     <string name="reorder_group_app">Alkalmazás átrendezése a csoporton belül</string>
     <string name="move_group_app_up">Alkalmazás feljebb helyezése a csoportban</string>
     <string name="move_group_app_down">Alkalmazás lejjebb helyezése a csoportban</string>
+    <string name="select_app">Válassz alkalmazást</string>
 </resources><!-- Hungarian -->

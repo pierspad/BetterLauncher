@@ -396,4 +396,5 @@ Za uklanjanje mora biti ≤ 2</string>
     <string name="reorder_group_app">Promijeni redoslijed aplikacije u grupi</string>
     <string name="move_group_app_up">Pomakni aplikaciju gore u grupi</string>
     <string name="move_group_app_down">Pomakni aplikaciju dolje u grupi</string>
+    <string name="select_app">Odaberi aplikaciju</string>
 </resources><!-- Croatian -->

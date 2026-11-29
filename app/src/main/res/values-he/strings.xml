@@ -389,4 +389,5 @@
     <string name="reorder_group_app">סידור מחדש של האפליקציה בקבוצה</string>
     <string name="move_group_app_up">העברת האפליקציה למעלה בקבוצה</string>
     <string name="move_group_app_down">העברת האפליקציה למטה בקבוצה</string>
+    <string name="select_app">בחירת יישום</string>
 </resources>

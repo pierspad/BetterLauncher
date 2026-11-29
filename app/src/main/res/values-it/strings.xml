@@ -426,4 +426,5 @@ Non è possibile nascondere le scorciatoie bloccate</string>
     <string name="reorder_group_app">Riordina l’app nel gruppo</string>
     <string name="move_group_app_up">Sposta l’app in alto nel gruppo</string>
     <string name="move_group_app_down">Sposta l’app in basso nel gruppo</string>
+    <string name="select_app">Seleziona un’app</string>
 </resources><!-- Italian -->

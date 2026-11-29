@@ -331,7 +331,7 @@ class AppDrawerFragment : Fragment() {
             binding.search.queryHint = getString(R.string.limit_apps)
         else if (flag in Constants.FLAG_SET_HOME_APP_1..Constants.FLAG_SET_CALENDAR_APP
             || flag in Constants.FLAG_SET_SHORTCUT_ICON_1..Constants.FLAG_SET_SHORTCUT_ICON_6)
-            binding.search.queryHint = "Please select an app"
+            binding.search.queryHint = getString(R.string.select_app)
         try {
             val searchTextView = binding.search.findViewById<TextView>(R.id.search_src_text)
             if (searchTextView != null) searchTextView.gravity = prefs.appLabelAlignment

@@ -397,4 +397,5 @@ Kaldırmak için ≤ 2 olmalıdır</string>
     <string name="reorder_group_app">Uygulamayı grup içinde yeniden sırala</string>
     <string name="move_group_app_up">Uygulamayı grupta yukarı taşı</string>
     <string name="move_group_app_down">Uygulamayı grupta aşağı taşı</string>
+    <string name="select_app">Bir uygulama seçin</string>
 </resources><!-- Turkish -->
