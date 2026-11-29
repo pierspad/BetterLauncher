@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_appearance">Izgled fonta</string>
+    <string name="font_settings">Postavke</string>
+    <string name="font_surface">Prilagodi</string>
+    <string name="font_home">Početni zaslon</string>
+    <string name="font_drawer">Drawer</string>
+    <string name="font_same_for_both">Zajednički stil: početni zaslon i Drawer</string>
+    <string name="font_link_surfaces">Sinkroniziraj font i veličinu između početnog zaslona i Drawera</string>
+    <string name="font_family">Obitelj fonta</string>
+    <string name="font_size">Veličina teksta</string>
+    <string name="font_size_follow_settings">Koristi opću veličinu teksta</string>
+    <string name="font_size_format">%.1f×</string>
+    <string name="font_custom_current">Trenutačni prilagođeni font</string>
+    <string name="font_manage_custom">Upravljaj prilagođenim fontovima…</string>
+</resources>

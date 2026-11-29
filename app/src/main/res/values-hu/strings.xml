@@ -285,21 +285,18 @@ Az eltávolításhoz ≤ 2-nek kell lennie</string>
     <string name="autostart_settings">Automatikus indítás engedélyezése</string>
     <string name="app_info_settings">Alkalmazásadatok és engedélyek</string>
     <string name="navigation_settings">Xiaomi navigáció</string>
-    <string name="background_access_message">Engedélyezze az egyetlen BetterLauncher szolgáltatást az Android kisegítő beállításaiban a dupla koppintásos zároláshoz, az alkalmazáskorlátokhoz és a választott Xiaomi gesztusokhoz. A meglévő engedély újra felhasználható. Android-tiltás esetén használja a Korlátozott beállítások engedélyezése lehetőséget.\n\nHa a funkciók leállnak, válassza a Korlátozás nélkül akkubeállítást, és ellenőrizze az automatikus indítást Xiaomin. A szürke jelzés azt jelenti, hogy nincs megbízható automatikus ellenőrzés. Ellenőrizze a rendszerbeállítást, majd jelölje be a gomb alatti négyzetet. Az indító alapfunkcióihoz ezek nem szükségesek.</string>
+    <string name="background_access_message">A dupla koppintásos zároláshoz, az alkalmazáskorlátokhoz és a választott Xiaomi-gesztusokhoz csak a BetterLauncher szolgáltatását engedélyezd az Android kisegítő lehetőségeinél. A már megadott engedély újra felhasználható. Ha az Android letiltja az aktiválást, engedélyezd a korlátozott beállításokat.\n\nHa a funkciók leállnak, ellenőrizd a Korlátozás nélkül beállítást az akkumulátor-beállításokban és az automatikus indítást Xiaomi készüléken. Állapotjelző csak akkor jelenik meg, ha az eszköz megbízható automatikus ellenőrzést tesz lehetővé; ha nincs jelző, ellenőrizd a beállítást közvetlenül az Androidban vagy a gyártó beállításaiban. Ezek az opciók nem szükségesek az indító alapfunkcióihoz.</string>
     <string name="xiaomi_gestures">Xiaomi gesztusok</string>
     <string name="xiaomi_gestures_message">Választható Xiaomi navigáció: oldalról Vissza, alulról Kezdőlap, felfelé húzva és tartva Legutóbbiak. A gesztusok a képernyőzárral és alkalmazáskorlátokkal közös BetterLauncher kisegítő szolgáltatást használják, érintési szélekkel és ablakváltásokkal. A fel nem használt érintéseket helyben lejátssza. Nem tárol vagy továbbít kisegítő adatot. Csak alapértelmezett BetterLauncherrel; zároláskor szünetel. Lassíthatja az érintést vagy zavarhat alkalmazásokat. Tesztelésig tartsa meg a három gombot. Kapcsolja be az opciót. Ha a BetterLauncher kisegítő szolgáltatása már aktív, nem kell újabb engedély; egyébként nyissa meg az Android kisegítő beállításait. Itt vagy a Kisegítő lehetőségeknél kikapcsolható. Nem natív gesztusok; az akkumulátorkorlátozás leállíthatja.</string>
     <string name="background_access_short">Kisegítő lehetőségek útmutatója</string>
-    <string name="accessibility_features">Kisegítő lehetőségek: zárolás és korlátok</string>
+    <string name="accessibility_features">Kisegítő szolgáltatás</string>
     <string name="restricted_settings">Korlátozott beállítások engedélyezése</string>
     <string name="restricted_settings_message">Az Android letilthatja az APK-ból telepített alkalmazás kisegítő szolgáltatását. Ha megbízik a telepítésben, nyissa meg az Alkalmazásinformációk hárompontos menüjét, majd engedélyezze a korlátozott beállításokat. Erősítse meg a telefonon, majd kapcsolja be a szolgáltatást. A BetterLauncher ezt a rendszerengedélyt nem adhatja meg magának.</string>
-    <string name="battery_setup_confirm">A Nincs korlátozás beállítást választottam (kézi megerősítés)</string>
-    <string name="autostart_setup_confirm">Engedélyeztem az automatikus indítást (kézi megerősítés)</string>
     <string name="xiaomi_gesture_help">Gesztussúgó</string>
     <string name="setup_complete">Kész</string>
     <string name="setup_pending">Teendő</string>
     <string name="navigation_mode_action">Gombok vagy gesztusok választása</string>
     <string name="restore_buttons_before_disable">A gesztusok kikapcsolása előtt állítsa vissza a háromgombos navigációt. Nyissa meg a navigációs beállításokat, válassza a három gombot, majd kapcsolja ki ezt az opciót.</string>
-    <string name="setup_unverified">Ellenőrizendő</string>
     <string name="game_gesture_repeat">A megerősítéshez ismételje meg a gesztust 3 másodpercen belül.</string>
     <string name="xiaomi_game_gesture_help">Az Android által felismert játékokban ugyanazt a gesztust 3 másodpercen belül megismételve erősítse meg a Kezdőlap, Vissza vagy Legutóbbiak műveletet. A Legutóbbiakhoz húzza felfelé, majd tartson rövid szünetet az ujja felemelése nélkül.</string>
     <string name="navigation_accessibility_required">Először engedélyezd az akadálymentesítést az útmutatóban.</string>
@@ -398,4 +395,8 @@ Az eltávolításhoz ≤ 2-nek kell lennie</string>
     <string name="photo_widget_choose">Fotó kiválasztása</string>
     <string name="photo_widget_unavailable">Ebből a forrásból nem sikerült fotót betölteni</string>
     <string name="photo_widget_fit">Teljes fotó</string>
+    <string name="group_apps_order_hint">A kiválasztott alkalmazások jelennek meg először. A sorrend módosításához tartsa nyomva, majd húzza a kiválasztott alkalmazást.</string>
+    <string name="reorder_group_app">Alkalmazás átrendezése a csoporton belül</string>
+    <string name="move_group_app_up">Alkalmazás feljebb helyezése a csoportban</string>
+    <string name="move_group_app_down">Alkalmazás lejjebb helyezése a csoportban</string>
 </resources><!-- Hungarian -->

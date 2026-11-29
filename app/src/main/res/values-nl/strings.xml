@@ -282,21 +282,18 @@ Om te verwijderen moet dit ≤ 2 zijn</string>
     <string name="autostart_settings">Automatisch starten toestaan</string>
     <string name="app_info_settings">App-informatie en machtigingen</string>
     <string name="navigation_settings">Xiaomi-navigatie</string>
-    <string name="background_access_message">Schakel de ene BetterLauncher-service in bij Android Toegankelijkheid voor vergrendeling met dubbeltikken, applimieten en gekozen Xiaomi-gebaren. Bestaande toestemming wordt hergebruikt. Als Android dit blokkeert, sta beperkte instellingen toe.\n\nAls functies stoppen, kies Onbeperkt bij batterij en controleer automatisch starten op Xiaomi. Grijs betekent dat de telefoon geen betrouwbare automatische controle toelaat. Controleer de systeeminstelling en vink het vakje onder de knop aan. Deze opties zijn niet nodig voor het basisgebruik van de launcher.</string>
+    <string name="background_access_message">Schakel bij Android-toegankelijkheid alleen de BetterLauncher-service in voor vergrendelen met dubbeltikken, app-limieten en de Xiaomi-gebaren die je kiest. Een eerder verleende toestemming wordt opnieuw gebruikt. Als Android de activering blokkeert, sta je beperkte instellingen toe.\n\nWerken functies niet meer, controleer dan Onbeperkt bij de batterij-instellingen en Autostart op Xiaomi. Statusindicatoren verschijnen alleen als het apparaat betrouwbare automatische detectie ondersteunt. Ontbreekt een indicator, controleer de instelling dan rechtstreeks in Android of bij de fabrikant. Deze opties zijn niet nodig voor de basisfuncties van de launcher.</string>
     <string name="xiaomi_gestures">Xiaomi-gebaren</string>
     <string name="xiaomi_gestures_message">Optionele Xiaomi-navigatie: veeg vanaf de zijkant voor Terug, vanaf onder voor Start, omhoog en vasthouden voor Recent. Gebaren gebruiken dezelfde BetterLauncher-toegankelijkheidsservice als schermvergrendeling en applimieten, met aanraakranden en vensterwisselingen. Ongebruikte aanrakingen worden lokaal herhaald. Geen toegankelijkheidsgegevens opgeslagen of verzonden. Alleen met BetterLauncher als standaard; pauze bij vergrendeling. Kan randaanrakingen vertragen of apps hinderen. Houd de drie knoppen tot alles getest is. Schakel de optie in. Als BetterLauncher-toegankelijkheid al aanstaat, is geen extra toestemming nodig; open anders de toegankelijkheidsinstellingen van Android. Hier of bij Toegankelijkheid uit te zetten. Geen originele Xiaomi-gebaren; batterijbeperkingen kunnen stoppen.</string>
     <string name="background_access_short">Toegankelijkheidshulp</string>
-    <string name="accessibility_features">Toegankelijkheid: vergrendelen en limieten</string>
+    <string name="accessibility_features">Toegankelijkheidsservice</string>
     <string name="restricted_settings">Beperkte instellingen toestaan</string>
     <string name="restricted_settings_message">Android kan toegankelijkheid blokkeren voor een via APK geïnstalleerde app. Vertrouw je deze installatie, open dan App-informatie, het menu met drie stippen en Beperkte instellingen toestaan. Bevestig op de telefoon en schakel daarna de gekozen service in. BetterLauncher kan zichzelf deze systeemmachtiging niet geven.</string>
-    <string name="battery_setup_confirm">Ik koos Onbeperkt (handmatige bevestiging)</string>
-    <string name="autostart_setup_confirm">Ik stond automatisch starten toe (handmatige bevestiging)</string>
     <string name="xiaomi_gesture_help">Hulp bij gebaren</string>
     <string name="setup_complete">Voltooid</string>
     <string name="setup_pending">Te doen</string>
     <string name="navigation_mode_action">Knoppen of gebaren kiezen</string>
     <string name="restore_buttons_before_disable">Herstel eerst navigatie met drie knoppen voordat je deze gebaren uitschakelt. Open de navigatie-instellingen, kies drie knoppen en schakel deze optie uit.</string>
-    <string name="setup_unverified">Te controleren</string>
     <string name="game_gesture_repeat">Herhaal het gebaar binnen 3 seconden om te bevestigen.</string>
     <string name="xiaomi_game_gesture_help">Herhaal in door Android herkende games hetzelfde gebaar binnen 3 seconden om Start, Terug of Recent te bevestigen. Veeg voor Recent omhoog en pauzeer kort zonder je vinger op te tillen.</string>
     <string name="navigation_accessibility_required">Schakel eerst toegankelijkheid in via de toegankelijkheidsgids.</string>
@@ -395,4 +392,8 @@ Om te verwijderen moet dit ≤ 2 zijn</string>
     <string name="photo_widget_choose">Foto kiezen</string>
     <string name="photo_widget_unavailable">Kon geen foto uit deze bron laden</string>
     <string name="photo_widget_fit">Hele foto</string>
+    <string name="group_apps_order_hint">Geselecteerde apps staan bovenaan. Houd een geselecteerde app ingedrukt en sleep deze om de volgorde te wijzigen.</string>
+    <string name="reorder_group_app">App binnen de groep opnieuw ordenen</string>
+    <string name="move_group_app_up">App omhoog verplaatsen in de groep</string>
+    <string name="move_group_app_down">App omlaag verplaatsen in de groep</string>
 </resources><!-- Dutch -->

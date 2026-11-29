@@ -300,21 +300,18 @@
     <string name="autostart_settings">자동 시작 허용</string>
     <string name="app_info_settings">앱 정보 및 권한</string>
     <string name="navigation_settings">Xiaomi 네비게이션</string>
-    <string name="background_access_message">이중 탭 잠금, 앱 제한 및 선택한 Xiaomi 제스처를 위해 Android 접근성에서 단일 BetterLauncher 서비스를 활성화합니다. 기존 권한이 재사용됩니다. Android에서 활성화를 차단하는 경우 제한된 설정 허용을 사용하세요.\n\n기능이 중지되면 배터리 설정에서 무제한을 선택하고 Xiaomi에서 자동 시작을 선택하세요. 회색 표시기는 장치가 신뢰할 수 있는 자동 검사를 제공하지 않음을 의미합니다. 설정을 직접 확인한 다음 해당 버튼 아래의 상자를 확인하세요. 기본 실행 프로그램 사용에는 이러한 옵션이 필요하지 않습니다.</string>
+    <string name="background_access_message">두 번 탭 잠금, 앱 제한 및 선택한 Xiaomi 제스처를 사용하려면 Android 접근성에서 BetterLauncher 서비스만 켜세요. 이미 허용한 권한은 다시 사용됩니다. Android가 활성화를 차단하면 제한된 설정 허용을 사용하세요.\n\n기능이 작동하지 않으면 배터리 설정에서 제한 없음을, Xiaomi에서 자동 시작을 확인하세요. 상태 표시는 기기가 신뢰할 수 있는 자동 감지를 지원할 때만 나타납니다. 표시가 없다면 Android 또는 제조업체 설정에서 직접 확인하세요. 이 옵션은 런처의 기본 기능에 필요하지 않습니다.</string>
     <string name="xiaomi_gestures">제스처 지원 (Xiaomi)</string>
     <string name="xiaomi_gestures_message">뒤로로 이동하려면 양쪽에서 안쪽으로 스와이프하고, 홈으로 이동하려면 아래에서 위로 스와이프하고, 최근 항목으로 이동하려면 위로 스와이프하고 잠시 기다립니다. 세 가지 동작을 모두 테스트할 때까지 세 개의 탐색 버튼을 유지하세요. \n\n 동작은 BetterLauncher의 기존 접근성 서비스를 사용하며 BetterLauncher가 기본 실행 프로그램이고 화면이 잠금 해제된 경우에만 작동합니다. 엣지 터치는 로컬에서 처리되며 일부 앱을 방해할 수 있습니다. 여기 또는 접근성에서 동작을 끌 수 있습니다.</string>
     <string name="background_access_short">접근성 가이드</string>
-    <string name="accessibility_features">접근성: 잠금 및 앱 제한</string>
+    <string name="accessibility_features">접근성 서비스</string>
     <string name="restricted_settings">제한된 설정 허용</string>
     <string name="restricted_settings_message">Android가 APK에서 설치된 앱의 접근성을 차단할 수 있습니다. 이 설치를 신뢰하는 경우 앱 정보를 열고 점 3개 메뉴와 제한된 설정 허용을 엽니다. 기기에서 확인한 다음 여기로 돌아와서 선택한 접근성 서비스를 활성화하세요. 이는 시스템 권한입니다. BetterLauncher는 이를 자신에게 부여할 수 없습니다.</string>
-    <string name="battery_setup_confirm">무제한을 선택했습니다(수동 확인).</string>
-    <string name="autostart_setup_confirm">자동 시작을 허용했습니다(수동 확인)</string>
     <string name="xiaomi_gesture_help">제스처 도움말</string>
     <string name="setup_complete">완료</string>
     <string name="setup_pending">할 일</string>
     <string name="navigation_mode_action">버튼이나 동작 선택</string>
     <string name="restore_buttons_before_disable">이 동작을 끄기 전에 3버튼 탐색을 복원하세요. 탐색 설정을 열고 세 개의 버튼을 선택한 다음 이 옵션을 끄세요.</string>
-    <string name="setup_unverified">확인되지 않음</string>
     <string name="game_gesture_repeat">3초 이내에 동작을 반복하여 확인합니다.</string>
     <string name="xiaomi_game_gesture_help">Android에서 식별한 게임에서 3초 이내에 동일한 동작을 반복하여 홈, 뒤로 또는 최근을 확인합니다. 최근 항목의 경우 화면에 손가락을 대고 위로 스와이프한 후 잠시 멈춥니다.</string>
     <string name="navigation_accessibility_required">먼저 접근성 가이드에서 접근성을 활성화하세요.</string>
@@ -380,4 +377,8 @@
     <string name="photo_widget_choose">사진 선택</string>
     <string name="photo_widget_unavailable">이 위치에서 사진을 불러올 수 없습니다</string>
     <string name="photo_widget_fit">사진 전체</string>
+    <string name="group_apps_order_hint">선택한 앱이 먼저 표시됩니다. 선택한 앱을 길게 눌러 드래그하면 순서를 바꿀 수 있습니다.</string>
+    <string name="reorder_group_app">그룹 내 앱 순서 변경</string>
+    <string name="move_group_app_up">그룹에서 앱 위로 이동</string>
+    <string name="move_group_app_down">그룹에서 앱 아래로 이동</string>
 </resources>

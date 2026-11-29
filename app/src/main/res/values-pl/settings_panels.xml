@@ -1,0 +1,4 @@
+<resources>
+    <string name="lock_layout">Zablokuj kolejność aplikacji w grupach</string>
+    <string name="lock_layout_summary">Zablokuj zmianę kolejności aplikacji w każdej grupie</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_appearance">مظهر الخط</string>
+    <string name="font_settings">الإعدادات</string>
+    <string name="font_surface">تخصيص</string>
+    <string name="font_home">الشاشة الرئيسية</string>
+    <string name="font_drawer">Drawer</string>
+    <string name="font_same_for_both">نمط موحّد: الشاشة الرئيسية وDrawer</string>
+    <string name="font_link_surfaces">مزامنة الخط والحجم بين الشاشة الرئيسية وDrawer</string>
+    <string name="font_family">نوع الخط</string>
+    <string name="font_size">حجم النص</string>
+    <string name="font_size_follow_settings">استخدم حجم النص العام</string>
+    <string name="font_size_format">%.1f×</string>
+    <string name="font_custom_current">الخط المخصص الحالي</string>
+    <string name="font_manage_custom">إدارة الخطوط المخصصة…</string>
+</resources>

@@ -1,0 +1,4 @@
+<resources>
+    <string name="lock_layout">Kunci urutan aplikasi dalam grup</string>
+    <string name="lock_layout_summary">Cegah perubahan urutan aplikasi di dalam setiap grup</string>
+</resources>

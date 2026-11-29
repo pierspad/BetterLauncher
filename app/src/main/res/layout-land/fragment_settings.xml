@@ -289,13 +289,6 @@
                     app:drawableStartCompat="@drawable/ic_battery" android:drawablePadding="12dp" style="@style/SettingsShortcut"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:text="@string/battery_settings"  android:tag="settings:battery_settings" />
-                <androidx.appcompat.widget.AppCompatCheckBox
-                    android:id="@+id/batterySetupConfirmed"
-                    style="@style/TextSmall"
-                    android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:minHeight="48dp" android:visibility="gone"
-                    android:tag="settings:battery_setup_confirm" android:text="@string/battery_setup_confirm"
-                    android:button="@drawable/settings_confirmation_checkbox" />
 
                 <View android:layout_width="match_parent" android:layout_height="1px"
                     android:background="@drawable/divider_light" />
@@ -303,13 +296,6 @@
                     app:drawableStartCompat="@drawable/ic_sc_play" android:drawablePadding="12dp" android:visibility="gone" style="@style/SettingsShortcut"
                     android:layout_width="match_parent" android:layout_height="wrap_content"
                     android:text="@string/autostart_settings"  android:tag="settings:autostart_settings" />
-                <androidx.appcompat.widget.AppCompatCheckBox
-                    android:id="@+id/autostartSetupConfirmed"
-                    style="@style/TextSmall"
-                    android:layout_width="match_parent" android:layout_height="wrap_content"
-                    android:minHeight="48dp" android:visibility="gone"
-                    android:tag="settings:autostart_setup_confirm" android:text="@string/autostart_setup_confirm"
-                    android:button="@drawable/settings_confirmation_checkbox" />
 
                 <View android:layout_width="match_parent" android:layout_height="1px"
                     android:background="@drawable/divider_light" />
@@ -497,7 +483,7 @@
                     android:background="?attr/selectableItemBackground"
                     android:drawablePadding="12dp"
                     android:text="@string/clock_appearance"
-                    android:tag="settings:clock_appearance,show_date_time,date_only,time_only,clock_seconds"
+                    android:tag="settings:clock_appearance,show_date_time,date_only,time_only,clock_seconds,clock_alignment,clock_arrangement,clock_time_size,clock_date_size,clock_precision,clock_visibility"
                     app:drawableStartCompat="@drawable/ic_sc_clock"
                     app:drawableTint="?attr/primaryColor" />
 
@@ -643,60 +629,77 @@
                     android:layout_marginBottom="12dp"
                     android:text="@string/layout_positioning"  android:tag="settings:layout_positioning" />
 
-                <!-- Horizontal time alignment -->
+                <!-- Clock App row -->
                 <LinearLayout
+                    android:id="@+id/clockAppRow"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:gravity="center_vertical"
-                    android:orientation="horizontal">
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="10dp">
 
                     <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/TextSmall"
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
-                        style="@style/TextSmall"
-                        android:layout_marginStart="8dp"
-                        android:layout_marginEnd="12dp"
-                        android:paddingVertical="8dp"
                         app:drawableStartCompat="@drawable/ic_sc_clock"
                         android:drawablePadding="12dp"
-                        android:text="@string/clock_alignment"
-                        android:textColor="?attr/primaryColor" 
-                    app:drawableTint="?attr/primaryColor"  android:tag="settings:clock_alignment" />
+                        android:text="@string/clock_app_setting"
+                        android:textColor="?attr/primaryColor"
+                        app:drawableTint="?attr/primaryColor"  android:tag="settings:clock_app_setting" />
 
-                    <LinearLayout
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/clockAppValue"
+                        style="@style/TextSmall"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:background="@drawable/segmented_track"
-                        android:orientation="horizontal"
-                        android:layoutDirection="ltr"
-                        android:padding="2dp">
+                        android:textColor="?attr/primaryColorTrans80"
+                        tools:text="Orologio" />
+                </LinearLayout>
 
-                        <ImageView
-                            android:id="@+id/alignClockLeft"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:padding="7dp"
-                            android:src="@drawable/ic_align_left"
-                            android:contentDescription="@string/left" />
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="1px"
+                    android:layout_marginHorizontal="8dp"
+                    android:layout_marginVertical="6dp"
+                    android:background="@drawable/divider_light" />
 
-                        <ImageView
-                            android:id="@+id/alignClockCenter"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:padding="7dp"
-                            android:src="@drawable/ic_align_center"
-                            android:contentDescription="@string/center" />
+                <!-- Date / Calendar App row -->
+                <LinearLayout
+                    android:id="@+id/calendarAppRow"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="8dp"
+                    android:paddingVertical="10dp">
 
-                        <ImageView
-                            android:id="@+id/alignClockRight"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:padding="7dp"
-                            android:src="@drawable/ic_align_right"
-                            android:contentDescription="@string/right" />
-                    </LinearLayout>
+                    <androidx.appcompat.widget.AppCompatTextView
+                        style="@style/TextSmall"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        app:drawableStartCompat="@drawable/ic_sc_calendar"
+                        android:drawablePadding="12dp"
+                        android:text="@string/calendar_app_setting"
+                        android:textColor="?attr/primaryColor"
+                        app:drawableTint="?attr/primaryColor"  android:tag="settings:calendar_app_setting" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/calendarAppValue"
+                        style="@style/TextSmall"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textColor="?attr/primaryColorTrans80"
+                        tools:text="Calendario" />
                 </LinearLayout>
 
                 <View
@@ -1061,98 +1064,27 @@
                     android:layout_marginVertical="4dp"
                     android:background="@drawable/divider_light" />
 
-                <!-- Text size (slider 0.8..1.5) -->
-                <LinearLayout
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/fontAppearanceRow"
+                    style="@style/TextSmall"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:layout_marginBottom="4dp"
-                    android:orientation="vertical">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center_vertical"
-                        android:orientation="horizontal">
-
-                        <androidx.appcompat.widget.AppCompatTextView
-                            style="@style/TextSmall"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1"
-                            android:layout_marginStart="8dp"
-                            android:paddingVertical="8dp"
-                            app:drawableStartCompat="@drawable/ic_text_size"
-                            android:drawablePadding="12dp"
-                            android:text="@string/text_size"
-                            android:textColor="?attr/primaryColor" 
-                    app:drawableTint="?attr/primaryColor"  android:tag="settings:text_size" />
-
-                        <androidx.appcompat.widget.AppCompatTextView
-                            android:id="@+id/textSizeValue"
-                            style="@style/TextSmallBold"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginEnd="8dp"
-                            android:paddingVertical="8dp"
-                            tools:text="1.0" />
-                    </LinearLayout>
-
-                    <SeekBar
-                        android:id="@+id/textSizeSeekBar"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginHorizontal="6dp"
-                        android:max="7"
-                        android:progressBackgroundTint="#619E9E9E"
-                        android:progressTint="#3B82F6"
-                        android:thumbTint="#3B82F6" />
-                </LinearLayout>
+                    android:minHeight="56dp"
+                    android:padding="8dp"
+                    android:background="?attr/selectableItemBackground"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:drawableStartCompat="@drawable/ic_font"
+                    app:drawableTint="?attr/primaryColor"
+                    android:drawablePadding="12dp"
+                    android:tag="settings:font_appearance,font,text_size,font_custom,font_home,font_drawer,font_settings,font_same_for_both,font_family,font_size,font_link_surfaces,font_manage_custom,font_system_default,font_serif,font_monospace"
+                    android:text="@string/font_appearance" />
 
                 <View
                     android:layout_width="match_parent"
                     android:layout_height="1px"
-                    android:layout_marginHorizontal="8dp"
-                    android:layout_marginVertical="4dp"
+                    android:layout_marginVertical="6dp"
                     android:background="@drawable/divider_light" />
-
-                <!-- Font (opens a picker dialog) -->
-                <FrameLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp">
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        style="@style/TextSmall"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:paddingVertical="8dp"
-                        app:drawableStartCompat="@drawable/ic_font"
-                        android:drawablePadding="12dp"
-                        android:text="@string/font"
-                        android:textColor="?attr/primaryColor" 
-                    app:drawableTint="?attr/primaryColor"  android:tag="settings:font" />
-
-                    <androidx.appcompat.widget.AppCompatTextView
-                        android:id="@+id/fontText"
-                        style="@style/TextSmallBold"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_gravity="end|bottom"
-                        android:layout_marginEnd="4dp"
-                        android:padding="8dp"
-                        tools:text="@string/font_system_default" />
-                </FrameLayout>
-
-                <View
-                    android:layout_width="match_parent"
-                    android:layout_height="1px"
-                    android:layout_marginHorizontal="8dp"
-                    android:layout_marginVertical="4dp"
-                    android:background="@drawable/divider_light" />
-
-
 
 
                 <!-- Background opacity: two independent sliders (home + drawer) -->
@@ -1291,6 +1223,8 @@
                     android:progressBackgroundTint="#619E9E9E"
                     android:progressTint="#3B82F6"
                     android:thumbTint="#3B82F6" />
+
+
 
             </LinearLayout>
 

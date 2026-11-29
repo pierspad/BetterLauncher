@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_appearance">フォントの外観</string>
+    <string name="font_settings">設定</string>
+    <string name="font_surface">カスタマイズ</string>
+    <string name="font_home">ホーム</string>
+    <string name="font_drawer">Drawer</string>
+    <string name="font_same_for_both">共通スタイル: ホームとDrawer</string>
+    <string name="font_link_surfaces">ホームとDrawerのフォントとサイズを同期</string>
+    <string name="font_family">フォントファミリー</string>
+    <string name="font_size">文字サイズ</string>
+    <string name="font_size_follow_settings">全体の文字サイズを使用</string>
+    <string name="font_size_format">%.1f×</string>
+    <string name="font_custom_current">現在のカスタムフォント</string>
+    <string name="font_manage_custom">カスタムフォントを管理…</string>
+</resources>

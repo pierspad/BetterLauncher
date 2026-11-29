@@ -302,21 +302,18 @@
     <string name="autostart_settings">ऑटोस्टार्ट की अनुमति दें</string>
     <string name="app_info_settings">ऐप जानकारी और अनुमतियाँ</string>
     <string name="navigation_settings">Xiaomi नेविगेशन</string>
-    <string name="background_access_message">डबल-टैप लॉकिंग, ऐप सीमा और आपके द्वारा चुने गए Xiaomi जेस्चर के लिए एंड्रॉइड एक्सेसिबिलिटी में एकल BetterLauncher सेवा सक्षम करें। मौजूदा अनुमति का पुन: उपयोग किया जाता है. यदि एंड्रॉइड सक्रियण को अवरुद्ध करता है, तो प्रतिबंधित सेटिंग्स की अनुमति दें का उपयोग करें।\n\nयदि सुविधाएं बंद हो जाती हैं, तो बैटरी सेटिंग्स में अप्रतिबंधित का चयन करें और Xiaomi पर ऑटोस्टार्ट की जांच करें। ग्रे संकेतक का मतलब है कि डिवाइस विश्वसनीय स्वचालित जांच को उजागर नहीं करता है। सेटिंग को स्वयं सत्यापित करें, फिर उसके बटन के नीचे वाले बॉक्स की पुष्टि करें। बुनियादी लॉन्चर उपयोग के लिए इन विकल्पों की आवश्यकता नहीं है।</string>
+    <string name="background_access_message">डबल-टैप लॉक, ऐप सीमाओं और आपके चुने हुए Xiaomi जेस्चर के लिए Android की सुलभता सेटिंग में केवल BetterLauncher सेवा चालू करें। पहले से दी गई अनुमति का फिर से उपयोग होगा। Android चालू करने से रोके तो प्रतिबंधित सेटिंग की अनुमति दें।\n\nअगर सुविधाएँ काम करना बंद कर दें, तो बैटरी सेटिंग में Unrestricted और Xiaomi में Autostart जाँचें। स्थिति संकेतक तभी दिखते हैं जब डिवाइस विश्वसनीय स्वचालित पहचान उपलब्ध कराता है; संकेतक न दिखे तो Android या निर्माता की सेटिंग में इसे सीधे जाँचें। लॉन्चर की बुनियादी सुविधाओं के लिए ये विकल्प आवश्यक नहीं हैं।</string>
     <string name="xiaomi_gestures">जेस्चर समर्थन (Xiaomi)</string>
     <string name="xiaomi_gestures_message">पीछे के लिए दोनों ओर से स्वाइप करें, होम के लिए नीचे से ऊपर की ओर स्वाइप करें, या हाल के लिए ऊपर की ओर स्वाइप करें और दबाए रखें। जब तक आप तीनों इशारों का परीक्षण नहीं कर लेते, तब तक तीन नेविगेशन बटन दबाए रखें।\n\nइशारों का उपयोग करें BetterLauncherकी मौजूदा पहुंच सेवा और केवल तभी काम करती है BetterLauncher आपका डिफ़ॉल्ट लॉन्चर है और स्क्रीन अनलॉक है। एज टच को स्थानीय रूप से संसाधित किया जाता है और कुछ ऐप्स में हस्तक्षेप हो सकता है। आप इशारों को यहां या एक्सेसिबिलिटी में बंद कर सकते हैं।</string>
     <string name="background_access_short">अभिगम्यता मार्गदर्शिका</string>
-    <string name="accessibility_features">अभिगम्यता: लॉक और ऐप सीमाएं</string>
+    <string name="accessibility_features">ऐक्सेसिबिलिटी सेवा</string>
     <string name="restricted_settings">प्रतिबंधित सेटिंग्स की अनुमति दें</string>
     <string name="restricted_settings_message">एंड्रॉइड एपीके से इंस्टॉल किए गए ऐप की एक्सेसिबिलिटी को ब्लॉक कर सकता है। यदि आप इस इंस्टॉलेशन पर भरोसा करते हैं, तो ऐप जानकारी खोलें, फिर तीन-बिंदु मेनू और प्रतिबंधित सेटिंग्स की अनुमति दें। डिवाइस पर पुष्टि करें, फिर यहां वापस आएं और चुनी गई एक्सेसिबिलिटी सेवा को सक्षम करें। यह एक सिस्टम अनुमति है: BetterLauncher इसे स्वयं नहीं दे सकता।</string>
-    <string name="battery_setup_confirm">मैंने अप्रतिबंधित (मैन्युअल पुष्टि) का चयन किया</string>
-    <string name="autostart_setup_confirm">मैंने ऑटोस्टार्ट की अनुमति दी (मैन्युअल पुष्टिकरण)</string>
     <string name="xiaomi_gesture_help">इशारे से मदद</string>
     <string name="setup_complete">पूर्ण हुआ</string>
     <string name="setup_pending">करना</string>
     <string name="navigation_mode_action">बटन या जेस्चर चुनें</string>
     <string name="restore_buttons_before_disable">इन इशारों को बंद करने से पहले, तीन-बटन नेविगेशन को पुनर्स्थापित करें। नेविगेशन सेटिंग खोलें, तीन बटन चुनें, फिर इस विकल्प को बंद करें।</string>
-    <string name="setup_unverified">सत्यापित नहीं</string>
     <string name="game_gesture_repeat">पुष्टि करने के लिए 3 सेकंड के भीतर इशारा दोहराएं।</string>
     <string name="xiaomi_game_gesture_help">एंड्रॉइड द्वारा पहचाने गए गेम में, होम, बैक या रीसेंट की पुष्टि करने के लिए 3 सेकंड के भीतर वही इशारा दोहराएं। हाल ही के लिए, ऊपर की ओर स्वाइप करें और अपनी उंगली को स्क्रीन पर रखते हुए कुछ देर रुकें।</string>
     <string name="navigation_accessibility_required">पहले एक्सेसिबिलिटी गाइड में एक्सेसिबिलिटी सक्षम करें।</string>
@@ -382,4 +379,8 @@
     <string name="photo_widget_choose">फ़ोटो चुनें</string>
     <string name="photo_widget_unavailable">इस स्रोत से फ़ोटो लोड नहीं हो सकी</string>
     <string name="photo_widget_fit">पूरी फ़ोटो</string>
+    <string name="group_apps_order_hint">चुने गए ऐप सबसे पहले दिखेंगे। क्रम बदलने के लिए चुने गए ऐप को दबाकर खींचें।</string>
+    <string name="reorder_group_app">समूह में ऐप का क्रम बदलें</string>
+    <string name="move_group_app_up">समूह में ऐप ऊपर ले जाएँ</string>
+    <string name="move_group_app_down">समूह में ऐप नीचे ले जाएँ</string>
 </resources>

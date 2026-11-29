@@ -72,7 +72,7 @@ fun runSettingsSearchRegression(context: Context) {
         }
         check(search.filter("Bildschirmzeit") == 0) { "Do not index unrelated languages" }
         check(search.filter("dimensione testo") > 0)
-        check(visible(root.findViewById(R.id.textSizeSeekBar)))
+        check(visible(root.findViewById(R.id.fontAppearanceRow)))
         check(search.filter("no-such-setting-xyz") == 0)
         search.filter("")
         check(!visible(battery)) { "Clearing search must restore the saved collapsed state" }

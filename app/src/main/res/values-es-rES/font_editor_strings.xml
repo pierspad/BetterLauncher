@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_appearance">Apariencia de la fuente</string>
+    <string name="font_settings">Ajustes</string>
+    <string name="font_surface">Personalizar</string>
+    <string name="font_home">Inicio</string>
+    <string name="font_drawer">Drawer</string>
+    <string name="font_same_for_both">Estilo compartido: Inicio y Drawer</string>
+    <string name="font_link_surfaces">Sincroniza la fuente y el tamaño entre Inicio y Drawer</string>
+    <string name="font_family">Familia tipográfica</string>
+    <string name="font_size">Tamaño del texto</string>
+    <string name="font_size_follow_settings">Usar el tamaño general del texto</string>
+    <string name="font_size_format">%.1f×</string>
+    <string name="font_custom_current">Fuente personalizada actual</string>
+    <string name="font_manage_custom">Gestionar fuentes personalizadas…</string>
+</resources>

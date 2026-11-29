@@ -68,6 +68,8 @@ internal data class PreferenceBackup(
                     else -> error("Unknown type")
                 }
                 when {
+                    key == "HOME_TEXT_SIZE_SCALE" || key == "DRAWER_TEXT_SIZE_SCALE" ->
+                        require(value as Float == 0f || value in 0.5f..1.5f)
                     key == "TEXT_SIZE_SCALE" -> require(value as Float in 0.5f..1.5f)
                     key == "OPACITY_HOME" || key == "OPACITY_DRAWER" -> require(value as Float in 0f..1f)
                     key == "HOME_APPS_NUM" -> require(value as Int in 0..8)

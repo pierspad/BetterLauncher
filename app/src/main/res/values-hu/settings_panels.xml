@@ -1,0 +1,4 @@
+<resources>
+    <string name="lock_layout">Alkalmazássorrend zárolása a csoportokban</string>
+    <string name="lock_layout_summary">A csoporton belüli alkalmazássorrend módosításának tiltása</string>
+</resources>

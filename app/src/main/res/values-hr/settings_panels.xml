@@ -1,0 +1,4 @@
+<resources>
+    <string name="lock_layout">Zaključaj redoslijed aplikacija u grupama</string>
+    <string name="lock_layout_summary">Spriječi promjenu redoslijeda aplikacija unutar grupa</string>
+</resources>

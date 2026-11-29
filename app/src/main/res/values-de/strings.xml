@@ -283,21 +283,18 @@ Zum Entfernen muss er ≤ 2 sein</string>
     <string name="autostart_settings">Autostart erlauben</string>
     <string name="app_info_settings">App-Informationen und Berechtigungen</string>
     <string name="navigation_settings">Xiaomi-Navigation</string>
-    <string name="background_access_message">Aktiviere den einzigen BetterLauncher-Dienst in den Android-Bedienungshilfen für die Doppeltipp-Sperre, App-Limits und gewählte Xiaomi-Gesten. Eine vorhandene Berechtigung wird wiederverwendet. Blockiert Android die Aktivierung, nutze Eingeschränkte Einstellungen zulassen.\n\nWenn Funktionen aussetzen, wähle Keine Einschränkungen in den Akkueinstellungen und prüfe den Autostart bei Xiaomi. Grau bedeutet, dass keine zuverlässige automatische Prüfung möglich ist. Prüfe die Systemeinstellung und bestätige das Kästchen unter der Schaltfläche. Für die Grundfunktionen des Launchers sind diese Optionen nicht nötig.</string>
+    <string name="background_access_message">Aktiviere in den Android-Bedienungshilfen nur den BetterLauncher-Dienst für Sperren per Doppeltippen, App-Limits und die gewünschten Xiaomi-Gesten. Eine bereits erteilte Berechtigung wird wiederverwendet. Wenn Android die Aktivierung blockiert, verwende „Eingeschränkte Einstellungen zulassen“.\n\nWenn Funktionen nicht mehr arbeiten, prüfe „Uneingeschränkt“ in den Akku-Einstellungen und Autostart auf Xiaomi. Statusanzeigen erscheinen nur, wenn das Gerät eine zuverlässige automatische Erkennung ermöglicht. Fehlt eine Anzeige, prüfe die Einstellung direkt in Android oder in den Einstellungen des Herstellers. Für die Grundfunktionen des Launchers sind diese Optionen nicht erforderlich.</string>
     <string name="xiaomi_gestures">Xiaomi-Gesten</string>
     <string name="xiaomi_gestures_message">Optional nur für Xiaomi: seitlich wischen für Zurück, von unten für Start, nach oben wischen und halten für Übersicht. Die Gesten verwenden denselben BetterLauncher-Bedienungshilfendienst wie Bildschirmsperre und App-Limits, mit Berührungszonen am Rand und Fensterwechseln. Unbenutzte Berührungen werden lokal wiedergegeben. Keine Speicherung oder Übertragung von Zugriffsdaten. Nur mit BetterLauncher als Standard, pausiert bei gesperrtem Bildschirm. Randberührungen können verzögert sein oder Apps stören. Behalte die drei Tasten, bis alle Gesten getestet sind. Aktiviere die Option. Ist die BetterLauncher-Bedienungshilfe bereits aktiviert, ist keine weitere Berechtigung nötig; andernfalls öffne die Android-Bedienungshilfen. Hier oder in den Bedienungshilfen deaktivierbar. Keine nativen Xiaomi-Gesten; Akkubeschränkungen können den Dienst stoppen.</string>
     <string name="background_access_short">Anleitung zur Bedienungshilfe</string>
-    <string name="accessibility_features">Bedienungshilfen: Sperre und App-Limits</string>
+    <string name="accessibility_features">Bedienungshilfedienst</string>
     <string name="restricted_settings">Eingeschränkte Einstellungen zulassen</string>
     <string name="restricted_settings_message">Android kann Bedienungshilfen für eine per APK installierte App sperren. Wenn du dieser Installation vertraust, öffne App-Informationen, dann das Dreipunktmenü und Eingeschränkte Einstellungen zulassen. Bestätige am Gerät und aktiviere danach den gewählten Dienst. BetterLauncher kann sich diese Systemberechtigung nicht selbst erteilen.</string>
-    <string name="battery_setup_confirm">Ich habe Uneingeschränkt gewählt (manuell bestätigt)</string>
-    <string name="autostart_setup_confirm">Ich habe Autostart erlaubt (manuell bestätigt)</string>
     <string name="xiaomi_gesture_help">Gestenhilfe</string>
     <string name="setup_complete">Erledigt</string>
     <string name="setup_pending">Offen</string>
     <string name="navigation_mode_action">Tasten oder Gesten wählen</string>
     <string name="restore_buttons_before_disable">Stelle vor dem Ausschalten dieser Gesten die Drei-Tasten-Navigation wieder her. Öffne die Navigationseinstellungen, wähle drei Tasten und schalte dann diese Option aus.</string>
-    <string name="setup_unverified">Zu überprüfen</string>
     <string name="game_gesture_repeat">Wiederhole die Geste innerhalb von 3 Sekunden zur Bestätigung.</string>
     <string name="xiaomi_game_gesture_help">Bei von Android erkannten Spielen bestätigst du Start, Zurück oder Übersicht durch dieselbe Geste innerhalb von 3 Sekunden. Wische für Übersicht nach oben und halte den Finger kurz auf dem Bildschirm.</string>
     <string name="navigation_accessibility_required">Aktiviere zuerst die Bedienungshilfe über die Anleitung.</string>
@@ -396,4 +393,8 @@ Zum Entfernen muss er ≤ 2 sein</string>
     <string name="photo_widget_choose">Foto auswählen</string>
     <string name="photo_widget_unavailable">Aus dieser Quelle konnte kein Foto geladen werden</string>
     <string name="photo_widget_fit">Ganzes Foto</string>
+    <string name="group_apps_order_hint">Ausgewählte Apps erscheinen zuerst. Halte eine ausgewählte App gedrückt und ziehe sie, um die Reihenfolge zu ändern.</string>
+    <string name="reorder_group_app">App innerhalb der Gruppe neu anordnen</string>
+    <string name="move_group_app_up">App in der Gruppe nach oben verschieben</string>
+    <string name="move_group_app_down">App in der Gruppe nach unten verschieben</string>
 </resources>

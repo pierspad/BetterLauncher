@@ -1,0 +1,4 @@
+<resources>
+    <string name="lock_layout">锁定分组中的应用顺序</string>
+    <string name="lock_layout_summary">禁止更改每个分组内的应用顺序</string>
+</resources>

@@ -283,21 +283,18 @@ Kaldırmak için ≤ 2 olmalıdır</string>
     <string name="autostart_settings">Otomatik başlatmaya izin ver</string>
     <string name="app_info_settings">Uygulama bilgileri ve izinleri</string>
     <string name="navigation_settings">Xiaomi gezinme</string>
-    <string name="background_access_message">Çift dokunarak kilitleme, uygulama sınırları ve seçtiğiniz Xiaomi hareketleri için Android Erişilebilirlik ayarlarında tek BetterLauncher hizmetini açın. Mevcut izin yeniden kullanılır. Android engellerse Kısıtlı ayarlara izin ver seçeneğini kullanın.\n\nÖzellikler durursa pil ayarlarında Kısıtlama yok seçin ve Xiaomi otomatik başlatmayı kontrol edin. Gri gösterge, telefonun güvenilir otomatik kontrol sunmadığını belirtir. Sistem ayarını kontrol edip düğmenin altındaki kutuyu işaretleyin. Başlatıcının temel kullanımı için bu seçenekler gerekmez.</string>
+    <string name="background_access_message">Çift dokunarak kilitleme, uygulama sınırları ve seçtiğiniz Xiaomi hareketleri için Android Erişilebilirlik\'te yalnızca BetterLauncher hizmetini etkinleştirin. Daha önce verilen izin yeniden kullanılır. Android etkinleştirmeyi engelliyorsa kısıtlanmış ayarlara izin verin.\n\nÖzellikler çalışmayı durdurursa pil ayarlarında Kısıtlama yok seçeneğini ve Xiaomi\'de otomatik başlatmayı kontrol edin. Durum göstergeleri yalnızca cihaz güvenilir otomatik algılamayı desteklediğinde görünür; gösterge yoksa ayarı doğrudan Android veya üretici ayarlarında kontrol edin. Bu seçenekler başlatıcının temel işlevleri için gerekli değildir.</string>
     <string name="xiaomi_gestures">Xiaomi hareketleri</string>
     <string name="xiaomi_gestures_message">İsteğe bağlı Xiaomi gezinmesi: yandan Geri, alttan Ana ekran, yukarı kaydırıp tutarak Son uygulamalar. Hareketler, ekran kilidi ve uygulama sınırlarıyla aynı BetterLauncher erişilebilirlik hizmetini, kenar dokunuşları ve pencere değişimleriyle kullanır. Kullanılmayan dokunuşları yerel olarak yeniden oynatır. Erişilebilirlik verileri kaydedilmez veya iletilmez. Yalnızca BetterLauncher varsayılan olduğunda; kilitte duraklar. Dokunuşları geciktirebilir veya uygulamalarla çakışabilir. Test bitene kadar üç düğmeyi tutun. Seçeneği açın. BetterLauncher erişilebilirliği zaten açıksa ek izin gerekmez; değilse Android erişilebilirlik ayarlarını açın. Buradan veya Erişilebilirlikten kapatın. Yerel hareketleri geri getirmez; pil kısıtlamaları durdurabilir.</string>
     <string name="background_access_short">Erişilebilirlik kılavuzu</string>
-    <string name="accessibility_features">Erişilebilirlik: kilit ve uygulama sınırları</string>
+    <string name="accessibility_features">Erişilebilirlik hizmeti</string>
     <string name="restricted_settings">Kısıtlanmış ayarlara izin ver</string>
     <string name="restricted_settings_message">Android, APK ile yüklenen uygulamaların erişilebilirliğini engelleyebilir. Bu kuruluma güveniyorsanız Uygulama bilgileri, üç noktalı menü ve Kısıtlanmış ayarlara izin ver yolunu açın. Telefonda onaylayıp seçilen hizmeti etkinleştirin. BetterLauncher bu sistem iznini kendisine veremez.</string>
-    <string name="battery_setup_confirm">Kısıtlama yok seçtim (manuel onay)</string>
-    <string name="autostart_setup_confirm">Otomatik başlatmaya izin verdim (manuel onay)</string>
     <string name="xiaomi_gesture_help">Hareket yardımı</string>
     <string name="setup_complete">Tamamlandı</string>
     <string name="setup_pending">Yapılacak</string>
     <string name="navigation_mode_action">Düğme veya hareket seç</string>
     <string name="restore_buttons_before_disable">Bu hareketleri kapatmadan önce üç düğmeli gezinmeyi geri yükleyin. Gezinme ayarlarını açın, üç düğmeyi seçin, ardından bu seçeneği kapatın.</string>
-    <string name="setup_unverified">Doğrulanmadı</string>
     <string name="game_gesture_repeat">Onaylamak için hareketi 3 saniye içinde tekrarlayın.</string>
     <string name="xiaomi_game_gesture_help">Android tarafından tanınan oyunlarda Ana ekran, Geri veya Son uygulamalar için aynı hareketi 3 saniye içinde tekrarlayın. Son uygulamalar için yukarı kaydırıp parmağınızı kaldırmadan kısa bir süre bekleyin.</string>
     <string name="navigation_accessibility_required">Önce erişilebilirlik kılavuzundan erişilebilirliği etkinleştirin.</string>
@@ -396,4 +393,8 @@ Kaldırmak için ≤ 2 olmalıdır</string>
     <string name="photo_widget_choose">Fotoğraf seç</string>
     <string name="photo_widget_unavailable">Bu kaynaktan fotoğraf yüklenemedi</string>
     <string name="photo_widget_fit">Fotoğrafın tamamı</string>
+    <string name="group_apps_order_hint">Seçilen uygulamalar önce gösterilir. Sıralamayı değiştirmek için seçili bir uygulamaya basılı tutup sürükleyin.</string>
+    <string name="reorder_group_app">Uygulamayı grup içinde yeniden sırala</string>
+    <string name="move_group_app_up">Uygulamayı grupta yukarı taşı</string>
+    <string name="move_group_app_down">Uygulamayı grupta aşağı taşı</string>
 </resources><!-- Turkish -->

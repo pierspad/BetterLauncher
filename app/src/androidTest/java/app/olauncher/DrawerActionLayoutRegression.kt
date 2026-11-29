@@ -32,7 +32,9 @@ fun runDrawerActionLayoutRegression(context: Context) {
         val holder = adapter.onCreateViewHolder(FrameLayout(themed), 0) as AppDrawerAdapter.ViewHolder
         holder.bind(Constants.FLAG_LAUNCH_APP, Gravity.START, Process.myUserHandle(),
             AppModel.App("Fixture", null, context.packageName, "Main", user = Process.myUserHandle()),
-            { false }, { false }, { 0 }, { 0L }, {}, {}, {}, { _, _ -> }, { _, _ -> }, {})
+            { false }, { false }, { 0 }, { 0L }, {}, {}, {}, { _, _ -> }, { _, _ -> }, {},
+            canReorderGroupedApp = false, startGroupedAppDrag = {},
+            moveGroupedAppUp = null, moveGroupedAppDown = null)
         val root = holder.itemView
         root.layoutDirection = config.layoutDirection
         root.findViewById<View>(R.id.appTitle).performLongClick()

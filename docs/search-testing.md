@@ -28,8 +28,8 @@ Build and check Android integration with an emulator or an authorized test phone
 bash scripts/run-android-regressions.sh
 ```
 
-The device runner installs the debug app and test APK, then runs 13 regression
-groups. Its search checks use synthetic app names and capture launch callbacks,
+The device runner installs the debug app and test APK, then runs the regression
+suite described in [Regression testing](regression-testing.md). Its search checks use synthetic app names and capture launch callbacks,
 so no real mail, VPN or Reddit app needs to be installed or opened.
 
 ## Manual checks

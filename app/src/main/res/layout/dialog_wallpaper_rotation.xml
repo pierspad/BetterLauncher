@@ -203,5 +203,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
-        android:text="@string/done" />
+        android:text="@string/done"
+        android:drawablePadding="8dp"
+        app:drawableStartCompat="@drawable/ic_check"
+        app:drawableTint="@color/dialogActionText" />
 </LinearLayout>

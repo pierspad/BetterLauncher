@@ -282,21 +282,18 @@ Za uklanjanje mora biti ≤ 2</string>
     <string name="autostart_settings">Dopusti automatsko pokretanje</string>
     <string name="app_info_settings">Informacije i dozvole aplikacije</string>
     <string name="navigation_settings">Xiaomi navigacija</string>
-    <string name="background_access_message">Uključite jedinstvenu uslugu BetterLauncher u pristupačnosti Androida za zaključavanje dvostrukim dodirom, ograničenja aplikacija i odabrane Xiaomi geste. Postojeća dozvola ponovno se koristi. Ako Android blokira uključivanje, odaberite dopuštanje ograničenih postavki.\n\nAko funkcije prestanu raditi, odaberite Bez ograničenja za bateriju i provjerite automatsko pokretanje na Xiaomiju. Sivo znači da telefon ne omogućuje pouzdanu automatsku provjeru. Provjerite postavku sustava pa označite okvir ispod gumba. Te opcije nisu potrebne za osnovno korištenje pokretača.</string>
+    <string name="background_access_message">U Androidovoj pristupačnosti uključi samo uslugu BetterLauncher za zaključavanje dvostrukim dodirom, ograničenja aplikacija i Xiaomi geste po izboru. Već dodijeljeno dopuštenje ponovno se upotrebljava. Ako Android blokira aktivaciju, odaberi Dopusti ograničene postavke.\n\nAko funkcije prestanu raditi, provjeri opciju Bez ograničenja u postavkama baterije i automatsko pokretanje na Xiaomi uređaju. Pokazatelji statusa prikazuju se samo ako uređaj omogućuje pouzdanu automatsku provjeru; ako se pokazatelj ne prikaže, postavku provjeri izravno u Androidu ili postavkama proizvođača. Te opcije nisu potrebne za osnovne funkcije pokretača.</string>
     <string name="xiaomi_gestures">Xiaomi geste</string>
     <string name="xiaomi_gestures_message">Neobavezna Xiaomi navigacija: povucite sa strane za Natrag, odozdo za Početni zaslon, prema gore uz zadržavanje za Nedavne. Geste koriste istu uslugu pristupačnosti BetterLaunchera kao zaključavanje i ograničenja aplikacija, uz rubne dodire i promjene prozora. Neiskorištene dodire ponavlja lokalno. Ne sprema ni šalje podatke pristupačnosti. Samo uz zadani BetterLauncher; pauzira kad je zaslon zaključan. Može usporiti dodire ili ometati aplikacije. Zadržite tri tipke do testiranja. Uključite opciju. Ako je pristupačnost BetterLaunchera već uključena, nije potrebna dodatna dozvola; inače otvorite postavke pristupačnosti Androida. Isključite ovdje ili u Pristupačnosti. Ne vraća izvorne geste; baterija može zaustaviti uslugu.</string>
     <string name="background_access_short">Vodič za pristupačnost</string>
-    <string name="accessibility_features">Pristupačnost: zaključavanje i ograničenja</string>
+    <string name="accessibility_features">Usluga pristupačnosti</string>
     <string name="restricted_settings">Dopusti ograničene postavke</string>
     <string name="restricted_settings_message">Android može blokirati pristupačnost aplikacije instalirane iz APK-a. Ako vjerujete instalaciji, otvorite Informacije o aplikaciji, izbornik s tri točke i Dopusti ograničene postavke. Potvrdite na telefonu pa uključite odabranu uslugu. BetterLauncher ne može sam sebi dodijeliti ovu dozvolu sustava.</string>
-    <string name="battery_setup_confirm">Odabrano Bez ograničenja (ručna potvrda)</string>
-    <string name="autostart_setup_confirm">Dopušteno automatsko pokretanje (ručna potvrda)</string>
     <string name="xiaomi_gesture_help">Pomoć za geste</string>
     <string name="setup_complete">Dovršeno</string>
     <string name="setup_pending">Za napraviti</string>
     <string name="navigation_mode_action">Odaberi tipke ili geste</string>
     <string name="restore_buttons_before_disable">Prije isključivanja gesti vratite navigaciju s tri tipke. Otvorite postavke navigacije, odaberite tri tipke pa isključite ovu opciju.</string>
-    <string name="setup_unverified">Treba provjeriti</string>
     <string name="game_gesture_repeat">Ponovite gestu unutar 3 sekunde za potvrdu.</string>
     <string name="xiaomi_game_gesture_help">U igrama koje Android prepoznaje ponovite istu gestu unutar 3 sekunde za potvrdu Početnog zaslona, Natrag ili Nedavnih. Za Nedavne povucite prema gore i kratko zastanite bez podizanja prsta.</string>
     <string name="navigation_accessibility_required">Prvo omogućite pristupačnost putem vodiča za pristupačnost.</string>
@@ -395,4 +392,8 @@ Za uklanjanje mora biti ≤ 2</string>
     <string name="photo_widget_choose">Odaberi fotografiju</string>
     <string name="photo_widget_unavailable">Nije moguće učitati fotografiju iz ovog izvora</string>
     <string name="photo_widget_fit">Cijela fotografija</string>
+    <string name="group_apps_order_hint">Odabrane aplikacije prikazuju se prve. Pritisnite i povucite odabranu aplikaciju da biste promijenili redoslijed.</string>
+    <string name="reorder_group_app">Promijeni redoslijed aplikacije u grupi</string>
+    <string name="move_group_app_up">Pomakni aplikaciju gore u grupi</string>
+    <string name="move_group_app_down">Pomakni aplikaciju dolje u grupi</string>
 </resources><!-- Croatian -->

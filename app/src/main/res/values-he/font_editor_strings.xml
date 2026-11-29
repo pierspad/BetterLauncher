@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_appearance">מראה הגופן</string>
+    <string name="font_settings">הגדרות</string>
+    <string name="font_surface">התאמה אישית</string>
+    <string name="font_home">מסך הבית</string>
+    <string name="font_drawer">Drawer</string>
+    <string name="font_same_for_both">סגנון משותף: מסך הבית ו-Drawer</string>
+    <string name="font_link_surfaces">סנכרון הגופן והגודל בין מסך הבית ל-Drawer</string>
+    <string name="font_family">משפחת גופנים</string>
+    <string name="font_size">גודל הטקסט</string>
+    <string name="font_size_follow_settings">שימוש בגודל הטקסט הכללי</string>
+    <string name="font_size_format">%.1f×</string>
+    <string name="font_custom_current">הגופן המותאם הנוכחי</string>
+    <string name="font_manage_custom">ניהול גופנים מותאמים…</string>
+</resources>

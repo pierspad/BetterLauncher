@@ -300,21 +300,18 @@
     <string name="autostart_settings">অটোস্টার্টের অনুমতি দিন</string>
     <string name="app_info_settings">অ্যাপের তথ্য এবং অনুমতি</string>
     <string name="navigation_settings">Xiaomi নেভিগেশন</string>
-    <string name="background_access_message">একক সক্ষম করুন BetterLauncher ডবল-ট্যাপ লকিং, অ্যাপ সীমা এবং এর জন্য Android অ্যাক্সেসিবিলিটিতে পরিষেবা Xiaomi অঙ্গভঙ্গি আপনি চয়ন. একটি বিদ্যমান অনুমতি পুনরায় ব্যবহার করা হয়. যদি অ্যান্ড্রয়েড অ্যাক্টিভেশন ব্লক করে, তাহলে সীমাবদ্ধ সেটিংস অনুমতি দিন ব্যবহার করুন।\n\nবৈশিষ্ট্যগুলি বন্ধ হয়ে গেলে, ব্যাটারি সেটিংসে অনিয়ন্ত্রিত নির্বাচন করুন এবং অটোস্টার্ট চালু চেক করুন Xiaomi. একটি ধূসর সূচক মানে ডিভাইসটি একটি নির্ভরযোগ্য স্বয়ংক্রিয় চেক প্রকাশ করে না। সেটিং নিজেই যাচাই করুন, তারপর তার বোতামের নীচের বাক্সটি নিশ্চিত করুন৷ মৌলিক লঞ্চার ব্যবহারের জন্য এই বিকল্পগুলির প্রয়োজন নেই।</string>
+    <string name="background_access_message">ডাবল ট্যাপ করে লক, অ্যাপের সীমা এবং আপনার বেছে নেওয়া Xiaomi জেসচারের জন্য Android অ্যাক্সেসিবিলিটিতে শুধু BetterLauncher-এর পরিষেবাটি চালু করুন। আগে থেকে দেওয়া অনুমতি পুনর্ব্যবহার করা হবে। Android চালু করতে বাধা দিলে ‘Allow restricted settings’ ব্যবহার করুন।\n\nফিচার কাজ করা বন্ধ করলে ব্যাটারির সেটিংসে Unrestricted এবং Xiaomi-তে Autostart পরীক্ষা করুন। ডিভাইস নির্ভরযোগ্য স্বয়ংক্রিয় শনাক্তকরণ সমর্থন করলেই স্ট্যাটাস নির্দেশক দেখা যায়; না দেখা গেলে Android বা নির্মাতার সেটিংসে সরাসরি পরীক্ষা করুন। লঞ্চারের মূল ব্যবহারের জন্য এই বিকল্পগুলো প্রয়োজন নেই।</string>
     <string name="xiaomi_gestures">অঙ্গভঙ্গি সমর্থন (Xiaomi)</string>
     <string name="xiaomi_gestures_message">পিছনের জন্য উভয় দিক থেকে সোয়াইপ করুন, হোমের জন্য নীচে থেকে উপরে সোয়াইপ করুন, বা সাম্প্রতিকগুলির জন্য উপরে সোয়াইপ করুন এবং ধরে রাখুন। আপনি তিনটি অঙ্গভঙ্গি পরীক্ষা না করা পর্যন্ত তিনটি নেভিগেশন বোতাম রাখুন। \n\n অঙ্গভঙ্গিগুলি BetterLauncher এর বিদ্যমান অ্যাক্সেসিবিলিটি পরিষেবা ব্যবহার করে এবং শুধুমাত্র তখনই কাজ করে যখন BetterLauncher আপনার ডিফল্ট লঞ্চার হয় এবং স্ক্রীনটি আনলক করা হয়। প্রান্ত স্পর্শ স্থানীয়ভাবে প্রক্রিয়া করা হয় এবং কিছু অ্যাপে হস্তক্ষেপ করতে পারে। আপনি এখানে বা অ্যাক্সেসযোগ্যতায় অঙ্গভঙ্গি বন্ধ করতে পারেন।</string>
     <string name="background_access_short">অ্যাক্সেসিবিলিটি গাইড</string>
-    <string name="accessibility_features">অ্যাক্সেসযোগ্যতা: লক এবং অ্যাপ সীমা</string>
+    <string name="accessibility_features">অ্যাক্সেসিবিলিটি পরিষেবা</string>
     <string name="restricted_settings">সীমাবদ্ধ সেটিংসের অনুমতি দিন</string>
     <string name="restricted_settings_message">Android একটি APK থেকে ইনস্টল করা একটি অ্যাপের অ্যাক্সেসিবিলিটি ব্লক করতে পারে। আপনি যদি এই ইনস্টলেশনে বিশ্বাস করেন তবে অ্যাপের তথ্য খুলুন, তারপরে তিন-বিন্দু মেনু এবং সীমাবদ্ধ সেটিংসকে অনুমতি দিন। ডিভাইসে নিশ্চিত করুন, তারপর এখানে ফিরে আসুন এবং নির্বাচিত অ্যাক্সেসিবিলিটি পরিষেবা সক্ষম করুন৷ এটি একটি সিস্টেম অনুমতি: BetterLauncher এটি নিজে থেকে মঞ্জুর করতে পারে না৷</string>
-    <string name="battery_setup_confirm">আমি অবাধ নির্বাচন করেছি (ম্যানুয়াল নিশ্চিতকরণ)</string>
-    <string name="autostart_setup_confirm">আমি অটোস্টার্টের অনুমতি দিয়েছি (ম্যানুয়াল নিশ্চিতকরণ)</string>
     <string name="xiaomi_gesture_help">অঙ্গভঙ্গি সাহায্য</string>
     <string name="setup_complete">সমাপ্ত</string>
     <string name="setup_pending">করতে</string>
     <string name="navigation_mode_action">বোতাম বা অঙ্গভঙ্গি চয়ন করুন</string>
     <string name="restore_buttons_before_disable">এই অঙ্গভঙ্গিগুলি বন্ধ করার আগে, তিন-বোতাম নেভিগেশন পুনরুদ্ধার করুন। নেভিগেশন সেটিংস খুলুন, তিনটি বোতাম বেছে নিন, তারপর এই বিকল্পটি বন্ধ করুন।</string>
-    <string name="setup_unverified">যাচাই করা হয়নি</string>
     <string name="game_gesture_repeat">নিশ্চিত করতে 3 সেকেন্ডের মধ্যে অঙ্গভঙ্গি পুনরাবৃত্তি করুন।</string>
     <string name="xiaomi_game_gesture_help">Android দ্বারা চিহ্নিত গেমগুলিতে, হোম, ব্যাক বা সাম্প্রতিকগুলি নিশ্চিত করতে 3 সেকেন্ডের মধ্যে একই অঙ্গভঙ্গি পুনরাবৃত্তি করুন৷ সাম্প্রতিকগুলির জন্য, স্ক্রিনে স্থির থাকা আপনার আঙুল দিয়ে উপরে সোয়াইপ করুন এবং সংক্ষিপ্তভাবে বিরতি দিন।</string>
     <string name="navigation_accessibility_required">প্রথমে অ্যাক্সেসিবিলিটি গাইডে অ্যাক্সেসযোগ্যতা সক্ষম করুন।</string>
@@ -380,4 +377,8 @@
     <string name="photo_widget_choose">ছবি বেছে নিন</string>
     <string name="photo_widget_unavailable">এই উৎস থেকে ছবি লোড করা যায়নি</string>
     <string name="photo_widget_fit">পুরো ছবি</string>
+    <string name="group_apps_order_hint">নির্বাচিত অ্যাপগুলো আগে দেখানো হবে। ক্রম বদলাতে নির্বাচিত কোনো অ্যাপ চেপে ধরে টেনে নিন।</string>
+    <string name="reorder_group_app">গ্রুপের মধ্যে অ্যাপের ক্রম বদলান</string>
+    <string name="move_group_app_up">গ্রুপে অ্যাপকে উপরে সরান</string>
+    <string name="move_group_app_down">গ্রুপে অ্যাপকে নিচে সরান</string>
 </resources>

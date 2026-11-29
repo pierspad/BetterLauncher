@@ -281,21 +281,18 @@
     <string name="autostart_settings">السماح بالتشغيل التلقائي</string>
     <string name="app_info_settings">معلومات التطبيق وأذوناته</string>
     <string name="navigation_settings">التنقل في شاومي</string>
-    <string name="background_access_message">فعّل خدمة BetterLauncher الوحيدة في إمكانية وصول Android للقفل بالنقر المزدوج وحدود التطبيقات وإيماءات شاومي التي تختارها. يُعاد استخدام الإذن الموجود. إذا منع Android التفعيل، اسمح بالإعدادات المقيّدة.\n\nإذا توقفت الميزات، اختر بلا قيود في إعدادات البطارية وتحقق من التشغيل التلقائي على شاومي. يعني اللون الرمادي أن الهاتف لا يتيح تحققاً آلياً موثوقاً. تحقق من إعداد النظام ثم حدد مربع التأكيد أسفل الزر. هذه الخيارات ليست مطلوبة للاستخدام الأساسي للمشغل.</string>
+    <string name="background_access_message">فعّل خدمة BetterLauncher وحدها في إعدادات تسهيل الاستخدام في Android لقفل الشاشة بالنقر المزدوج وحدود التطبيقات وإيماءات Xiaomi التي تختارها. يُعاد استخدام الإذن الممنوح مسبقًا. إذا منع Android التفعيل، فاستخدم السماح بالإعدادات المقيّدة.\n\nإذا توقفت الميزات عن العمل، فتحقق من خيار بلا قيود في إعدادات البطارية ومن التشغيل التلقائي على Xiaomi. لا تظهر مؤشرات الحالة إلا إذا كان الجهاز يتيح اكتشافًا تلقائيًا موثوقًا؛ وإذا لم يظهر مؤشر، فتحقق من الإعداد مباشرةً في Android أو إعدادات الشركة المصنّعة. هذه الخيارات غير مطلوبة لاستخدام المشغّل بالميزات الأساسية.</string>
     <string name="xiaomi_gestures">إيماءات شاومي</string>
     <string name="xiaomi_gestures_message">تنقل اختياري لشاومي: اسحب من الجانب للرجوع ومن الأسفل للرئيسية أو للأعلى مع التوقف للتطبيقات الأخيرة. تستخدم الإيماءات خدمة وصول BetterLauncher نفسها لقفل الشاشة وحدود التطبيقات، مع مناطق لمس الحواف وتغيّر النوافذ. تعيد اللمسات غير المستخدمة محلياً دون حفظ بيانات الوصول أو إرسالها. تعمل فقط مع BetterLauncher كمشغل افتراضي وتتوقف عند القفل. قد تتأخر اللمسات أو تتعارض مع تطبيقات. احتفظ بالأزرار الثلاثة حتى تختبر الإيماءات. فعّل الخيار. إذا كانت إمكانية وصول BetterLauncher مفعّلة، فلا حاجة لإذن إضافي؛ وإلا افتح إعدادات إمكانية الوصول في Android. عطّلها هنا أو في إمكانية الوصول. لا تعيد إيماءات شاومي الأصلية وقد توقفها قيود البطارية.</string>
     <string name="background_access_short">دليل إمكانية الوصول</string>
-    <string name="accessibility_features">إمكانية الوصول: القفل وحدود التطبيقات</string>
+    <string name="accessibility_features">خدمة تسهيل الاستخدام</string>
     <string name="restricted_settings">السماح بالإعدادات المقيّدة</string>
     <string name="restricted_settings_message">قد يمنع Android إمكانية الوصول لتطبيق مثبت من APK. إذا كنت تثق بهذا التثبيت، افتح معلومات التطبيق ثم قائمة النقاط الثلاث واسمح بالإعدادات المقيّدة. أكّد على الهاتف ثم فعّل الخدمة المختارة. لا يستطيع BetterLauncher منح نفسه إذن النظام هذا.</string>
-    <string name="battery_setup_confirm">اخترت بلا قيود (تأكيد يدوي)</string>
-    <string name="autostart_setup_confirm">سمحت بالتشغيل التلقائي (تأكيد يدوي)</string>
     <string name="xiaomi_gesture_help">مساعدة الإيماءات</string>
     <string name="setup_complete">مكتمل</string>
     <string name="setup_pending">مطلوب</string>
     <string name="navigation_mode_action">اختيار الأزرار أو الإيماءات</string>
     <string name="restore_buttons_before_disable">قبل إيقاف هذه الإيماءات أعد التنقل بالأزرار الثلاثة. افتح إعدادات التنقل واختر الأزرار الثلاثة ثم أوقف هذا الخيار.</string>
-    <string name="setup_unverified">بحاجة إلى تحقق</string>
     <string name="game_gesture_repeat">كرّر الإيماءة خلال 3 ثوانٍ للتأكيد.</string>
     <string name="xiaomi_game_gesture_help">في الألعاب التي يتعرف عليها Android، كرّر الإيماءة نفسها خلال 3 ثوانٍ لتأكيد الرئيسية أو الرجوع أو التطبيقات الأخيرة. لفتح التطبيقات الأخيرة، اسحب للأعلى وتوقف قليلاً دون رفع إصبعك.</string>
     <string name="navigation_accessibility_required">فعّل إمكانية الوصول أولًا من دليل إمكانية الوصول.</string>
@@ -394,4 +391,8 @@
     <string name="photo_widget_choose">اختيار صورة</string>
     <string name="photo_widget_unavailable">تعذّر تحميل صورة من هذا المصدر</string>
     <string name="photo_widget_fit">الصورة كاملة</string>
+    <string name="group_apps_order_hint">التطبيقات المحددة تظهر أولاً. اضغط مطولاً على تطبيق محدد واسحبه لتغيير ترتيبه.</string>
+    <string name="reorder_group_app">إعادة ترتيب التطبيق داخل المجموعة</string>
+    <string name="move_group_app_up">نقل التطبيق إلى أعلى المجموعة</string>
+    <string name="move_group_app_down">نقل التطبيق إلى أسفل المجموعة</string>
 </resources>

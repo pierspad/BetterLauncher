@@ -98,10 +98,28 @@ class Prefs(private val context: Context) {
     // any other value is a built-in Android font family name (e.g. "serif").
     var fontFamily by string("FONT_FAMILY")
     var customFontPath by string("CUSTOM_FONT_PATH")
+    // Sentinel/zero preserve the previous global typography until explicitly customized.
+    var homeFontFamily by string("HOME_FONT_FAMILY", "__inherit__")
+    var drawerFontFamily by string("DRAWER_FONT_FAMILY", "__inherit__")
+    var fontsLinked by bool("FONTS_LINKED", true)
+    var homeTextSizeScale by float("HOME_TEXT_SIZE_SCALE", 0f)
+    var drawerTextSizeScale by float("DRAWER_TEXT_SIZE_SCALE", 0f)
+
+    fun surfaceFontFamily(home: Boolean): String =
+        (if (home || fontsLinked) homeFontFamily else drawerFontFamily)
+            .let { if (it == "__inherit__") fontFamily else it }
+
+    fun surfaceTextSizeScale(home: Boolean): Float =
+        (if (home || fontsLinked) homeTextSizeScale else drawerTextSizeScale)
+            .let { if (it == 0f) textSizeScale else it.coerceIn(0.5f, 1.5f) }
 
     var showHomeIcons by bool("SHOW_HOME_ICONS")
     var showDrawerIcons by bool("SHOW_DRAWER_ICONS")
     var drawerGroupsCollapsed by bool("DRAWER_GROUPS_COLLAPSED")
+    // Legacy key retained for backup compatibility. Its value seeds the narrower
+    // in-group ordering lock once for users who had enabled the former setting.
+    var homeLayoutLocked by bool("HOME_LAYOUT_LOCKED")
+    var drawerGroupOrderLocked by bool("DRAWER_GROUP_ORDER_LOCKED", homeLayoutLocked)
     var showHomeOnlyIcons by bool("SHOW_HOME_ONLY_ICONS")
     var useColorfulIcons by bool("USE_COLORFUL_ICONS")
 
@@ -247,6 +265,7 @@ class Prefs(private val context: Context) {
 
     // ---- Home-screen widget (single) ----
     var xiaomiGestures by bool("XIAOMI_GESTURES")
+    // Legacy manual confirmations remain registered solely for old backup compatibility.
     var batterySetupOpened by bool("BATTERY_SETUP_OPENED")
     var batterySetupConfirmed by bool("BATTERY_SETUP_CONFIRMED")
     var autostartSetupOpened by bool("AUTOSTART_SETUP_OPENED")
@@ -403,6 +422,40 @@ class Prefs(private val context: Context) {
         list.add(insertion, list.removeAt(from))
         folders = list
         return true
+    }
+
+    /** Reorders visible members while leaving hidden or unavailable members in their slots. */
+    fun moveFolderApp(
+        folderId: String,
+        appKey: String,
+        targetKey: String,
+        after: Boolean,
+        visibleKeys: List<String>,
+    ): Boolean {
+        val list = folders
+        val folder = list.firstOrNull { it.id == folderId } ?: return false
+        val visible = visibleKeys.toSet()
+        val positions = folder.apps.indices.filter { folder.apps[it] in visible }
+        val ordered = positions.map { folder.apps[it] }.toMutableList()
+        val from = ordered.indexOf(appKey)
+        val target = ordered.indexOf(targetKey)
+        if (from < 0 || target < 0 || from == target) return false
+        val insertion = target - (if (from < target) 1 else 0) + (if (after) 1 else 0)
+        if (from == insertion) return false
+        val moved = ordered.removeAt(from)
+        ordered.add(insertion, moved)
+        positions.forEachIndexed { index, slot -> folder.apps[slot] = ordered[index] }
+        folders = list
+        return true
+    }
+
+    fun moveFolderApp(folderId: String, appKey: String, up: Boolean, visibleKeys: List<String>): Boolean {
+        val ordered = folders.firstOrNull { it.id == folderId }?.apps
+            ?.filter { it in visibleKeys.toSet() } ?: return false
+        val index = ordered.indexOf(appKey)
+        val targetIndex = if (up) index - 1 else index + 1
+        if (index < 0 || targetIndex !in ordered.indices) return false
+        return moveFolderApp(folderId, appKey, ordered[targetIndex], after = !up, visibleKeys = visibleKeys)
     }
 
     // Toggles an app's membership in a folder and persists the change.

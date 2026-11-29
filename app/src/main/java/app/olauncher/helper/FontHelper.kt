@@ -1,6 +1,8 @@
 package app.olauncher.helper
 
 import android.content.Context
+import android.content.ContextWrapper
+import android.content.res.Configuration
 import android.graphics.Typeface
 import android.util.AttributeSet
 import android.view.LayoutInflater
@@ -53,6 +55,49 @@ object FontHelper {
         view.typeface = Typeface.create(base, view.typeface?.style ?: Typeface.NORMAL)
     }
 
+    private class SurfaceContext(base: Context, val family: String, private val source: LayoutInflater) : ContextWrapper(base) {
+        private val inflater by lazy { source.cloneInContext(this) }
+        override fun getSystemService(name: String): Any? =
+            if (name == Context.LAYOUT_INFLATER_SERVICE) inflater else super.getSystemService(name)
+    }
+
+    /** Each launcher surface gets its own scaled resources, including recycled rows. */
+    fun surfaceInflater(inflater: LayoutInflater, home: Boolean): LayoutInflater {
+        val prefs = Prefs(inflater.context)
+        val config = Configuration(inflater.context.resources.configuration).apply {
+            fontScale = prefs.surfaceTextSizeScale(home)
+        }
+        val configured = android.view.ContextThemeWrapper(inflater.context.createConfigurationContext(config), 0).apply {
+            theme.setTo(inflater.context.theme)
+        }
+        val context = SurfaceContext(configured, prefs.surfaceFontFamily(home), inflater)
+        return LayoutInflater.from(context)
+    }
+
+    private fun surfaceFamily(context: Context): String? {
+        var current = context
+        while (current is ContextWrapper) {
+            if (current is SurfaceContext) return current.family
+            val next = current.baseContext
+            if (next === current) break
+            current = next
+        }
+        return null
+    }
+
+    private fun applySurface(view: TextView, context: Context) {
+        val family = surfaceFamily(context)
+        if (family == null) { applyTo(view); return }
+        val base = when {
+            family.isBlank() -> return // Preserve the XML default family and weight.
+            family.startsWith(CUSTOM_PREFIX) -> runCatching {
+                Typeface.createFromFile(Prefs(context).customFontPath)
+            }.getOrNull() ?: return
+            else -> Typeface.create(family, Typeface.NORMAL)
+        }
+        view.typeface = Typeface.create(base, view.typeface?.style ?: Typeface.NORMAL)
+    }
+
     /** Installs the typeface-rewriting factory on the activity's LayoutInflater. */
     fun install(activity: AppCompatActivity) {
         val inflater = activity.layoutInflater
@@ -67,7 +112,7 @@ object FontHelper {
                 attrs: AttributeSet,
             ): View? {
                 val view = delegate.createView(parent, name, context, attrs)
-                    ?: if (typeface != null && name != "view") {
+                    ?: if ((typeface != null || surfaceFamily(context) != null) && name != "view") {
                         // AppCompat leaves some widgets to the platform inflater when it returns null.
                         // Create them here so explicit AppCompat tags and native TextClocks are styled too.
                         val prefix = if ('.' in name) null else "android.widget."
@@ -79,7 +124,7 @@ object FontHelper {
                     } else {
                         null
                     }
-                if (view is TextView) applyTo(view)
+                if (view is TextView) applySurface(view, context)
                 return view
             }
 

@@ -97,7 +97,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
     private var reorderBackCallback: OnBackPressedCallback? = null
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        _binding = FragmentHomeBinding.inflate(inflater, container, false)
+        _binding = FragmentHomeBinding.inflate(FontHelper.surfaceInflater(inflater, home = true), container, false)
         return binding.root
     }
 
@@ -338,7 +338,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
     // Keep the home apps text clear of the icons column when they are on the same side
     private fun applyAppsPaddingForIcons() {
         val base = 24.dpToPx()
-        val textSizeScale = prefs.textSizeScale
+        val textSizeScale = prefs.surfaceTextSizeScale(home = true)
         val iconScale = 1.0f + (textSizeScale - 1.0f) / 2.0f
         val reserve = (68 * iconScale).toInt().dpToPx()
         var left = base
@@ -1131,7 +1131,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
         val appCount = prefs.homeAppsNum
         val maxCount = maxOf(count, appCount)
         val topGap = maxCount - count
-        val textSizeScale = prefs.textSizeScale
+        val textSizeScale = prefs.surfaceTextSizeScale(home = true)
         val iconScale = 1.0f + (textSizeScale - 1.0f) / 2.0f
         val targetWidth = (48 * iconScale).toInt().dpToPx()
         val targetPadding = (12 * iconScale).toInt().dpToPx()

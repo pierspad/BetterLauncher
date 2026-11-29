@@ -281,21 +281,18 @@ För att ta bort måste den vara ≤ 2</string>
     <string name="autostart_settings">Tillåt automatisk start</string>
     <string name="app_info_settings">Appinformation och behörigheter</string>
     <string name="navigation_settings">Xiaomi-navigering</string>
-    <string name="background_access_message">Aktivera den enda BetterLauncher-tjänsten i Androids tillgänglighet för dubbeltryckslåsning, appgränser och valda Xiaomi-gester. Befintligt tillstånd återanvänds. Om Android blockerar aktiveringen, använd Tillåt begränsade inställningar.\n\nOm funktioner slutar fungera, välj Obegränsad för batteriet och kontrollera autostart på Xiaomi. Grått betyder att telefonen inte tillåter tillförlitlig automatisk kontroll. Kontrollera systeminställningen och markera sedan rutan under knappen. Alternativen behövs inte för grundläggande användning av startskärmen.</string>
+    <string name="background_access_message">Aktivera endast BetterLauncher-tjänsten i Androids tillgänglighetsinställningar för dubbeltryckslås, appgränser och de Xiaomi-gester du väljer. Ett redan beviljat tillstånd återanvänds. Om Android blockerar aktiveringen tillåter du begränsade inställningar.\n\nOm funktioner slutar fungera kontrollerar du Obegränsad i batteriinställningarna och autostart på Xiaomi. Statusindikatorer visas bara när enheten stöder tillförlitlig automatisk avläsning. Om ingen indikator visas kontrollerar du inställningen direkt i Android eller tillverkarens inställningar. Alternativen behövs inte för startprogrammets grundfunktioner.</string>
     <string name="xiaomi_gestures">Xiaomi-gester</string>
     <string name="xiaomi_gestures_message">Valfri Xiaomi-navigering: svep från sidan för Tillbaka, nerifrån för Hem, uppåt och håll för Senaste. Gesterna använder samma BetterLauncher-tillgänglighetstjänst som skärmlås och appgränser, med kantytor och fönsterbyten. Oanvända tryck spelas upp lokalt. Inga tillgänglighetsdata sparas eller skickas. Bara med BetterLauncher som standard; paus vid låst skärm. Kan fördröja tryck eller störa appar. Behåll de tre knapparna tills allt testats. Aktivera alternativet. Om BetterLaunchers tillgänglighet redan är aktiverad behövs inget ytterligare tillstånd; öppna annars Androids tillgänglighetsinställningar. Stäng av här eller i Tillgänglighet. Återställer inte inbyggda Xiaomi-gester; batteribegränsningar kan stoppa den.</string>
     <string name="background_access_short">Tillgänglighetsguide</string>
-    <string name="accessibility_features">Tillgänglighet: lås och appgränser</string>
+    <string name="accessibility_features">Tillgänglighetstjänst</string>
     <string name="restricted_settings">Tillåt begränsade inställningar</string>
     <string name="restricted_settings_message">Android kan blockera tillgänglighet för en app installerad via APK. Om du litar på installationen, öppna Appinformation, menyn med tre punkter och Tillåt begränsade inställningar. Bekräfta på telefonen och aktivera sedan vald tjänst. BetterLauncher kan inte ge sig själv denna systembehörighet.</string>
-    <string name="battery_setup_confirm">Jag valde Obegränsad (manuell bekräftelse)</string>
-    <string name="autostart_setup_confirm">Jag tillät automatisk start (manuell bekräftelse)</string>
     <string name="xiaomi_gesture_help">Hjälp med gester</string>
     <string name="setup_complete">Klart</string>
     <string name="setup_pending">Att göra</string>
     <string name="navigation_mode_action">Välj knappar eller gester</string>
     <string name="restore_buttons_before_disable">Återställ treknappsnavigering innan du stänger av dessa gester. Öppna navigeringsinställningar, välj tre knappar och stäng sedan av alternativet.</string>
-    <string name="setup_unverified">Behöver kontrolleras</string>
     <string name="game_gesture_repeat">Upprepa gesten inom 3 sekunder för att bekräfta.</string>
     <string name="xiaomi_game_gesture_help">I spel som Android identifierar upprepar du samma gest inom 3 sekunder för att bekräfta Hem, Tillbaka eller Senaste. Svep uppåt och pausa kort utan att lyfta fingret för Senaste.</string>
     <string name="navigation_accessibility_required">Aktivera först tillgänglighet via tillgänglighetsguiden.</string>
@@ -394,4 +391,8 @@ För att ta bort måste den vara ≤ 2</string>
     <string name="photo_widget_choose">Välj foto</string>
     <string name="photo_widget_unavailable">Det gick inte att läsa in ett foto från den här källan</string>
     <string name="photo_widget_fit">Hela fotot</string>
+    <string name="group_apps_order_hint">Valda appar visas först. Håll ned en vald app och dra den för att ändra ordningen.</string>
+    <string name="reorder_group_app">Ordna om appen i gruppen</string>
+    <string name="move_group_app_up">Flytta upp appen i gruppen</string>
+    <string name="move_group_app_down">Flytta ned appen i gruppen</string>
 </resources><!-- Swedish -->

@@ -1,0 +1,4 @@
+<resources>
+    <string name="lock_layout">נעילת סדר האפליקציות בקבוצות</string>
+    <string name="lock_layout_summary">מניעת שינוי סדר האפליקציות בתוך כל קבוצה</string>
+</resources>

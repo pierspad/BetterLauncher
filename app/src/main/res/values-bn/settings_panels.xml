@@ -1,0 +1,4 @@
+<resources>
+    <string name="lock_layout">গ্রুপে অ্যাপের ক্রম লক করুন</string>
+    <string name="lock_layout_summary">প্রতিটি গ্রুপের মধ্যে অ্যাপের ক্রম বদলানো আটকান</string>
+</resources>

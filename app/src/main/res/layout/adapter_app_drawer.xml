@@ -17,6 +17,20 @@
         android:paddingVertical="@dimen/app_padding_vertical"
         android:text="@string/app" />
 
+    <androidx.appcompat.widget.AppCompatImageView
+        android:id="@+id/appOrderDragHandle"
+        android:layout_width="48dp"
+        android:layout_height="match_parent"
+        android:layout_gravity="end|center_vertical"
+        android:contentDescription="@string/reorder_group_app"
+        android:importantForAccessibility="no"
+        android:paddingStart="14dp"
+        android:paddingEnd="10dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_drag_handle"
+        android:visibility="gone"
+        app:tint="?attr/primaryColorTrans80" />
+
     <ImageView
         android:id="@+id/otherProfileIndicator"
         android:layout_width="5dp"

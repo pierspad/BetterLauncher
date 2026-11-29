@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_appearance">Вигляд шрифту</string>
+    <string name="font_settings">Налаштування</string>
+    <string name="font_surface">Налаштувати</string>
+    <string name="font_home">Головний екран</string>
+    <string name="font_drawer">Drawer</string>
+    <string name="font_same_for_both">Спільний стиль: головний екран і Drawer</string>
+    <string name="font_link_surfaces">Синхронізувати шрифт і розмір головного екрана та Drawer</string>
+    <string name="font_family">Сімейство шрифтів</string>
+    <string name="font_size">Розмір тексту</string>
+    <string name="font_size_follow_settings">Використовувати загальний розмір тексту</string>
+    <string name="font_size_format">%.1f×</string>
+    <string name="font_custom_current">Поточний власний шрифт</string>
+    <string name="font_manage_custom">Керувати власними шрифтами…</string>
+</resources>

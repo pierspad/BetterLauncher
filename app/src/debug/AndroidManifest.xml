@@ -2,6 +2,10 @@
     <application>
         <activity
             android:name=".SettingsLifecycleHostActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:autoRemoveFromRecents="true"
+            android:taskAffinity="${applicationId}.regression" />
     </application>
 </manifest>

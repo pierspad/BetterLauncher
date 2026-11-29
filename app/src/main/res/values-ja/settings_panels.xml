@@ -1,0 +1,4 @@
+<resources>
+    <string name="lock_layout">グループ内のアプリ順をロック</string>
+    <string name="lock_layout_summary">各グループ内でアプリを並べ替えられないようにする</string>
+</resources>

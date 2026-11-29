@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_appearance">Aparença del tipus de lletra</string>
+    <string name="font_settings">Configuració</string>
+    <string name="font_surface">Personalitza</string>
+    <string name="font_home">Inici</string>
+    <string name="font_drawer">Drawer</string>
+    <string name="font_same_for_both">Estil compartit: inici i Drawer</string>
+    <string name="font_link_surfaces">Sincronitza el tipus de lletra i la mida entre inici i Drawer</string>
+    <string name="font_family">Tipus de lletra</string>
+    <string name="font_size">Mida del text</string>
+    <string name="font_size_follow_settings">Utilitza la mida general del text</string>
+    <string name="font_size_format">%.1f×</string>
+    <string name="font_custom_current">Tipus de lletra personalitzat actual</string>
+    <string name="font_manage_custom">Gestiona els tipus de lletra personalitzats…</string>
+</resources>

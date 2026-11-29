@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_appearance">Lettertype-uiterlijk</string>
+    <string name="font_settings">Instellingen</string>
+    <string name="font_surface">Aanpassen</string>
+    <string name="font_home">Startscherm</string>
+    <string name="font_drawer">Drawer</string>
+    <string name="font_same_for_both">Gedeelde stijl: startscherm en Drawer</string>
+    <string name="font_link_surfaces">Lettertype en grootte synchroniseren tussen startscherm en Drawer</string>
+    <string name="font_family">Lettertypefamilie</string>
+    <string name="font_size">Tekstgrootte</string>
+    <string name="font_size_follow_settings">Algemene tekstgrootte gebruiken</string>
+    <string name="font_size_format">%.1f×</string>
+    <string name="font_custom_current">Huidig aangepast lettertype</string>
+    <string name="font_manage_custom">Aangepaste lettertypen beheren…</string>
+</resources>

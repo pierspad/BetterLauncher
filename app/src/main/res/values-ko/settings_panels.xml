@@ -1,0 +1,4 @@
+<resources>
+    <string name="lock_layout">그룹 내 앱 순서 잠금</string>
+    <string name="lock_layout_summary">각 그룹 내 앱 순서 변경 방지</string>
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_appearance">字体外观</string>
+    <string name="font_settings">设置</string>
+    <string name="font_surface">自定义</string>
+    <string name="font_home">主屏幕</string>
+    <string name="font_drawer">Drawer</string>
+    <string name="font_same_for_both">共享样式：主屏幕和 Drawer</string>
+    <string name="font_link_surfaces">同步主屏幕和 Drawer 的字体与大小</string>
+    <string name="font_family">字体系列</string>
+    <string name="font_size">文字大小</string>
+    <string name="font_size_follow_settings">使用全局文字大小</string>
+    <string name="font_size_format">%.1f×</string>
+    <string name="font_custom_current">当前自定义字体</string>
+    <string name="font_manage_custom">管理自定义字体…</string>
+</resources>

@@ -12,7 +12,7 @@ import app.olauncher.ui.SettingsSearch
 fun runAttachedSettingsHierarchyRegression(instrumentation: android.app.Instrumentation) {
     val activity = instrumentation.startActivitySync(Intent(
         instrumentation.targetContext, SettingsLifecycleHostActivity::class.java
-    ).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+    ).putExtra(SettingsLifecycleHostActivity.REGRESSION_EXTRA, true).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
     fun main(block: () -> Unit) {
         var failure: Throwable? = null
         instrumentation.runOnMainSync { try { block() } catch (error: Throwable) { failure = error } }
@@ -31,7 +31,17 @@ fun runAttachedSettingsHierarchyRegression(instrumentation: android.app.Instrume
                 activity.setContentView(root)
             }
             instrumentation.waitForIdleSync()
-            main { search = SettingsSearch(activity, root.findViewById<LinearLayout>(R.id.scrollLayout)) }
+            main {
+                val context = object : android.content.ContextWrapper(activity) {
+                    override fun getSharedPreferences(name: String, mode: Int) =
+                        super.getSharedPreferences("attached-settings-$name", mode)
+                }
+                context.getSharedPreferences("settings_sections", android.content.Context.MODE_PRIVATE).edit().apply {
+                    listOf("settings:appearance", "settings:layout_positioning", "settings:settings_icons_title", "settings:gestures")
+                        .forEach { putBoolean(it, true) }
+                }.commit()
+                search = SettingsSearch(context, root.findViewById<LinearLayout>(R.id.scrollLayout))
+            }
             // Disappearing-view animations finish asynchronously and can clear a
             // reparented child's parent after it has already joined the new body.
             Thread.sleep(700)
@@ -46,6 +56,21 @@ fun runAttachedSettingsHierarchyRegression(instrumentation: android.app.Instrume
                     group.createAccessibilityNodeInfo()?.recycle()
                 }
                 verify(root)
+                for (id in listOf(R.id.reorderItems, R.id.switchDrawerIcons, R.id.swipeLeftApp, R.id.homeOpacitySeekBar)) {
+                    val control = root.findViewById<View>(id)
+                    val body = control.parent as ViewGroup
+                    check(body.isAttachedToWindow) { "Inline setting was detached: $id" }
+                    var parent: View? = control
+                    while (parent != null) {
+                        check(parent.visibility == View.VISIBLE) { "Inline setting was collapsed: $id" }
+                        parent = parent.parent as? View
+                    }
+                }
+                for (tag in listOf("settings:appearance", "settings:layout_positioning", "settings:settings_icons_title", "settings:gestures")) {
+                    val title = root.findViewWithTag<android.widget.TextView>(tag)
+                    check((title.parent as ViewGroup).childCount == 1) { "Expanded section still has a collapse button: $tag" }
+                }
+                check(root.findViewById<android.widget.TextView>(R.id.fontAppearanceRow).compoundDrawablesRelative[2] == null)
                 root.addFocusables(arrayListOf(), View.FOCUS_FORWARD)
                 val editor = root.findViewById<EditText>(R.id.settingsSearch)
                 editor.requestFocus()

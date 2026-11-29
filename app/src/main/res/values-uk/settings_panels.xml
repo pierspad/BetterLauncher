@@ -1,0 +1,4 @@
+<resources>
+    <string name="lock_layout">Заблокувати порядок програм у групах</string>
+    <string name="lock_layout_summary">Заборонити змінювати порядок програм у кожній групі</string>
+</resources>

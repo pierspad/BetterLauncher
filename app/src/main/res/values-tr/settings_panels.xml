@@ -1,0 +1,4 @@
+<resources>
+    <string name="lock_layout">Gruplardaki uygulama sırasını kilitle</string>
+    <string name="lock_layout_summary">Her gruptaki uygulamaların sıralamasını değiştirmeyi önle</string>
+</resources>

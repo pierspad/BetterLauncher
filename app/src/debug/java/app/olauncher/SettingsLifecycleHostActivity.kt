@@ -1,15 +1,22 @@
 package app.olauncher
 
 import android.os.Bundle
-import androidx.fragment.app.FragmentActivity
+import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
+import app.olauncher.helper.FontHelper
 import app.olauncher.ui.SettingsFragment
 
 /** Debug-only host for lifecycle regressions that must not launch the launcher UI. */
-class SettingsLifecycleHostActivity : FragmentActivity() {
+class SettingsLifecycleHostActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        FontHelper.reload(this)
+        FontHelper.install(this)
         super.onCreate(savedInstanceState)
+        if (!intent.getBooleanExtra(REGRESSION_EXTRA, false)) {
+            finishAndRemoveTask()
+            return
+        }
         if (savedInstanceState == null) {
             wasDestroyedWithoutView = false
             val fragment = SettingsFragment()
@@ -29,6 +36,7 @@ class SettingsLifecycleHostActivity : FragmentActivity() {
     }
 
     companion object {
+        const val REGRESSION_EXTRA = "app.olauncher.REGRESSION_HOST"
         private const val SETTINGS_TAG = "settings-lifecycle-regression"
 
         @Volatile

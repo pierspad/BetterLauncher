@@ -153,6 +153,9 @@ class TranslationsAndMetadataTest(unittest.TestCase):
 
     def test_settings_search_tags_reference_translated_strings(self):
         android = "{http://schemas.android.com/apk/res/android}"
+        resource_keys = set()
+        for resource_file in (RES_DIR / "values").glob("*.xml"):
+            resource_keys.update(parse_strings_xml(resource_file)[0])
         for layout in sorted(RES_DIR.glob("layout*/fragment_settings.xml")):
             tags = [
                 elem.get(android + "tag", "")
@@ -167,9 +170,23 @@ class TranslationsAndMetadataTest(unittest.TestCase):
             with self.subTest(layout=layout.parent.name):
                 self.assertTrue(keys, "Settings must expose localized search tags")
                 self.assertFalse(
-                    keys - self.base_strings.keys(),
-                    f"Search keys missing string resources: {sorted(keys - self.base_strings.keys())}",
+                    keys - resource_keys,
+                    f"Search keys missing string resources: {sorted(keys - resource_keys)}",
                 )
+
+    def test_customization_panel_translations(self):
+        for filename in ("font_editor_strings.xml", "settings_panels.xml"):
+            default, _, _ = parse_strings_xml(RES_DIR / "values" / filename)
+            for locale in self.localized_files:
+                path = locale.with_name(filename)
+                with self.subTest(locale=locale.parent.name, file=filename):
+                    localized, _, duplicates = parse_strings_xml(path)
+                    self.assertFalse(duplicates)
+                    self.assertEqual(set(default), set(localized))
+                    self.assertTrue(all(value.strip() for value in localized.values()))
+                    for key in default:
+                        self.assertEqual(normalize_format_specifiers(default[key]),
+                                         normalize_format_specifiers(localized[key]))
 
     def test_hebrew_folders_are_synchronized(self):
         he_strings, _, _ = parse_strings_xml(RES_DIR / "values-he" / "strings.xml")

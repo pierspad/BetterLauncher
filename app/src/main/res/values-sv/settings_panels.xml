@@ -1,0 +1,4 @@
+<resources>
+    <string name="lock_layout">Lås appordningen i grupper</string>
+    <string name="lock_layout_summary">Förhindra omordning av appar i varje grupp</string>
+</resources>

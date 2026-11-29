@@ -74,6 +74,9 @@ class AppDrawerAdapter(
     private val folderManageListener: (String) -> Unit = {},
     private val folderEditListener: (String) -> Unit = {},
     private val folderMoveListener: (String, Boolean) -> Unit = { _, _ -> },
+    private val groupedAppOrderEnabled: () -> Boolean = { false },
+    private val startGroupedAppDrag: (ViewHolder) -> Unit = {},
+    private val groupedAppMoveListener: (String, String, Boolean) -> Unit = { _, _, _ -> },
     private val groupsCollapsed: () -> Boolean = { false },
     private val startFolderDrag: (FolderHeaderViewHolder) -> Unit = {},
     private val groupsToggleListener: () -> Unit = {},
@@ -298,22 +301,40 @@ class AppDrawerAdapter(
                 is GroupsSectionViewHolder -> if (appModel is AppModel.GroupsSection)
                     holder.bind(appModel.collapsed, groupsToggleListener)
 
-                is ViewHolder -> holder.bind(
-                    flag,
-                    appLabelGravity,
-                    myUserHandle,
-                    appModel,
-                    isAppLocked,
-                    isAppLimited,
-                    appLimitLevel,
-                    appCooldownRemainingMillis,
-                    appClickListener,
-                    appDeleteListener,
-                    appInfoListener,
-                    appHideListener,
-                    appRenameListener,
-                    appFolderListener,
-                )
+                is ViewHolder -> {
+                    val app = appModel as? AppModel.App
+                    val reorderable = groupedAppOrderEnabled() && app?.drawerGroupId != null
+                    val groupMembers = if (reorderable) currentList.filterIsInstance<AppModel.App>()
+                        .filter { it.drawerGroupId == app?.drawerGroupId }
+                        .map { "${it.appPackage}|${it.user}" }
+                    else emptyList()
+                    val key = app?.let { "${it.appPackage}|${it.user}" }
+                    val folderId = app?.drawerGroupId
+                    holder.bind(
+                        flag,
+                        appLabelGravity,
+                        myUserHandle,
+                        appModel,
+                        isAppLocked,
+                        isAppLimited,
+                        appLimitLevel,
+                        appCooldownRemainingMillis,
+                        appClickListener,
+                        appDeleteListener,
+                        appInfoListener,
+                        appHideListener,
+                        appRenameListener,
+                        appFolderListener,
+                        canReorderGroupedApp = reorderable,
+                        startGroupedAppDrag = startGroupedAppDrag,
+                        moveGroupedAppUp = if (key != null && folderId != null && groupMembers.indexOf(key) > 0) {
+                            { groupedAppMoveListener(folderId, key, true) }
+                        } else null,
+                        moveGroupedAppDown = if (key != null && folderId != null && groupMembers.indexOf(key) in 0 until groupMembers.lastIndex) {
+                            { groupedAppMoveListener(folderId, key, false) }
+                        } else null,
+                    )
+                }
             }
         } catch (e: Exception) {
             e.printStackTrace()
@@ -565,6 +586,13 @@ class AppDrawerAdapter(
         RecyclerView.ViewHolder(binding.root) {
         private var renameWatcher: TextWatcher? = null
         private val prefs = Prefs(binding.root.context)
+        private val moveActions = mutableListOf<Int>()
+        private val rowBackground = binding.root.background
+
+        fun setDragging(dragging: Boolean) {
+            if (dragging) binding.root.setBackgroundResource(R.drawable.rounded_dialog_surface)
+            else binding.root.background = rowBackground
+        }
 
         private var iconJob: Job? = null
         private val iconPlaceholder = Color.TRANSPARENT.toDrawable()
@@ -627,6 +655,7 @@ class AppDrawerAdapter(
             }
         }
 
+        @SuppressLint("ClickableViewAccessibility") // Drag-only handle; row exposes explicit move actions to accessibility.
         fun bind(
             flag: Int,
             appLabelGravity: Int,
@@ -642,12 +671,45 @@ class AppDrawerAdapter(
             appHideListener: (AppModel, Int) -> Unit,
             appRenameListener: (AppModel, String) -> Unit,
             appFolderListener: (AppModel) -> Unit,
+            canReorderGroupedApp: Boolean,
+            startGroupedAppDrag: (ViewHolder) -> Unit,
+            moveGroupedAppUp: (() -> Unit)?,
+            moveGroupedAppDown: (() -> Unit)?,
         ) = with(binding) {
             appHideLayout.visibility = View.GONE
             renameLayout.visibility = View.GONE
             appTitle.visibility = View.VISIBLE
             val inGroup = (appModel as? AppModel.App)?.drawerGroupId != null
-            appTitle.updatePaddingRelative(start = (if (inGroup) 56 else 24).dpToPx())
+            appOrderDragHandle.isVisible = canReorderGroupedApp
+            appTitle.updatePaddingRelative(
+                start = (if (inGroup) 56 else 24).dpToPx(),
+                end = (if (canReorderGroupedApp) 56 else 24).dpToPx(),
+            )
+            appOrderDragHandle.contentDescription = appTitle.context.getString(R.string.reorder_group_app)
+            appOrderDragHandle.setOnTouchListener { _, event ->
+                if (!canReorderGroupedApp) return@setOnTouchListener false
+                when (event.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> {
+                        startGroupedAppDrag(this@ViewHolder)
+                        true
+                    }
+                    MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL, MotionEvent.ACTION_MOVE -> true
+                    else -> false
+                }
+            }
+            appOrderDragHandle.isFocusable = false
+
+            moveActions.forEach { ViewCompat.removeAccessibilityAction(root, it) }
+            moveActions.clear()
+            fun addMoveAction(label: Int, move: (() -> Unit)?) {
+                if (move == null) return
+                moveActions += ViewCompat.addAccessibilityAction(root, root.context.getString(label)) { _, _ ->
+                    move()
+                    true
+                }
+            }
+            addMoveAction(R.string.move_group_app_up, moveGroupedAppUp)
+            addMoveAction(R.string.move_group_app_down, moveGroupedAppDown)
 
             // Show indicators in title based on app type and state
             val builder = SpannableStringBuilder(appModel.appLabel)

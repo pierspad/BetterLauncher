@@ -1,0 +1,4 @@
+<resources>
+    <string name="lock_layout">قفل ترتيب التطبيقات في المجموعات</string>
+    <string name="lock_layout_summary">منع إعادة ترتيب التطبيقات داخل كل مجموعة</string>
+</resources>

@@ -1,0 +1,4 @@
+<resources>
+    <string name="lock_layout">समूहों में ऐप क्रम लॉक करें</string>
+    <string name="lock_layout_summary">हर समूह में ऐप का क्रम बदलने से रोकें</string>
+</resources>

@@ -19,6 +19,8 @@ internal class SettingsSection(context: Context, card: LinearLayout) {
     val body = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
     private val store = context.getSharedPreferences("settings_sections", Context.MODE_PRIVATE)
     private val key = title.tag.toString()
+    private val collapsible = title.tag !in setOf("settings:appearance", "settings:layout_positioning",
+        "settings:settings_icons_title", "settings:gestures")
     private var collapsed = store.getBoolean(key, false)
     private var searching = false
     private val toggle = AppCompatImageButton(context)
@@ -55,7 +57,7 @@ internal class SettingsSection(context: Context, card: LinearLayout) {
                 update(searching)
             }
         }
-        header.addView(toggle, LinearLayout.LayoutParams(size, size))
+        if (collapsible) header.addView(toggle, LinearLayout.LayoutParams(size, size))
         card.addView(header, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
             topMargin = titleMargins.topMargin
             bottomMargin = titleMargins.bottomMargin
@@ -68,7 +70,7 @@ internal class SettingsSection(context: Context, card: LinearLayout) {
 
     fun update(searching: Boolean) {
         this.searching = searching
-        val closed = collapsed && !searching
+        val closed = collapsible && collapsed && !searching
         body.visibility = if (closed) View.GONE else View.VISIBLE
         toggle.setImageResource(if (closed) R.drawable.ic_section_expand else R.drawable.ic_section_collapse)
         toggle.contentDescription = title.context.getString(

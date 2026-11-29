@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_appearance">Aspetto dei caratteri</string>
+    <string name="font_settings">Impostazioni</string>
+    <string name="font_surface">Personalizza</string>
+    <string name="font_home">Home</string>
+    <string name="font_drawer">Drawer</string>
+    <string name="font_same_for_both">Stile condiviso: Home e Drawer</string>
+    <string name="font_link_surfaces">Sincronizza carattere e dimensione tra Home e Drawer</string>
+    <string name="font_family">Tipo di carattere</string>
+    <string name="font_size">Dimensione del testo</string>
+    <string name="font_size_follow_settings">Usa la dimensione generale</string>
+    <string name="font_size_format">%.1f×</string>
+    <string name="font_custom_current">Carattere personalizzato attuale</string>
+    <string name="font_manage_custom">Gestisci caratteri personalizzati…</string>
+</resources>

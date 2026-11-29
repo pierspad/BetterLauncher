@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_appearance">Schriftbild</string>
+    <string name="font_settings">Einstellungen</string>
+    <string name="font_surface">Anpassen</string>
+    <string name="font_home">Startbildschirm</string>
+    <string name="font_drawer">Drawer</string>
+    <string name="font_same_for_both">Gemeinsamer Stil: Startseite und Drawer</string>
+    <string name="font_link_surfaces">Schriftart und Größe zwischen Startseite und Drawer synchronisieren</string>
+    <string name="font_family">Schriftart</string>
+    <string name="font_size">Textgröße</string>
+    <string name="font_size_follow_settings">Allgemeine Textgröße verwenden</string>
+    <string name="font_size_format">%.1f×</string>
+    <string name="font_custom_current">Aktuelle benutzerdefinierte Schrift</string>
+    <string name="font_manage_custom">Benutzerdefinierte Schriften verwalten…</string>
+</resources>

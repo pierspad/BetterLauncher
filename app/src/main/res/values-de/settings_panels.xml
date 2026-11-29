@@ -1,0 +1,4 @@
+<resources>
+    <string name="lock_layout">App-Reihenfolge in Gruppen sperren</string>
+    <string name="lock_layout_summary">Neuanordnen von Apps innerhalb einer Gruppe verhindern</string>
+</resources>

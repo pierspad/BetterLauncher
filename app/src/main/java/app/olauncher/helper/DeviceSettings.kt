@@ -3,6 +3,7 @@ package app.olauncher.helper
 import android.content.Context
 import android.content.Intent
 import androidx.core.net.toUri
+import android.app.AppOpsManager
 import android.os.Build
 import android.provider.Settings
 
@@ -13,8 +14,8 @@ internal object DeviceSettings {
     /** null means the vendor restriction cannot be verified with Android's public API. */
     fun batteryUnrestricted(context: Context): Boolean? {
         // OEM background policies are separate from Android's Doze allowlist.
-        // These vendors need explicit user confirmation; Doze cannot certify
-        // their additional restrictions. This list is conservative, not exhaustive.
+        // Doze cannot verify these vendors' additional background restrictions.
+        // Report their OEM-specific state as unknown. This list is conservative, not exhaustive.
         if (listOf(Build.MANUFACTURER, Build.BRAND).any {
                 it.lowercase(java.util.Locale.ROOT) in setOf(
                     "xiaomi", "redmi", "poco", "huawei", "honor", "oppo", "realme",
@@ -25,6 +26,28 @@ internal object DeviceSettings {
             (context.getSystemService(Context.POWER_SERVICE) as android.os.PowerManager)
                 .isIgnoringBatteryOptimizations(context.packageName)
         }.getOrNull()
+    }
+
+    /**
+     * Reads MIUI's AutoStart app-op when the vendor API is available. Other devices,
+     * blocked reflection, and MIUI's default/unknown modes remain unknown so the UI
+     * can omit a status indicator instead of asking the user to confirm one manually.
+     */
+    @android.annotation.SuppressLint("PrivateApi") // Optional MIUI read; unsupported or blocked access deliberately returns unknown.
+    fun autostartAllowed(context: Context): Boolean? {
+        if (!isXiaomi()) return null
+        return runCatching {
+            val api = Class.forName("android.miui.AppOpsUtils")
+            val method = api.getMethod("getApplicationAutoStart", Context::class.java, String::class.java)
+            val mode = method.invoke(null, context.applicationContext, context.packageName) as? Int
+            autostartAllowedFromMode(mode)
+        }.getOrNull()
+    }
+
+    internal fun autostartAllowedFromMode(mode: Int?): Boolean? = when (mode) {
+        AppOpsManager.MODE_ALLOWED -> true
+        AppOpsManager.MODE_IGNORED, AppOpsManager.MODE_ERRORED -> false
+        else -> null
     }
 
     fun appInfo(context: Context) = open(context, Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS,

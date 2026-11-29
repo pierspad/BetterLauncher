@@ -282,21 +282,18 @@ Para remover, deve ser ≤ 2</string>
     <string name="autostart_settings">Permitir inicialização automática</string>
     <string name="app_info_settings">Informações e permissões do app</string>
     <string name="navigation_settings">Navegação Xiaomi</string>
-    <string name="background_access_message">Ative o único serviço BetterLauncher na Acessibilidade do Android para bloqueio com toque duplo, limites de apps e os gestos Xiaomi escolhidos. A permissão existente é reutilizada. Se o Android bloquear, use Permitir configurações restritas.\n\nSe as funções pararem, escolha Sem restrições na bateria e confira o início automático na Xiaomi. O cinza indica que o aparelho não permite uma verificação automática confiável. Verifique a opção no sistema e confirme a caixa abaixo do botão. Essas opções não são necessárias para o uso básico do launcher.</string>
+    <string name="background_access_message">Ative somente o serviço do BetterLauncher na Acessibilidade do Android para bloquear com dois toques, limitar apps e usar os gestos Xiaomi que você escolher. A permissão já concedida será reutilizada. Se o Android bloquear a ativação, permita as configurações restritas.\n\nSe os recursos pararem de funcionar, confira a opção Sem restrições nas configurações de bateria e a inicialização automática na Xiaomi. Os indicadores de status só aparecem quando o dispositivo permite uma detecção automática confiável; se nenhum aparecer, confira a configuração diretamente no Android ou nas opções do fabricante. Essas opções não são necessárias para os recursos básicos do launcher.</string>
     <string name="xiaomi_gestures">Gestos Xiaomi</string>
     <string name="xiaomi_gestures_message">Navegação opcional para Xiaomi: deslize pelas laterais para Voltar, de baixo para Início, ou para cima e segure para Recentes. Os gestos usam o mesmo serviço de acessibilidade do BetterLauncher que o bloqueio e os limites de apps, com áreas de toque e mudanças de janela. Toques não usados são reproduzidos localmente. Não salva nem transmite dados de acessibilidade. Só com BetterLauncher padrão; pausa na tela bloqueada. Pode atrasar toques ou interferir em apps. Mantenha os três botões até testar. Ative a opção. Se a acessibilidade do BetterLauncher já estiver ativa, não é necessária outra permissão; caso contrário, abra as configurações de acessibilidade do Android. Desative aqui ou em Acessibilidade. Não restaura gestos nativos; restrições de bateria podem pará-lo.</string>
     <string name="background_access_short">Guia de acessibilidade</string>
-    <string name="accessibility_features">Acessibilidade: bloqueio e limites</string>
+    <string name="accessibility_features">Serviço de acessibilidade</string>
     <string name="restricted_settings">Permitir configurações restritas</string>
     <string name="restricted_settings_message">O Android pode bloquear a acessibilidade de um app instalado por APK. Se confiar nesta instalação, abra Informações do app, o menu de três pontos e Permitir configurações restritas. Confirme no telefone e depois ative o serviço escolhido. O BetterLauncher não pode conceder a si mesmo essa permissão do sistema.</string>
-    <string name="battery_setup_confirm">Escolhi Sem restrições (confirmação manual)</string>
-    <string name="autostart_setup_confirm">Permiti a inicialização automática (confirmação manual)</string>
     <string name="xiaomi_gesture_help">Ajuda com gestos</string>
     <string name="setup_complete">Concluído</string>
     <string name="setup_pending">Pendente</string>
     <string name="navigation_mode_action">Escolher botões ou gestos</string>
     <string name="restore_buttons_before_disable">Antes de desativar estes gestos, restaure os três botões. Abra as configurações de navegação, escolha três botões e desative esta opção.</string>
-    <string name="setup_unverified">A verificar</string>
     <string name="game_gesture_repeat">Repita o gesto em até 3 segundos para confirmar.</string>
     <string name="xiaomi_game_gesture_help">Nos jogos identificados pelo Android, repita o mesmo gesto em até 3 segundos para confirmar Início, Voltar ou Recentes. Para Recentes, deslize para cima e faça uma breve pausa sem levantar o dedo.</string>
     <string name="reorder_save">Salvar</string>
@@ -395,4 +392,8 @@ Para remover, deve ser ≤ 2</string>
     <string name="photo_widget_choose">Escolher foto</string>
     <string name="photo_widget_unavailable">Não foi possível carregar uma foto desta origem</string>
     <string name="photo_widget_fit">Foto inteira</string>
+    <string name="group_apps_order_hint">Os apps selecionados aparecem primeiro. Toque e segure um app selecionado e arraste-o para mudar a ordem.</string>
+    <string name="reorder_group_app">Reordenar o app dentro do grupo</string>
+    <string name="move_group_app_up">Mover o app para cima no grupo</string>
+    <string name="move_group_app_down">Mover o app para baixo no grupo</string>
 </resources><!-- Portuguese -->

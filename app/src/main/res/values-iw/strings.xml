@@ -275,21 +275,18 @@
     <string name="autostart_settings">אפשר הפעלה אוטומטית</string>
     <string name="app_info_settings">פרטי היישום והרשאות</string>
     <string name="navigation_settings">ניווט Xiaomi</string>
-    <string name="background_access_message">הפעילו את שירות BetterLauncher היחיד בנגישות Android לנעילה בהקשה כפולה, להגבלות יישומים ולמחוות Xiaomi שבחרתם. הרשאה קיימת מנוצלת מחדש. אם Android חוסם את ההפעלה, אפשרו הגדרות מוגבלות.\n\nאם התכונות מפסיקות לפעול, בחרו ללא הגבלה בהגדרות הסוללה ובדקו הפעלה אוטומטית ב-Xiaomi. אפור מציין שהטלפון אינו מאפשר בדיקה אוטומטית אמינה. בדקו את הגדרת המערכת ואז סמנו את התיבה מתחת לכפתור. האפשרויות אינן נדרשות לשימוש בסיסי במשגר.</string>
+    <string name="background_access_message">הפעל בהגדרות הנגישות של Android רק את השירות של BetterLauncher לצורך נעילה בהקשה כפולה, הגבלות אפליקציות ומחוות Xiaomi שתבחר. נעשה שימוש חוזר בהרשאה שכבר ניתנה. אם Android חוסם את ההפעלה, השתמש באפשרות לאפשר הגדרות מוגבלות.\n\nאם תכונות מפסיקות לפעול, בדוק את האפשרות ללא הגבלה בהגדרות הסוללה ואת ההפעלה האוטומטית ב-Xiaomi. מחווני מצב מופיעים רק כשהמכשיר מאפשר זיהוי אוטומטי אמין; אם לא מופיע מחוון, בדוק את ההגדרה ישירות ב-Android או בהגדרות היצרן. האפשרויות האלה אינן נחוצות לתכונות הבסיסיות של המשגר.</string>
     <string name="xiaomi_gestures">מחוות Xiaomi</string>
     <string name="xiaomi_gestures_message">ניווט אופציונלי ל-Xiaomi: החלקה מהצד לחזרה, מלמטה לבית, למעלה והחזקה ליישומים אחרונים. המחוות משתמשות באותו שירות נגישות של BetterLauncher כמו נעילת המסך והגבלות היישומים, עם אזורי מגע בקצוות ושינויי חלונות. נגיעות שלא שימשו למחווה משוחזרות מקומית. נתוני נגישות אינם נשמרים או נשלחים. פועל רק כש-BetterLauncher הוא ברירת המחדל ומושהה בנעילה. עלול להאט נגיעות או להתנגש ביישומים. השאירו שלושה כפתורים עד לבדיקת כל המחוות. הפעילו את האפשרות. אם הנגישות של BetterLauncher כבר פעילה, אין צורך בהרשאה נוספת; אחרת פתחו את הגדרות הנגישות של Android. ניתן לכבות כאן או בנגישות. אינו משחזר מחוות מקוריות; מגבלות סוללה עלולות לעצור אותו.</string>
     <string name="background_access_short">מדריך נגישות</string>
-    <string name="accessibility_features">נגישות: נעילה ומגבלות יישומים</string>
+    <string name="accessibility_features">שירות נגישות</string>
     <string name="restricted_settings">אפשר הגדרות מוגבלות</string>
     <string name="restricted_settings_message">Android עשוי לחסום נגישות ליישום שהותקן מ-APK. אם ההתקנה מהימנה, פתחו את פרטי היישום, תפריט שלוש הנקודות ואפשרו הגדרות מוגבלות. אשרו בטלפון ואז הפעילו את השירות שנבחר. BetterLauncher אינו יכול להעניק לעצמו הרשאת מערכת זו.</string>
-    <string name="battery_setup_confirm">בחרתי ללא הגבלות (אישור ידני)</string>
-    <string name="autostart_setup_confirm">אפשרתי הפעלה אוטומטית (אישור ידני)</string>
     <string name="xiaomi_gesture_help">עזרה במחוות</string>
     <string name="setup_complete">הושלם</string>
     <string name="setup_pending">לביצוע</string>
     <string name="navigation_mode_action">בחירת כפתורים או מחוות</string>
     <string name="restore_buttons_before_disable">לפני כיבוי המחוות החזירו ניווט בשלושה כפתורים. פתחו את הגדרות הניווט, בחרו שלושה כפתורים ואז כבו אפשרות זו.</string>
-    <string name="setup_unverified">דורש בדיקה</string>
     <string name="game_gesture_repeat">חזרו על המחווה בתוך 3 שניות לאישור.</string>
     <string name="xiaomi_game_gesture_help">במשחקים המזוהים על ידי Android, חזרו על אותה מחווה בתוך 3 שניות לאישור בית, חזרה או יישומים אחרונים. ליישומים אחרונים, החליקו למעלה ועצרו לרגע בלי להרים את האצבע.</string>
     <string name="navigation_accessibility_required">יש להפעיל תחילה נגישות דרך מדריך הנגישות.</string>
@@ -388,4 +385,8 @@
     <string name="photo_widget_choose">בחירת תמונה</string>
     <string name="photo_widget_unavailable">לא ניתן לטעון תמונה ממקור זה</string>
     <string name="photo_widget_fit">תמונה מלאה</string>
+    <string name="group_apps_order_hint">האפליקציות שנבחרו מופיעות ראשונות. לחיצה ממושכת וגרירה של אפליקציה שנבחרה ישנו את הסדר.</string>
+    <string name="reorder_group_app">סידור מחדש של האפליקציה בקבוצה</string>
+    <string name="move_group_app_up">העברת האפליקציה למעלה בקבוצה</string>
+    <string name="move_group_app_down">העברת האפליקציה למטה בקבוצה</string>
 </resources>

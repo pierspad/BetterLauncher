@@ -82,6 +82,7 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
     private var _binding: FragmentSettingsBinding? = null
     private val binding get() = _binding!!
     private var settingsSearch: SettingsSearch? = null
+    private var fontEditor: Dialog? = null
 
 
 
@@ -178,6 +179,11 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         }
         populateAlignment()
         populateClockCalendarApps()
+        if (reopenFontEditor) {
+            reopenFontEditor = false
+            // Resume the staged draft after the importer updates the shared custom file.
+            editFontAppearance()
+        }
         refreshGestureStatus()
         binding.root.postDelayed({
             if (_binding != null) {
@@ -194,6 +200,12 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         enableWallpaperAfterPicker = savedInstanceState?.getBoolean("enableWallpaperAfterPicker") == true
+        savedInstanceState?.getBundle("pendingFontDraft")?.let {
+            pendingFontDraft = FontAppearance(it.getString("settingsFamily").orEmpty(),
+                it.getString("homeFamily").orEmpty(), it.getString("drawerFamily").orEmpty(),
+                it.getBoolean("linked"), it.getFloat("settingsScale"), it.getFloat("homeScale"), it.getFloat("drawerScale"))
+            reopenFontEditor = true
+        }
         savedInstanceState?.let {
             pendingWidgetId = it.getInt(KEY_PENDING_WIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
         }
@@ -224,8 +236,6 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         populateLockSettings()
         // Home button for recents feature disabled
         // populateHomeButtonRecents()
-        populateFont()
-        populateTextSize()
         populateAlignment()
         populateStatusBar()
         populateSwipeApps()
@@ -244,20 +254,10 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
                 R.string.app_info_settings, R.string.close) { DeviceSettings.appInfo(requireContext()) }
         }
         binding.batteryShortcut.setOnClickListener {
-            prefs.batterySetupOpened = true
             DeviceSettings.battery(requireContext())
-        }
-        binding.batterySetupConfirmed.setOnClickListener {
-            prefs.batterySetupConfirmed = binding.batterySetupConfirmed.isChecked
-            refreshGestureStatus()
-        }
-        binding.autostartSetupConfirmed.setOnClickListener {
-            prefs.autostartSetupConfirmed = binding.autostartSetupConfirmed.isChecked
-            refreshGestureStatus()
         }
         binding.autostartShortcut.isVisible = DeviceSettings.isXiaomi()
         binding.autostartShortcut.setOnClickListener {
-            prefs.autostartSetupOpened = true
             DeviceSettings.autostart(requireContext())
         }
         binding.appInfoShortcut.setOnClickListener { DeviceSettings.appInfo(requireContext()) }
@@ -310,6 +310,7 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
             BuildConfig.VERSION_CODE,
             BuildConfig.BUILD_TYPE,
         )
+        binding.fontAppearanceRow.contentDescription = getString(R.string.font_appearance) + ": " + getString(R.string.font) + ", " + getString(R.string.text_size)
         settingsSearch = SettingsSearch(requireContext(), binding.scrollLayout)
         binding.settingsSearch.doAfterTextChanged { query ->
             val count = settingsSearch?.filter(query.toString()) ?: 0
@@ -339,23 +340,13 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         binding.xiaomiGestures.isChecked = prefs.xiaomiGestures
         binding.gestureStatus.setText(R.string.xiaomi_gesture_help)
         val batteryUnrestricted = DeviceSettings.batteryUnrestricted(requireContext())
-        binding.batterySetupConfirmed.isVisible = batteryUnrestricted == null && prefs.batterySetupOpened
-        binding.batterySetupConfirmed.isChecked = prefs.batterySetupConfirmed
-        binding.autostartSetupConfirmed.isVisible = DeviceSettings.isXiaomi() && prefs.autostartSetupOpened
-        binding.autostartSetupConfirmed.isChecked = prefs.autostartSetupConfirmed
         fun step(view: TextView, number: Int, title: Int, completed: Boolean?) {
-            val label = getString(R.string.setup_step_label, number, getString(title))
-            view.text = label
-            view.contentDescription = getString(R.string.setting_state, label,
-                getString(when (completed) { true -> R.string.setup_complete; false -> R.string.setup_pending; null -> R.string.setup_unverified }))
-            val dot = androidx.core.content.ContextCompat.getDrawable(requireContext(),
-                when (completed) { true -> R.drawable.ic_step_done; false -> R.drawable.ic_step_pending; null -> R.drawable.ic_step_unknown })
-            view.setCompoundDrawablesRelativeWithIntrinsicBounds(view.compoundDrawablesRelative[0], null, dot, null)
-            view.compoundDrawablePadding = 12.dpToPx()
+            view.setDetectedStatus(getString(R.string.setup_step_label, number, getString(title)), completed)
         }
         step(binding.accessibilityShortcut, 1, R.string.accessibility_features, isAccessServiceEnabled(requireContext()))
-        step(binding.batteryShortcut, 2, R.string.battery_settings, batteryUnrestricted ?: if (prefs.batterySetupConfirmed) true else null)
-        step(binding.autostartShortcut, 3, R.string.autostart_settings, if (prefs.autostartSetupConfirmed) true else null)
+        step(binding.restrictedSettingsShortcut, 2, R.string.restricted_settings, null)
+        step(binding.batteryShortcut, 3, R.string.battery_settings, batteryUnrestricted)
+        step(binding.autostartShortcut, 4, R.string.autostart_settings, DeviceSettings.autostartAllowed(requireContext()))
         binding.navigationShortcut.setText(R.string.navigation_mode_action)
         binding.navigationShortcut.alpha = if (DeviceSettings.isXiaomi() && Build.VERSION.SDK_INT >= 29 &&
             app.olauncher.helper.AccessibilityConsent.needsSetup(requireContext())) 0.5f else 1f
@@ -387,9 +378,6 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
             R.id.alignHomeCenter -> updateHomeHorizontalAlignment(Gravity.CENTER)
             R.id.alignHomeRight -> updateHomeHorizontalAlignment(Gravity.END)
 
-            R.id.alignClockLeft -> updateClockAlignment(Gravity.START)
-            R.id.alignClockCenter -> updateClockAlignment(Gravity.CENTER)
-            R.id.alignClockRight -> updateClockAlignment(Gravity.END)
             R.id.alignScreenTimeLeft -> updateScreenTimeAlignment(Gravity.START)
             R.id.alignScreenTimeCenter -> updateScreenTimeAlignment(Gravity.CENTER)
             R.id.alignScreenTimeRight -> updateScreenTimeAlignment(Gravity.END)
@@ -405,7 +393,7 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
             R.id.clockAppearanceRow -> editClockAppearance()
             R.id.clockAppRow -> showAppListIfEnabled(Constants.FLAG_SET_CLOCK_APP)
             R.id.calendarAppRow -> showAppListIfEnabled(Constants.FLAG_SET_CALENDAR_APP)
-            R.id.fontText -> findNavController().navigate(R.id.action_settingsFragment_to_fontPickerFragment)
+            R.id.fontAppearanceRow -> editFontAppearance()
             R.id.actionAccessibility -> openAccessibilityService()
             R.id.closeAccessibility -> toggleAccessibilityVisibility(false)
             R.id.notWorking -> {
@@ -470,9 +458,6 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         binding.alignHomeCenter.setOnClickListener(this)
         binding.alignHomeRight.setOnClickListener(this)
 
-        binding.alignClockLeft.setOnClickListener(this)
-        binding.alignClockCenter.setOnClickListener(this)
-        binding.alignClockRight.setOnClickListener(this)
         binding.alignScreenTimeLeft.setOnClickListener(this)
         binding.alignScreenTimeCenter.setOnClickListener(this)
         binding.alignScreenTimeRight.setOnClickListener(this)
@@ -491,7 +476,7 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         binding.swipeDownAction.setOnClickListener(this)
         binding.search.setOnClickListener(this)
         binding.notifications.setOnClickListener(this)
-        binding.fontText.setOnClickListener(this)
+        binding.fontAppearanceRow.setOnClickListener(this)
         binding.actionAccessibility.setOnClickListener(this)
         binding.closeAccessibility.setOnClickListener(this)
         binding.notWorking.setOnClickListener(this)
@@ -639,6 +624,37 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
     }
 
     private var clockEditor: android.app.Dialog? = null
+
+    private var pendingFontDraft: FontAppearance? = null
+    private var reopenFontEditor = false
+
+    private fun editFontAppearance() {
+        if (fontEditor?.isShowing == true) return
+        val initial = pendingFontDraft ?: FontAppearance(
+            prefs.fontFamily, prefs.homeFontFamily, prefs.drawerFontFamily, prefs.fontsLinked,
+            prefs.textSizeScale, prefs.homeTextSizeScale, prefs.drawerTextSizeScale)
+        // Consume the resumed draft so cancelling the dialog also discards imported-session edits.
+        pendingFontDraft = null
+        fontEditor = showFontAppearanceEditor(layoutInflater, prefs,
+            initial = initial,
+            onManageCustomFont = { draft ->
+                pendingFontDraft = draft
+                reopenFontEditor = true
+                findNavController().navigate(R.id.action_settingsFragment_to_fontPickerFragment, Bundle().apply { putBoolean("manageCustomFontOnly", true) })
+            },
+            onApply = { appearance ->
+                pendingFontDraft = null
+                prefs.fontFamily = appearance.settingsFamily
+                prefs.homeFontFamily = appearance.homeFamily
+                prefs.drawerFontFamily = appearance.drawerFamily
+                prefs.fontsLinked = appearance.linked
+                prefs.textSizeScale = appearance.settingsScale
+                prefs.homeTextSizeScale = appearance.homeScale
+                prefs.drawerTextSizeScale = appearance.drawerScale
+                FontHelper.reload(requireContext())
+                recreateSettingsWithScroll()
+            })
+    }
 
     private fun editClockAppearance() {
         if (clockEditor?.isShowing == true) return
@@ -884,7 +900,6 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         val seekBars = listOf(
             binding.appsNumSeekBar,
             binding.iconsNumSeekBar,
-            binding.textSizeSeekBar,
             binding.homeOpacitySeekBar,
             binding.drawerOpacitySeekBar
         )
@@ -913,14 +928,6 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         binding.iconsNumSeekBar.onChange(
             onProgress = { progress, _ -> binding.homeIconsNum.text = (progress + ICONS_NUM_MIN).toString() },
             onStop = { progress -> updateHomeIconsNum(progress + ICONS_NUM_MIN) },
-        )
-
-        // Text size: progress 0..TEXT_SIZE_STEPS maps to TEXT_SIZE_MIN..TEXT_SIZE_MAX (step 0.1).
-        binding.textSizeSeekBar.max = TEXT_SIZE_STEPS
-        binding.textSizeSeekBar.progress = scaleToProgress(prefs.textSizeScale)
-        binding.textSizeSeekBar.onChange(
-            onProgress = { progress, _ -> binding.textSizeValue.text = formatScale(progressToScale(progress)) },
-            onStop = { progress -> applyTextSizeScale(progressToScale(progress)) },
         )
 
         setupOpacitySliders()
@@ -987,22 +994,10 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
     private fun opacityToProgress(value: Float): Int =
         Math.round(value.coerceIn(0f, 1f) * OPACITY_STEPS)
 
-    private fun progressToScale(progress: Int): Float =
-        TEXT_SIZE_MIN + progress * TEXT_SIZE_STEP
-
-    private fun scaleToProgress(scale: Float): Int =
-        Math.round((scale - TEXT_SIZE_MIN) / TEXT_SIZE_STEP).coerceIn(0, TEXT_SIZE_STEPS)
-
     private fun recreateSettingsWithScroll() {
         prefs.settingsScrollY = binding.scrollView.scrollY
         prefs.reopenSettingsAfterRestart = true
         requireActivity().recreate()
-    }
-
-    private fun applyTextSizeScale(scale: Float) {
-        if (prefs.textSizeScale == scale) return
-        prefs.textSizeScale = scale
-        recreateSettingsWithScroll()
     }
 
     private fun toggleKeyboardText() {
@@ -1016,43 +1011,6 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         }
     }
 
-    private fun populateTextSize() {
-        binding.textSizeValue.text = formatScale(prefs.textSizeScale)
-    }
-
-    // Display-only value ("1.2"); ROOT keeps the dot regardless of device locale so it
-    // always matches the neutral, code-like look of the slider row.
-    private fun formatScale(scale: Float): String = "%.1f".format(java.util.Locale.ROOT, scale)
-
-    // ---- Font ----
-    // Predefined options map to built-in Android font families (no bundled files, no
-    // licensing concerns). The last item lets the user import a custom .ttf/.otf.
-    private data class FontOption(val labelRes: Int, val family: String)
-
-    private val fontOptions = listOf(
-        FontOption(R.string.font_system_default, ""),
-        FontOption(R.string.font_sans_serif, "sans-serif"),
-        FontOption(R.string.font_sans_serif_light, "sans-serif-light"),
-        FontOption(R.string.font_sans_serif_medium, "sans-serif-medium"),
-        FontOption(R.string.font_sans_serif_condensed, "sans-serif-condensed"),
-        FontOption(R.string.font_serif, "serif"),
-        FontOption(R.string.font_monospace, "monospace"),
-    )
-
-    private fun populateFont() {
-        val current = prefs.fontFamily
-        binding.fontText.text = when {
-            current.startsWith(FontHelper.CUSTOM_PREFIX) ->
-                current.removePrefix(FontHelper.CUSTOM_PREFIX)
-
-            else -> getString(
-                fontOptions.firstOrNull { it.family == current }?.labelRes
-                    ?: R.string.font_system_default
-            )
-        }
-    }
-
-
     private fun populateScreenTimeOnOff() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
             binding.screenTimeSwitch.isChecked = requireContext().appUsagePermissionGranted()
@@ -1065,14 +1023,7 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
 
     private fun populateWallpaperSource() {
         val enabled = prefs.dailyWallpaper && prefs.dailyWallpaperFolder.isNotEmpty()
-        val state = when {
-            !enabled -> R.string.off
-            prefs.wallpaperTwiceDaily -> R.string.wallpaper_morning_evening
-            else -> R.string.wallpaper_once_daily
-        }
-        _binding?.dailyWallpaper?.text = getString(
-            R.string.wallpaper_setting_summary, getString(R.string.daily_wallpaper_update), getString(state)
-        )
+        _binding?.dailyWallpaper?.setText(R.string.daily_wallpaper_update)
 
         wallpaperPanel?.let { panel ->
             panel.wallpaperEnabled.isChecked = enabled
@@ -1264,7 +1215,6 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         binding.screenTimeAlignmentDivider.isVisible = screenTimeOn
 
         highlightHorizontal(prefs.homeAlignment, binding.alignHomeLeft, binding.alignHomeCenter, binding.alignHomeRight)
-        highlightHorizontal(prefs.clockAlignment, binding.alignClockLeft, binding.alignClockCenter, binding.alignClockRight)
         highlightHorizontal(prefs.shortcutIconsAlignment, binding.alignIconsLeft, binding.alignIconsCenter, binding.alignIconsRight)
         highlightHorizontal(prefs.screenTimeAlignment, binding.alignScreenTimeLeft, binding.alignScreenTimeCenter, binding.alignScreenTimeRight)
 
@@ -1291,10 +1241,8 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         val clockOn = prefs.dateTimeVisibility != Constants.DateTime.OFF
         val bothClockScreenTime = screenTimeOn && clockOn
         if (bothClockScreenTime) {
-            applyExclusion(prefs.clockAlignment, prefs.screenTimeAlignment, binding.alignClockLeft, binding.alignClockCenter, binding.alignClockRight)
             applyExclusion(prefs.screenTimeAlignment, prefs.clockAlignment, binding.alignScreenTimeLeft, binding.alignScreenTimeCenter, binding.alignScreenTimeRight)
         } else {
-            setAllSegmentsEnabled(binding.alignClockLeft, binding.alignClockCenter, binding.alignClockRight)
             setAllSegmentsEnabled(binding.alignScreenTimeLeft, binding.alignScreenTimeCenter, binding.alignScreenTimeRight)
         }
     }
@@ -1332,14 +1280,6 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
             segment.setColorFilter(if (isSelected) active else inactive)
             segment.setBackgroundResource(if (isSelected) R.drawable.segmented_thumb else 0)
         }
-    }
-
-    private fun updateClockAlignment(gravity: Int) {
-        val screenTimeOn = Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && requireContext().appUsagePermissionGranted()
-        if (screenTimeOn && gravity == prefs.screenTimeAlignment) return
-        prefs.clockAlignment = gravity
-        viewModel.updateHomeAlignment(prefs.homeAlignment)
-        populateAlignment()
     }
 
     private fun updateScreenTimeAlignment(gravity: Int) {
@@ -1595,6 +1535,8 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
     }
 
     override fun onDestroyView() {
+        fontEditor?.dismiss()
+        fontEditor = null
         wallpaperDialog?.dismiss()
         clockEditor?.dismiss()
         clockEditor = null
@@ -1609,6 +1551,17 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         super.onSaveInstanceState(outState)
         outState.putInt(KEY_PENDING_WIDGET_ID, pendingWidgetId)
         outState.putBoolean("enableWallpaperAfterPicker", enableWallpaperAfterPicker)
+        pendingFontDraft?.let { draft ->
+            outState.putBundle("pendingFontDraft", Bundle().apply {
+                putString("settingsFamily", draft.settingsFamily)
+                putString("homeFamily", draft.homeFamily)
+                putString("drawerFamily", draft.drawerFamily)
+                putBoolean("linked", draft.linked)
+                putFloat("settingsScale", draft.settingsScale)
+                putFloat("homeScale", draft.homeScale)
+                putFloat("drawerScale", draft.drawerScale)
+            })
+        }
     }
 
     override fun onDestroy() {
@@ -1629,10 +1582,6 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         private const val ICONS_NUM_MAX = Constants.SHORTCUT_COUNT
 
         // Text-size slider: 0.5..1.5 in steps of 0.1 (10 stops => max progress 10).
-        private const val TEXT_SIZE_MIN = 0.5f
-        private const val TEXT_SIZE_MAX = 1.5f
-        private const val TEXT_SIZE_STEP = 0.1f
-        private const val TEXT_SIZE_STEPS = 10
 
         // Opacity sliders: 20 steps of 5% each (0%..100%).
         private const val OPACITY_STEPS = 20

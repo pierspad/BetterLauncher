@@ -1,0 +1,4 @@
+<resources>
+    <string name="lock_layout">Bloquear el orden de las apps en los grupos</string>
+    <string name="lock_layout_summary">Evitar que se reordenen las apps dentro de cada grupo</string>
+</resources>

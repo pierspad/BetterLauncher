@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_appearance">Tampilan font</string>
+    <string name="font_settings">Setelan</string>
+    <string name="font_surface">Sesuaikan</string>
+    <string name="font_home">Beranda</string>
+    <string name="font_drawer">Drawer</string>
+    <string name="font_same_for_both">Gaya bersama: Beranda dan Drawer</string>
+    <string name="font_link_surfaces">Sinkronkan font dan ukuran antara Beranda dan Drawer</string>
+    <string name="font_family">Jenis font</string>
+    <string name="font_size">Ukuran teks</string>
+    <string name="font_size_follow_settings">Gunakan ukuran teks umum</string>
+    <string name="font_size_format">%.1f×</string>
+    <string name="font_custom_current">Font kustom saat ini</string>
+    <string name="font_manage_custom">Kelola font kustom…</string>
+</resources>

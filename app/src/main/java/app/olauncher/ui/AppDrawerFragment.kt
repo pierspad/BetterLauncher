@@ -108,7 +108,7 @@ class AppDrawerFragment : Fragment() {
         container: ViewGroup?,
         savedInstanceState: Bundle?,
     ): View {
-        _binding = FragmentAppDrawerBinding.inflate(inflater, container, false)
+        _binding = FragmentAppDrawerBinding.inflate(FontHelper.surfaceInflater(inflater, home = false), container, false)
         return binding.root
     }
 
@@ -174,10 +174,24 @@ class AppDrawerFragment : Fragment() {
         val settingsCheck = content.findViewById<View>(R.id.optSettingsCheck)
         val contactsCheck = content.findViewById<View>(R.id.optContactsCheck)
         val searchModeSub = content.findViewById<TextView>(R.id.optSearchModeSub)
+        val lockOrderOption = createGroupOrderLockOption()
+        val popupContent = content as LinearLayout
+        popupContent.addView(View(requireContext()).apply {
+            setBackgroundResource(R.drawable.divider_light)
+            layoutParams = LinearLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                (0.5f * resources.displayMetrics.density).toInt().coerceAtLeast(1),
+            ).apply {
+                marginStart = 12.dpToPx()
+                marginEnd = 12.dpToPx()
+            }
+        })
+        popupContent.addView(lockOrderOption.first)
 
         fun render() {
             settingsCheck.visibility = if (prefs.searchSettingsEnabled) View.VISIBLE else View.INVISIBLE
             contactsCheck.visibility = if (prefs.searchContactsEnabled) View.VISIBLE else View.INVISIBLE
+            lockOrderOption.second.visibility = if (prefs.drawerGroupOrderLocked) View.VISIBLE else View.INVISIBLE
             val currentMode = SearchMode.fromValue(prefs.searchMode)
             searchModeSub.text = when (currentMode) {
                 SearchMode.PRECISE -> getString(R.string.search_mode_smart)
@@ -211,11 +225,62 @@ class AppDrawerFragment : Fragment() {
             popup.dismiss()
             showSearchModeDialog()
         }
+        lockOrderOption.first.setOnClickListener {
+            prefs.drawerGroupOrderLocked = !prefs.drawerGroupOrderLocked
+            render()
+            adapter.notifyItemRangeChanged(0, adapter.itemCount)
+        }
 
         // Right-align the popup with the anchor so it expands to the left, on-screen.
         content.measure(View.MeasureSpec.UNSPECIFIED, View.MeasureSpec.UNSPECIFIED)
         val xOffset = binding.searchOptions.width - content.measuredWidth
         popup.showAsDropDown(binding.searchOptions, xOffset, 0)
+    }
+
+    private fun createGroupOrderLockOption(): Pair<LinearLayout, View> {
+        val context = requireContext()
+        val color = context.getColorFromAttr(R.attr.primaryColor)
+        val row = LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            minimumHeight = 52.dpToPx()
+            setPaddingRelative(16.dpToPx(), 10.dpToPx(), 16.dpToPx(), 10.dpToPx())
+            background = android.util.TypedValue().let { value ->
+                context.theme.resolveAttribute(android.R.attr.selectableItemBackground, value, true)
+                ContextCompat.getDrawable(context, value.resourceId)
+            }
+            isClickable = true
+            isFocusable = true
+            contentDescription = "${getString(R.string.lock_layout)}. ${getString(R.string.lock_layout_summary)}"
+        }
+        val icon = androidx.appcompat.widget.AppCompatImageView(context).apply {
+            layoutParams = LinearLayout.LayoutParams(22.dpToPx(), 22.dpToPx())
+            setImageResource(R.drawable.ic_sc_lock)
+            imageTintList = android.content.res.ColorStateList.valueOf(color)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        val label = TextView(context).apply {
+            text = getString(R.string.lock_layout)
+            textSize = 14f
+            FontHelper.applyTo(this)
+            setTextColor(color)
+            layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                marginStart = 14.dpToPx()
+            }
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        val check = androidx.appcompat.widget.AppCompatImageView(context).apply {
+            layoutParams = LinearLayout.LayoutParams(20.dpToPx(), 20.dpToPx()).apply {
+                marginStart = 12.dpToPx()
+            }
+            setImageResource(R.drawable.ic_check)
+            imageTintList = android.content.res.ColorStateList.valueOf(color)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }
+        row.addView(icon)
+        row.addView(label)
+        row.addView(check)
+        return row to check
     }
 
     private fun showSearchModeDialog() {
@@ -454,6 +519,9 @@ class AppDrawerFragment : Fragment() {
             folderManageListener = ::showFolderManageDialog,
             folderEditListener = { id -> prefs.getFolder(id)?.let { editFolderApps(it) } },
             folderMoveListener = ::moveFolder,
+            groupedAppOrderEnabled = ::canReorderGroupedApps,
+            startGroupedAppDrag = { groupDragHelper?.startDrag(it) },
+            groupedAppMoveListener = ::moveGroupedApp,
             startFolderDrag = { groupDragHelper?.startDrag(it) },
             groupsCollapsed = { prefs.drawerGroupsCollapsed },
             groupsToggleListener = {
@@ -518,6 +586,7 @@ class AppDrawerFragment : Fragment() {
 
     private fun attachGroupDragHelper() {
         var draggedHeader: AppDrawerAdapter.FolderHeaderViewHolder? = null
+        var draggedApp: AppDrawerAdapter.ViewHolder? = null
         val moveAnimator = object : DefaultItemAnimator() {
             override fun animateMove(holder: RecyclerView.ViewHolder, fromX: Int, fromY: Int, toX: Int, toY: Int): Boolean {
                 if (holder === draggedHeader) {
@@ -536,29 +605,55 @@ class AppDrawerFragment : Fragment() {
             override fun isLongPressDragEnabled() = false
 
             override fun getDragDirs(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder): Int {
-                return if (viewHolder is AppDrawerAdapter.FolderHeaderViewHolder &&
-                    adapter.visibleFolderIds().size > 1
-                ) super.getDragDirs(recyclerView, viewHolder) else 0
+                val position = viewHolder.bindingAdapterPosition
+                if (position == RecyclerView.NO_POSITION) return 0
+                return when (viewHolder) {
+                    is AppDrawerAdapter.FolderHeaderViewHolder ->
+                        if (adapter.visibleFolderIds().size > 1) super.getDragDirs(recyclerView, viewHolder) else 0
+                    is AppDrawerAdapter.ViewHolder -> {
+                        val app = adapter.currentList.getOrNull(position) as? AppModel.App
+                        if (canReorderGroupedApps() && app?.drawerGroupId != null)
+                            super.getDragDirs(recyclerView, viewHolder) else 0
+                    }
+                    else -> 0
+                }
             }
 
             override fun canDropOver(
                 recyclerView: RecyclerView,
                 current: RecyclerView.ViewHolder,
                 target: RecyclerView.ViewHolder,
-            ) = target is AppDrawerAdapter.FolderHeaderViewHolder
+            ): Boolean {
+                if (current is AppDrawerAdapter.FolderHeaderViewHolder && target is AppDrawerAdapter.FolderHeaderViewHolder)
+                    return true
+                if (!canReorderGroupedApps() || current !is AppDrawerAdapter.ViewHolder || target !is AppDrawerAdapter.ViewHolder)
+                    return false
+                val sourceApp = adapter.currentList.getOrNull(current.bindingAdapterPosition) as? AppModel.App ?: return false
+                val targetApp = adapter.currentList.getOrNull(target.bindingAdapterPosition) as? AppModel.App ?: return false
+                return sourceApp.drawerGroupId != null && sourceApp.drawerGroupId == targetApp.drawerGroupId
+            }
 
             override fun onMove(
                 recyclerView: RecyclerView,
                 source: RecyclerView.ViewHolder,
                 target: RecyclerView.ViewHolder,
             ): Boolean {
-                if (source !is AppDrawerAdapter.FolderHeaderViewHolder ||
-                    target !is AppDrawerAdapter.FolderHeaderViewHolder
-                ) return false
                 val from = source.bindingAdapterPosition
                 val to = target.bindingAdapterPosition
                 if (from == RecyclerView.NO_POSITION || to == RecyclerView.NO_POSITION) return false
-                if (!prefs.moveFolderTo(source.folderId, target.folderId, after = from < to)) return false
+                if (source is AppDrawerAdapter.FolderHeaderViewHolder && target is AppDrawerAdapter.FolderHeaderViewHolder) {
+                    if (!prefs.moveFolderTo(source.folderId, target.folderId, after = from < to)) return false
+                    adapter.updateGroups(prefs.folders)
+                    return true
+                }
+                if (!canReorderGroupedApps() || source !is AppDrawerAdapter.ViewHolder || target !is AppDrawerAdapter.ViewHolder)
+                    return false
+                val sourceApp = adapter.currentList.getOrNull(from) as? AppModel.App ?: return false
+                val targetApp = adapter.currentList.getOrNull(to) as? AppModel.App ?: return false
+                val groupId = sourceApp.drawerGroupId ?: return false
+                if (groupId != targetApp.drawerGroupId) return false
+                val visibleKeys = visibleGroupAppKeys(groupId)
+                if (!prefs.moveFolderApp(groupId, appKey(sourceApp), appKey(targetApp), from < to, visibleKeys)) return false
                 adapter.updateGroups(prefs.folders)
                 return true
             }
@@ -566,29 +661,59 @@ class AppDrawerFragment : Fragment() {
             override fun onSelectedChanged(viewHolder: RecyclerView.ViewHolder?, actionState: Int) {
                 super.onSelectedChanged(viewHolder, actionState)
                 if (actionState != ItemTouchHelper.ACTION_STATE_DRAG) return
-                val header = viewHolder as? AppDrawerAdapter.FolderHeaderViewHolder ?: return
-                draggedHeader = header
-                groupDragActive = true
-                header.setDragging(true)
-                binding.search.hideKeyboard()
-                if (!requireContext().isEinkDisplay()) binding.recyclerView.itemAnimator = moveAnimator
-                adapter.showGroupReorderRows(true)
+                when (viewHolder) {
+                    is AppDrawerAdapter.FolderHeaderViewHolder -> {
+                        draggedHeader = viewHolder
+                        groupDragActive = true
+                        viewHolder.setDragging(true)
+                        binding.search.hideKeyboard()
+                        if (!requireContext().isEinkDisplay()) binding.recyclerView.itemAnimator = moveAnimator
+                        adapter.showGroupReorderRows(true)
+                    }
+                    is AppDrawerAdapter.ViewHolder -> {
+                        val app = adapter.currentList.getOrNull(viewHolder.bindingAdapterPosition) as? AppModel.App ?: return
+                        if (!canReorderGroupedApps() || app.drawerGroupId == null) return
+                        draggedApp = viewHolder
+                        groupDragActive = true
+                        viewHolder.setDragging(true)
+                        binding.search.hideKeyboard()
+                    }
+                }
             }
 
             override fun clearView(recyclerView: RecyclerView, viewHolder: RecyclerView.ViewHolder) {
                 super.clearView(recyclerView, viewHolder)
                 (viewHolder as? AppDrawerAdapter.FolderHeaderViewHolder)?.setDragging(false)
-                if (viewHolder === draggedHeader) {
+                (viewHolder as? AppDrawerAdapter.ViewHolder)?.setDragging(false)
+                if (viewHolder === draggedHeader || viewHolder === draggedApp) {
+                    val wasHeader = viewHolder === draggedHeader
                     draggedHeader = null
+                    draggedApp = null
                     groupDragActive = false
                     recyclerView.itemAnimator = null
-                    if (_binding != null) adapter.showGroupReorderRows(false)
+                    if (wasHeader && _binding != null) adapter.showGroupReorderRows(false)
                 }
             }
 
             override fun onSwiped(viewHolder: RecyclerView.ViewHolder, direction: Int) = Unit
         }
         groupDragHelper = ItemTouchHelper(callback).also { it.attachToRecyclerView(binding.recyclerView) }
+    }
+
+    private fun canReorderGroupedApps(): Boolean =
+        flag == Constants.FLAG_LAUNCH_APP && binding.search.query.isBlank() && !prefs.drawerGroupOrderLocked
+
+    private fun appKey(app: AppModel.App): String = "${app.appPackage}|${app.user}"
+
+    private fun visibleGroupAppKeys(folderId: String): List<String> = adapter.currentList
+        .filterIsInstance<AppModel.App>()
+        .filter { it.drawerGroupId == folderId }
+        .map(::appKey)
+
+    private fun moveGroupedApp(folderId: String, key: String, up: Boolean) {
+        if (!canReorderGroupedApps()) return
+        if (adapter.currentList.filterIsInstance<AppModel.App>().none { it.drawerGroupId == folderId && appKey(it) == key }) return
+        if (prefs.moveFolderApp(folderId, key, up, visibleGroupAppKeys(folderId))) adapter.updateGroups(prefs.folders)
     }
 
     private fun initObservers() {
@@ -784,7 +909,10 @@ class AppDrawerFragment : Fragment() {
         val apps = (currentAppList.orEmpty() + privateApps).filterIsInstance<AppModel.App>()
             .filter { it.appPackage.isNotBlank() }.sorted()
         groupAppsEditor?.dismiss()
-        groupAppsEditor = showGroupAppsPicker(layoutInflater, folder, apps, SearchMode.fromValue(prefs.searchMode)) {
+        groupAppsEditor = showGroupAppsPicker(
+            layoutInflater, folder, apps, SearchMode.fromValue(prefs.searchMode),
+            orderLocked = prefs.drawerGroupOrderLocked,
+        ) {
             prefs.upsertFolder(it)
             viewModel.refreshHome(false)
             if (creating) {
@@ -991,7 +1119,7 @@ class AppDrawerFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        adapter.notifyDataSetChanged()
+        adapter.notifyItemRangeChanged(0, adapter.itemCount)
     }
 
     override fun onStop() {

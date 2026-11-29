@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_appearance">Typsnittsutseende</string>
+    <string name="font_settings">Inställningar</string>
+    <string name="font_surface">Anpassa</string>
+    <string name="font_home">Hem</string>
+    <string name="font_drawer">Drawer</string>
+    <string name="font_same_for_both">Delad stil: hemskärm och Drawer</string>
+    <string name="font_link_surfaces">Synkronisera typsnitt och storlek mellan hemskärmen och Drawer</string>
+    <string name="font_family">Typsnittsfamilj</string>
+    <string name="font_size">Textstorlek</string>
+    <string name="font_size_follow_settings">Använd allmän textstorlek</string>
+    <string name="font_size_format">%.1f×</string>
+    <string name="font_custom_current">Aktuellt anpassat typsnitt</string>
+    <string name="font_manage_custom">Hantera anpassade typsnitt…</string>
+</resources>

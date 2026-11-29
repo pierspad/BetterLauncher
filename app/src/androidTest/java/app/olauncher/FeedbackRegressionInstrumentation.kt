@@ -58,7 +58,15 @@ class FeedbackRegressionInstrumentation : Instrumentation() {
                 checkCase("precise default migration") { runSearchDefaultMigrationRegression(isolated) }
                 checkCase("gesture recognition and game safety") { runGestureRecognitionRegression() }
                 checkCase("gesture navigation geometry") { runGestureNavigationRegression() }
+                checkCase("group app ordering and layout lock") { runGroupAppsOrderingRegression(isolated) }
+                checkCase("drawer grouped app reorder accessibility") { runDrawerGroupOrderUiRegression(isolated, this) }
+                checkCase("background permission detection") {
+                    runBackgroundAccessRegression()
+                    sendStatus(0, Bundle().apply { putString("stream", "Auto-start detected: ${app.olauncher.helper.DeviceSettings.autostartAllowed(targetContext)}; OEM battery detected: ${app.olauncher.helper.DeviceSettings.batteryUnrestricted(targetContext)}\n") })
+                }
+                checkCase("automatic settings status indicators") { onMain { runSettingsStatusRegression(isolated) } }
                 checkCase("settings search") { onMain { runSettingsSearchRegression(isolated) } }
+                checkCase("font appearance and independent surfaces") { runFontAppearanceRegression(this) }
                 checkCase("attached settings hierarchy") { runAttachedSettingsHierarchyRegression(this) }
                 checkCase("wallpaper contrast and settings system bars") { onMain { runWallpaperAndInsetsRegression(isolated) } }
                 checkCase("drawer action layout") { onMain { runDrawerActionLayoutRegression(isolated) } }
@@ -187,7 +195,7 @@ class FeedbackRegressionInstrumentation : Instrumentation() {
             test("settings fragment can be destroyed before creating its view") {
                 val activity = startActivitySync(android.content.Intent(
                     targetContext, SettingsLifecycleHostActivity::class.java
-                ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                ).putExtra(SettingsLifecycleHostActivity.REGRESSION_EXTRA, true).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
                 try {
                     check(!activity.isFinishing)
                     check(SettingsLifecycleHostActivity.wasDestroyedWithoutView) {
@@ -279,7 +287,7 @@ class FeedbackRegressionInstrumentation : Instrumentation() {
             test("consent keeps title and both actions visible while only the message scrolls") {
                 val activity = startActivitySync(android.content.Intent(
                     targetContext, SettingsLifecycleHostActivity::class.java
-                ).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                ).putExtra(SettingsLifecycleHostActivity.REGRESSION_EXTRA, true).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
                 try {
                     onMain {
                         for (heightDp in listOf(280, 320, 480)) {
@@ -359,6 +367,7 @@ class FeedbackRegressionInstrumentation : Instrumentation() {
                 val colorful = checkNotNull(IconManager.getAppIcon(isolated, packageName, user))
                 check(hasColor(colorful)) { "Colorful mode inherited the grayscale filter" }
             }
+            test("HOME selection result, repeated HOME and idle launcher stability") { runLauncherStabilityRegression(this) }
         } catch (failure: Throwable) {
             status = Activity.RESULT_CANCELED
             output.append("FAIL: ").append(failure.stackTraceToString())

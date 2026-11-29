@@ -39,7 +39,6 @@ import app.olauncher.helper.scrimColor
 import app.olauncher.helper.themedSurfaceOpacity
 import app.olauncher.helper.getColorFromAttr
 import app.olauncher.helper.hasBeenDays
-import app.olauncher.helper.hasBeenHours
 import app.olauncher.helper.hasBeenMinutes
 import app.olauncher.helper.isDaySince
 import app.olauncher.helper.isDefaultLauncher
@@ -61,7 +60,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var navController: NavController
     private lateinit var viewModel: MainViewModel
     private lateinit var binding: ActivityMainBinding
-    private var timerJob: Job? = null
     private var cooldownJob: Job? = null
     private var cooldownDialog: androidx.appcompat.app.AlertDialog? = null
     private var isResumed = false
@@ -184,16 +182,12 @@ class MainActivity : AppCompatActivity() {
         intent?.let { handleIntent(it) }
     }
 
-    override fun onStart() {
-        super.onStart()
-        restartLauncherOrCheckTheme()
-    }
-
     override fun onResume() {
         super.onResume()
         isResumed = true
         viewModel.isPrivateSpaceToggling = false
 
+        viewModel.isOlauncherDefault()
         AppLimiter.decayDaily(prefs, System.currentTimeMillis())
 
         // The accessibility service starts cooldown on an observed app exit.
@@ -225,12 +219,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    override fun onConfigurationChanged(newConfig: Configuration) {
-        super.onConfigurationChanged(newConfig)
-        AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES)
-        checkTheme()
-    }
-
     private fun initClickListeners() {
         binding.ivClose.setOnClickListener {
             hideMessageLayout()
@@ -242,10 +230,14 @@ class MainActivity : AppCompatActivity() {
             openLauncherChooser(it)
         }
         viewModel.resetLauncherLiveData.observe(this) {
-            if (isDefaultLauncher() || Build.VERSION.SDK_INT < Build.VERSION_CODES.Q)
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
                 resetLauncherViaFakeActivity()
-            else
+            } else if (isDefaultLauncher()) {
+                // Opening the chooser must preserve the current HOME role until the user changes it.
+                startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
+            } else {
                 showLauncherSelector(Constants.REQUEST_CODE_LAUNCHER_SELECTOR)
+            }
         }
         viewModel.checkForMessages.observe(this) {
             checkForMessages()
@@ -433,25 +425,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun restartLauncherOrCheckTheme(forceRestart: Boolean = false) {
-        if (forceRestart || prefs.launcherRestartTimestamp.hasBeenHours(4)) {
-            prefs.launcherRestartTimestamp = System.currentTimeMillis()
-            cacheDir.deleteRecursively()
-            recreate()
-        } else
-            checkTheme()
-    }
-
-    private fun checkTheme() {
-        timerJob?.cancel()
-        timerJob = lifecycleScope.launch {
-            delay(200)
-            if (getColorFromAttr(R.attr.primaryColor) != getColor(R.color.white)) {
-                restartLauncherOrCheckTheme(true)
-            }
-        }
-    }
-
     override fun onDestroy() {
         launcherRefreshCallback?.let {
             (getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps).unregisterCallback(it)
@@ -476,8 +449,9 @@ class MainActivity : AppCompatActivity() {
             }
 
             Constants.REQUEST_CODE_LAUNCHER_SELECTOR -> {
-                if (resultCode == Activity.RESULT_OK)
-                    resetLauncherViaFakeActivity()
+                // A successful role request has already selected this launcher. Resetting
+                // components here revokes that selection and reopens the HOME resolver.
+                viewModel.isOlauncherDefault()
             }
         }
     }

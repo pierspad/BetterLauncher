@@ -291,6 +291,7 @@ class FontPickerFragment : Fragment() {
         val family = selectedFontFamily
         val pendingPath = tempCustomFontPath
         val deleted = isCustomFontDeleted
+        val manageOnly = arguments?.getBoolean("manageCustomFontOnly") == true
         binding.btnApplyChanges.isClickable = false
         binding.btnAddCustomFont.isEnabled = false
         viewLifecycleOwner.lifecycleScope.launch {
@@ -304,7 +305,9 @@ class FontPickerFragment : Fragment() {
                                 check(!targetFile.exists() || targetFile.delete())
                                 tempFile.delete()
                                 prefs.customFontPath = ""
-                                prefs.fontFamily = ""
+                                if (prefs.fontFamily.startsWith(FontHelper.CUSTOM_PREFIX)) prefs.fontFamily = ""
+                                if (prefs.homeFontFamily.startsWith(FontHelper.CUSTOM_PREFIX)) prefs.homeFontFamily = ""
+                                if (prefs.drawerFontFamily.startsWith(FontHelper.CUSTOM_PREFIX)) prefs.drawerFontFamily = ""
                             }
                             pendingPath.isNotEmpty() && pendingPath.endsWith("temp_custom_font") -> {
                                 val bytes = tempFile.inputStream().use {
@@ -314,16 +317,16 @@ class FontPickerFragment : Fragment() {
                                 require(typeface != null && typeface != Typeface.DEFAULT)
                                 writeFontAtomically(targetFile, bytes)
                                 prefs.customFontPath = targetFile.absolutePath
-                                prefs.fontFamily = family
+                                if (!manageOnly) prefs.fontFamily = family
                                 tempFile.delete()
                             }
-                            else -> prefs.fontFamily = family
+                            else -> if (!manageOnly) prefs.fontFamily = family
                         }
                     }.isSuccess
                 }
                 if (saved) {
                     FontHelper.reload(context)
-                    requireActivity().recreate()
+                    if (manageOnly) findNavController().navigateUp() else requireActivity().recreate()
                 } else {
                     context.showToast(getString(R.string.font_import_failed))
                 }
