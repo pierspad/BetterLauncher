@@ -1,3 +1,13 @@
+## [1.11.0](https://github.com/pierspad/BetterLauncher/compare/v1.10.3...v1.11.0) (2026-11-29)
+
+### Features
+
+* refine typography settings and drawer group ordering ([e311de7](https://github.com/pierspad/BetterLauncher/commit/e311de741b1c9a5711a2af1125ec68b00cbfea34))
+
+### Bug Fixes
+
+* preserve AppCompat themes in scoped font contexts ([de59b0e](https://github.com/pierspad/BetterLauncher/commit/de59b0efed9b7ef7a10bc6a611cfcbb91617c0c2))
+
 ## [1.10.3](https://github.com/pierspad/BetterLauncher/compare/v1.10.2...v1.10.3) (2026-11-26)
 
 ### Bug Fixes
