@@ -1,3 +1,9 @@
+## [1.11.1](https://github.com/pierspad/BetterLauncher/compare/v1.11.0...v1.11.1) (2026-11-29)
+
+### Bug Fixes
+
+* prevent OutOfMemoryError in SettingsSearchRegression ([f0ce20e](https://github.com/pierspad/BetterLauncher/commit/f0ce20e9d50cd9f97892e2e2379110c561784a52))
+
 ## [1.11.0](https://github.com/pierspad/BetterLauncher/compare/v1.10.3...v1.11.0) (2026-11-29)
 
 ### Features
