@@ -84,9 +84,10 @@ fun runSettingsSearchRegression(context: Context) {
         root.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
             View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY))
         root.layout(0, 0, width, height)
-        val image = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+        val image = Bitmap.createBitmap(400, 800, Bitmap.Config.RGB_565)
         val canvas = Canvas(image)
         canvas.drawColor(Color.WHITE)
+        canvas.scale(400f / width, 800f / height)
         root.draw(canvas)
         File(context.cacheDir, "settings-search-$landscape.png").outputStream().use {
             image.compress(Bitmap.CompressFormat.PNG, 100, it)
@@ -113,7 +114,8 @@ private fun checkLocalizedContrastSearch(context: Context) {
         "en", "ar", "ca", "de", "es-ES", "es-US", "fr", "he", "hr", "hu", "id",
         "it", "ja", "nl", "pl", "pt-BR", "ru-RU", "sv", "tr", "uk", "zh", "bn", "hi", "ko",
     )
-    for (tag in localeTags) {
+    for ((index, tag) in localeTags.withIndex()) {
+        if (index > 0 && index % 6 == 0) Runtime.getRuntime().gc()
         for (orientation in listOf(Configuration.ORIENTATION_PORTRAIT, Configuration.ORIENTATION_LANDSCAPE)) {
             val config = Configuration(context.resources.configuration).apply {
                 setLocale(Locale.forLanguageTag(tag))
