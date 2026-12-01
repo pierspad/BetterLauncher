@@ -31,6 +31,7 @@ import androidx.recyclerview.widget.RecyclerView
 import kotlin.math.roundToInt
 import app.olauncher.R
 import app.olauncher.data.Prefs
+import app.olauncher.data.DEFAULT_TEXT_SIZE_SCALE
 import app.olauncher.helper.FontHelper
 import app.olauncher.helper.dpToPx
 import app.olauncher.helper.getColorFromAttr
@@ -450,8 +451,8 @@ internal fun showFontAppearanceEditor(
         setBackgroundResource(R.drawable.rounded_settings_search)
         FontHelper.applyTo(this)
         setOnClickListener {
-            draft = if (activeSurface == 0) draft.copy(settingsFamily = "", settingsScale = 1f)
-                else draft.copy(homeFamily = "", drawerFamily = "", homeScale = 1f, drawerScale = 1f, linked = true)
+            draft = if (activeSurface == 0) draft.copy(settingsFamily = "", settingsScale = DEFAULT_TEXT_SIZE_SCALE)
+                else draft.copy(homeFamily = "", drawerFamily = "", homeScale = DEFAULT_TEXT_SIZE_SCALE, drawerScale = DEFAULT_TEXT_SIZE_SCALE, linked = true)
             render()
         }
     }
@@ -474,7 +475,7 @@ internal fun showFontAppearanceEditor(
         override fun onStopTrackingTouch(seekBar: SeekBar?) { render() }
     })
     refreshers += {
-        val inherited = selectedFamily().isBlank() && selectedScale() == 1f
+        val inherited = selectedFamily().isBlank() && selectedScale() == DEFAULT_TEXT_SIZE_SCALE
         val value = selectedScale()
         sizeBar.progress = ((value - 0.5f) * 10).roundToInt().coerceIn(0, 10)
         sizeValue.text = context.getString(R.string.font_scale_percent, (value * 100).roundToInt())

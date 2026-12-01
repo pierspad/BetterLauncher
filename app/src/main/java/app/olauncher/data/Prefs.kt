@@ -15,6 +15,8 @@ import kotlin.reflect.KProperty
 import org.json.JSONArray
 import org.json.JSONObject
 
+internal const val DEFAULT_TEXT_SIZE_SCALE = 0.8f
+
 /**
  * Typed facade over the app's single [SharedPreferences] file.
  *
@@ -85,7 +87,7 @@ class Prefs(private val context: Context) {
     var wallpaperEveningStart by int("WALLPAPER_EVENING_START", WallpaperPeriod.DEFAULT_EVENING_START)
     var wallpaperEveningFolder by string("WALLPAPER_EVENING_FOLDER")
     var wallpaperEveningLastPhoto by string("WALLPAPER_EVENING_LAST_PHOTO")
-    var textSizeScale by float("TEXT_SIZE_SCALE", 1.0f)
+    var textSizeScale by float("TEXT_SIZE_SCALE", DEFAULT_TEXT_SIZE_SCALE)
     var clockMinutes by bool("CLOCK_MINUTES", true)
     var clockSizeOption by int("CLOCK_SIZE_OPTION", 1)
     var dateSizeOption by int("DATE_SIZE_OPTION", 1)
@@ -663,6 +665,8 @@ class Prefs(private val context: Context) {
                 put("LAST_OPENED_LIMITED_APP", "")
                 put("WIDGET_ID", -1)
                 put("PENDING_WIDGET_ID", -1)
+                // Backups before explicit defaults used 100% when this key was absent.
+                putIfAbsent("TEXT_SIZE_SCALE", 1f)
             }
             if (backup.fontBase64.isNotEmpty()) {
                 val bytes = Base64.decode(backup.fontBase64, Base64.NO_WRAP)

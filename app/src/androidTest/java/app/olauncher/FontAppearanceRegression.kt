@@ -139,7 +139,7 @@ fun runFontAppearanceRegression(instrumentation: android.app.Instrumentation) {
             findTag(defaultRoot, "font-reset")!!.performClick()
             findText(defaultRoot, activity.getString(R.string.save))!!.performClick()
             val defaults = checkNotNull(applied)
-            check(defaults.homeFamily == "" && defaults.drawerFamily == "" && defaults.homeScale == 1f && defaults.drawerScale == 1f)
+            check(defaults.homeFamily == "" && defaults.drawerFamily == "" && defaults.homeScale == 0.8f && defaults.drawerScale == 0.8f)
             check(defaults.settingsFamily == "monospace" && defaults.settingsScale == 1.3f) {
                 "Launcher reset must preserve the separate Settings style"
             }
