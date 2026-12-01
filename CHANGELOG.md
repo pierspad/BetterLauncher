@@ -1,3 +1,17 @@
+## [1.12.0](https://github.com/pierspad/BetterLauncher/compare/v1.11.1...v1.12.0) (2026-12-01)
+
+### Features
+
+* unify font, wallpaper and home widget controls ([80648b9](https://github.com/pierspad/BetterLauncher/commit/80648b94fc09fe45c275b0eb57917729b3b7a94d))
+* use 80 percent text size for new configurations ([5abde16](https://github.com/pierspad/BetterLauncher/commit/5abde166dee3fb6d9fb6cd317fe94485739030e5))
+
+### Bug Fixes
+
+* preserve complete portable state in settings backups ([0f6ecf1](https://github.com/pierspad/BetterLauncher/commit/0f6ecf192a7b99825d252f58d5ad1f2157849bec))
+* preserve home aliases and reordered shortcut actions ([d822bc1](https://github.com/pierspad/BetterLauncher/commit/d822bc164046ab7e73275eda855753d0306f11d4))
+* publish localized phone screenshots with store listings ([e961109](https://github.com/pierspad/BetterLauncher/commit/e96110954bfe8790cc7fdc1dbc2a12daf4e7e0db))
+* remove the unreliable accessibility service status dot ([ad54395](https://github.com/pierspad/BetterLauncher/commit/ad54395c829ca628ead4fc3b8bc4504bdc105769))
+
 ## [1.11.1](https://github.com/pierspad/BetterLauncher/compare/v1.11.0...v1.11.1) (2026-11-29)
 
 ### Bug Fixes
