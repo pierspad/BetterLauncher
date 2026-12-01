@@ -3,14 +3,8 @@
     <string name="font_appearance">Wygląd czcionki</string>
     <string name="font_settings">Ustawienia</string>
     <string name="font_surface">Dostosuj</string>
-    <string name="font_home">Ekran główny</string>
-    <string name="font_drawer">Drawer</string>
-    <string name="font_same_for_both">Wspólny styl: ekran główny i Drawer</string>
-    <string name="font_link_surfaces">Synchronizuj krój i rozmiar czcionki między ekranem głównym a Drawerem</string>
     <string name="font_family">Rodzina czcionek</string>
     <string name="font_size">Rozmiar tekstu</string>
-    <string name="font_size_follow_settings">Użyj ogólnego rozmiaru tekstu</string>
-    <string name="font_size_format">%.1f×</string>
     <string name="font_custom_current">Obecna czcionka niestandardowa</string>
     <string name="font_manage_custom">Zarządzaj czcionkami niestandardowymi…</string>
 </resources>

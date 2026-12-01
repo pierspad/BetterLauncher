@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">Início e gaveta</string>
+    <string name="font_follow_settings">Usar fonte e tamanho das Configurações no Início e na gaveta</string>
+    <string name="font_scale_percent">%1$d%% · tamanho do texto</string>
+    <string name="widget_change">Trocar widget</string>
+    <string name="swipe_opening">%1$s  Abrindo %2$s</string>
+</resources>

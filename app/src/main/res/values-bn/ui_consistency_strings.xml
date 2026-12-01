@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">হোম ও অ্যাপ ড্রয়ার</string>
+    <string name="font_follow_settings">হোম ও অ্যাপ ড্রয়ারে সেটিংসের ফন্ট ও আকার ব্যবহার করুন</string>
+    <string name="font_scale_percent">%1$d%% · লেখার আকার</string>
+    <string name="widget_change">উইজেট পরিবর্তন করুন</string>
+    <string name="swipe_opening">%1$s  %2$s খোলা হচ্ছে</string>
+</resources>

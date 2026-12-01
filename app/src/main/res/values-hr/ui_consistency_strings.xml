@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">Početni zaslon i aplikacije</string>
+    <string name="font_follow_settings">Koristi font i veličinu iz Postavki za početni zaslon i popis aplikacija</string>
+    <string name="font_scale_percent">%1$d%% · veličina teksta</string>
+    <string name="widget_change">Promijeni widget</string>
+    <string name="swipe_opening">%1$s  Otvaranje: %2$s</string>
+</resources>

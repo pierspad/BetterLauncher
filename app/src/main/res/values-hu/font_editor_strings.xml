@@ -3,14 +3,8 @@
     <string name="font_appearance">Betűk megjelenése</string>
     <string name="font_settings">Beállítások</string>
     <string name="font_surface">Testreszabás</string>
-    <string name="font_home">Kezdőképernyő</string>
-    <string name="font_drawer">Drawer</string>
-    <string name="font_same_for_both">Közös stílus: kezdőképernyő és Drawer</string>
-    <string name="font_link_surfaces">Betűtípus és méret szinkronizálása a kezdőképernyő és a Drawer között</string>
     <string name="font_family">Betűcsalád</string>
     <string name="font_size">Szövegméret</string>
-    <string name="font_size_follow_settings">Általános szövegméret használata</string>
-    <string name="font_size_format">%.1f×</string>
     <string name="font_custom_current">Jelenlegi egyéni betűtípus</string>
     <string name="font_manage_custom">Egyéni betűtípusok kezelése…</string>
 </resources>

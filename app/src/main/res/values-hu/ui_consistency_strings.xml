@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">Kezdőképernyő és alkalmazások</string>
+    <string name="font_follow_settings">A Beállítások betűtípusának és méretének használata a kezdőképernyőn és az alkalmazáslistában</string>
+    <string name="font_scale_percent">%1$d%% · szövegméret</string>
+    <string name="widget_change">Widget cseréje</string>
+    <string name="swipe_opening">%1$s  %2$s megnyitása</string>
+</resources>

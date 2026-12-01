@@ -3,14 +3,8 @@
     <string name="font_appearance">글꼴 모양</string>
     <string name="font_settings">설정</string>
     <string name="font_surface">맞춤설정</string>
-    <string name="font_home">홈</string>
-    <string name="font_drawer">Drawer</string>
-    <string name="font_same_for_both">공유 스타일: 홈 및 Drawer</string>
-    <string name="font_link_surfaces">홈과 Drawer의 글꼴 및 크기 동기화</string>
     <string name="font_family">글꼴 모음</string>
     <string name="font_size">텍스트 크기</string>
-    <string name="font_size_follow_settings">일반 텍스트 크기 사용</string>
-    <string name="font_size_format">%.1f×</string>
     <string name="font_custom_current">현재 사용자 지정 글꼴</string>
     <string name="font_manage_custom">사용자 지정 글꼴 관리…</string>
 </resources>

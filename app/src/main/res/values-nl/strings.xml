@@ -336,12 +336,10 @@ Om te verwijderen moet dit ≤ 2 zijn</string>
     <string name="widget_search">Widgets zoeken</string>
     <string name="widget_search_empty">Geen overeenkomende widgets</string>
     <string name="widget_resize">Widgetgrootte wijzigen</string>
-    <string name="widget_resize_width">Breedte · %1$d dp</string>
-    <string name="widget_resize_height">Hoogte · %1$d dp</string>
-    <string name="widget_resize_no_space">Er is geen ruimte om de grootte van deze widget aan te passen.</string>
+    <string name="widget_resize_width">Breedte · %1$d px</string>
+    <string name="widget_resize_height">Hoogte · %1$d px</string>
     <string name="time_only">Alleen tijd</string>
     <string name="clock_seconds">Seconden tonen</string>
-    <string name="widget_fill_height">Beschikbare hoogte gebruiken</string>
     <string name="widget_home_space">Widgetgebied: ca. %1$d × %2$d (%3$d × %4$d dp)</string>
     <string name="widget_size_no_room">%1$s · Meer ruimte nodig</string>
     <string name="widget_loading">Widgets laden…</string>
@@ -367,7 +365,6 @@ Om te verwijderen moet dit ≤ 2 zijn</string>
     <string name="clock_with_minutes">Minuten</string>
     <string name="clock_with_seconds">Seconden</string>
     <string name="wallpaper_folder_access_failed">Kan de achtergrondmap niet openen</string>
-    <string name="wallpaper_automatic">Automatisch wijzigen</string>
     <string name="wallpaper_main_folder">Hoofdmap</string>
     <string name="wallpaper_frequency">Frequentie</string>
     <string name="wallpaper_once_daily">Eén keer per dag</string>

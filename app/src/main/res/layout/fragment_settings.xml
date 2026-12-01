@@ -1077,7 +1077,7 @@
                     app:drawableStartCompat="@drawable/ic_font"
                     app:drawableTint="?attr/primaryColor"
                     android:drawablePadding="12dp"
-                    android:tag="settings:font_appearance,font,text_size,font_custom,font_home,font_drawer,font_settings,font_same_for_both,font_family,font_size,font_link_surfaces,font_manage_custom,font_system_default,font_serif,font_monospace"
+                    android:tag="settings:font_appearance,font,text_size,font_custom,font_launcher,font_settings,font_follow_settings,font_family,font_size,font_manage_custom,font_system_default,font_serif,font_monospace"
                     android:text="@string/font_appearance" />
 
                 <View

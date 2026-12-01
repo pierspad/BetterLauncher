@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">Ekran główny i aplikacje</string>
+    <string name="font_follow_settings">Używaj czcionki i rozmiaru z Ustawień na ekranie głównym i liście aplikacji</string>
+    <string name="font_scale_percent">%1$d%% · rozmiar tekstu</string>
+    <string name="widget_change">Zmień widżet</string>
+    <string name="swipe_opening">%1$s  Otwieranie %2$s</string>
+</resources>

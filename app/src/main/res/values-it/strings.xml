@@ -365,12 +365,10 @@ Non è possibile nascondere le scorciatoie bloccate</string>
     <string name="widget_search">Cerca widget</string>
     <string name="widget_search_empty">Nessun widget trovato</string>
     <string name="widget_resize">Ridimensiona widget</string>
-    <string name="widget_resize_width">Larghezza · %1$d dp</string>
-    <string name="widget_resize_height">Altezza · %1$d dp</string>
-    <string name="widget_resize_no_space">Non c’è spazio per ridimensionare questo widget.</string>
+    <string name="widget_resize_width">Larghezza · %1$d px</string>
+    <string name="widget_resize_height">Altezza · %1$d px</string>
     <string name="time_only">Solo orario</string>
     <string name="clock_seconds">Mostra i secondi</string>
-    <string name="widget_fill_height">Usa lo spazio in altezza</string>
     <string name="widget_home_space">Area widget: circa %1$d × %2$d (%3$d × %4$d dp)</string>
     <string name="widget_size_no_room">%1$s · Serve più spazio</string>
     <string name="widget_loading">Caricamento widget…</string>
@@ -397,7 +395,6 @@ Non è possibile nascondere le scorciatoie bloccate</string>
     <string name="clock_with_seconds">Secondi</string>
     <string name="search_mode_title">Modalità di ricerca</string>
     <string name="wallpaper_folder_access_failed">Impossibile aprire la cartella degli sfondi</string>
-    <string name="wallpaper_automatic">Cambio automatico</string>
     <string name="wallpaper_main_folder">Cartella principale</string>
     <string name="wallpaper_frequency">Frequenza</string>
     <string name="wallpaper_once_daily">Una volta al giorno</string>

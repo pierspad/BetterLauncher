@@ -338,12 +338,10 @@
     <string name="widget_search">搜索小部件</string>
     <string name="widget_search_empty">没有匹配的小部件</string>
     <string name="widget_resize">调整小部件大小</string>
-    <string name="widget_resize_width">宽度 · %1$d dp</string>
-    <string name="widget_resize_height">高度 · %1$d dp</string>
-    <string name="widget_resize_no_space">没有足够空间调整此小部件的大小。</string>
+    <string name="widget_resize_width">宽度 · %1$d px</string>
+    <string name="widget_resize_height">高度 · %1$d px</string>
     <string name="time_only">仅显示时间</string>
     <string name="clock_seconds">显示秒数</string>
-    <string name="widget_fill_height">使用可用高度</string>
     <string name="widget_home_space">小部件区域：约 %1$d × %2$d（%3$d × %4$d dp）</string>
     <string name="widget_size_no_room">%1$s · 需要更多空间</string>
     <string name="widget_loading">正在加载小部件…</string>
@@ -369,7 +367,6 @@
     <string name="clock_with_minutes">分钟</string>
     <string name="clock_with_seconds">秒</string>
     <string name="wallpaper_folder_access_failed">无法打开壁纸文件夹</string>
-    <string name="wallpaper_automatic">自动改变</string>
     <string name="wallpaper_main_folder">主文件夹</string>
     <string name="wallpaper_frequency">频率</string>
     <string name="wallpaper_once_daily">每天一次</string>

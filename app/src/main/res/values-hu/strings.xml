@@ -339,12 +339,10 @@ Az eltávolításhoz ≤ 2-nek kell lennie</string>
     <string name="widget_search">Widgetek keresése</string>
     <string name="widget_search_empty">Nincs találat</string>
     <string name="widget_resize">Widget átméretezése</string>
-    <string name="widget_resize_width">Szélesség · %1$d dp</string>
-    <string name="widget_resize_height">Magasság · %1$d dp</string>
-    <string name="widget_resize_no_space">Nincs elég hely a widget átméretezéséhez.</string>
+    <string name="widget_resize_width">Szélesség · %1$d px</string>
+    <string name="widget_resize_height">Magasság · %1$d px</string>
     <string name="time_only">Csak idő</string>
     <string name="clock_seconds">Másodpercek megjelenítése</string>
-    <string name="widget_fill_height">Elérhető magasság kihasználása</string>
     <string name="widget_home_space">Widget terület: kb. %1$d × %2$d (%3$d × %4$d dp)</string>
     <string name="widget_size_no_room">%1$s · Több hely szükséges</string>
     <string name="widget_loading">Widgetek betöltése…</string>
@@ -370,7 +368,6 @@ Az eltávolításhoz ≤ 2-nek kell lennie</string>
     <string name="clock_with_minutes">Perc</string>
     <string name="clock_with_seconds">Másodperc</string>
     <string name="wallpaper_folder_access_failed">Nem sikerült megnyitni a háttérképek mappáját</string>
-    <string name="wallpaper_automatic">Változás automatikusan</string>
     <string name="wallpaper_main_folder">Főmappa</string>
     <string name="wallpaper_frequency">Frekvencia</string>
     <string name="wallpaper_once_daily">Naponta egyszer</string>

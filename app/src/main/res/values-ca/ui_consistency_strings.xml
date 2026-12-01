@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">Inici i calaix</string>
+    <string name="font_follow_settings">Utilitza el tipus i la mida de lletra dels ajustos a Inici i calaix</string>
+    <string name="font_scale_percent">%1$d%% · mida del text</string>
+    <string name="widget_change">Canvia el giny</string>
+    <string name="swipe_opening">%1$s  S’està obrint %2$s</string>
+</resources>

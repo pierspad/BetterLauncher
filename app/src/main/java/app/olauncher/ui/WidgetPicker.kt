@@ -50,6 +50,7 @@ internal fun showWidgetPicker(
     state: WidgetPickerState,
     prefs: Prefs,
     onDismiss: () -> Unit,
+    onCancel: () -> Unit = {},
     onSelect: (AppWidgetProviderInfo) -> Unit,
 ): AlertDialog {
     val context = inflater.context
@@ -126,7 +127,8 @@ internal fun showWidgetPicker(
             }
         }
     }
-    binding.widgetCancel.setOnClickListener { dialog.dismiss() }
+    dialog.setOnCancelListener { onCancel() }
+    binding.widgetCancel.setOnClickListener { dialog.cancel() }
     dialog.window?.apply {
         setBackgroundDrawableResource(android.R.color.transparent)
         setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE or

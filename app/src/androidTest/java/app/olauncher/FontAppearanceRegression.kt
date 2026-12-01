@@ -13,7 +13,6 @@ import android.graphics.Typeface
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.Color
-import androidx.appcompat.widget.SwitchCompat
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import app.olauncher.data.Prefs
@@ -76,94 +75,74 @@ fun runFontAppearanceRegression(instrumentation: android.app.Instrumentation) {
     val isolatedPrefs = Prefs(isolatedContext)
     try {
         var applied: FontAppearance? = null
-        lateinit var linkedRoot: View
         lateinit var fontGrid: RecyclerView
+        lateinit var linkedRoot: View
         main {
             activity.setTheme(R.style.AppTheme)
             val dialog = showFontAppearanceEditor(activity.layoutInflater, prefs, initial) { applied = it }
             val root = dialog.window!!.decorView
-            val fontFamilyLabel = checkNotNull(findText(root, activity.getString(R.string.font_family)))
-            check(fontFamilyLabel.compoundDrawablesRelative[0] != null) {
-                "Font family heading should include its monochrome font icon"
-            }
-            val unlinkedGroup = checkNotNull(findTag(root, "home-drawer-linked-group")) as LinearLayout
-            val unlinkedHome = checkNotNull(findTag(root, "font-surface-tab-1")) as LinearLayout
-            val unlinkedDrawer = checkNotNull(findTag(root, "font-surface-tab-2")) as LinearLayout
-            check(unlinkedGroup.background is ColorDrawable &&
-                (unlinkedGroup.background as ColorDrawable).color == Color.TRANSPARENT) {
-                "Unlinked Home and drawer tabs should not share an outline"
-            }
-            check(unlinkedHome.background !== unlinkedGroup.background && unlinkedDrawer.background !== unlinkedGroup.background) {
-                "Unlinked surface tabs should retain separate rounded backgrounds"
-            }
-            check(unlinkedHome.background is GradientDrawable && unlinkedDrawer.background is GradientDrawable) {
-                "Unlinked surface tabs should keep independent rounded button shapes"
-            }
+            check(findTag(root, "font-surface-tab-2") == null) { "Home and drawer must share one target" }
             findText(root, activity.getString(android.R.string.cancel))!!.performClick()
-            check(applied == null) { "Cancel must discard the font draft" }
-
-            val linkedDialog = showFontAppearanceEditor(activity.layoutInflater, prefs, initial) { applied = it }
-            linkedRoot = linkedDialog.window!!.decorView
+            check(applied == null) { "Cancel must discard the draft" }
+            val editor = showFontAppearanceEditor(activity.layoutInflater, prefs, initial) { applied = it }
+            linkedRoot = editor.window!!.decorView
             findTag(linkedRoot, "font-surface-tab-1")!!.performClick()
-            fontGrid = checkNotNull(findTag(linkedRoot, "font-family-grid")) as RecyclerView
-            val tabContents = findTag(linkedRoot, "font-surface-tab-1") as LinearLayout
-            check(tabContents.orientation == LinearLayout.VERTICAL && tabContents.childCount == 2 &&
-                tabContents.gravity == android.view.Gravity.CENTER) {
-                "Portrait tab icon and label should form a centered vertical group"
+            fontGrid = findTag(linkedRoot, "font-family-grid") as RecyclerView
+            check((fontGrid.layoutManager as GridLayoutManager).spanCount == 2)
+            val pitch = if (activity.resources.configuration.fontScale > 1.25f) 72 else 54
+            check(fontGrid.layoutParams.height == 3 * (pitch * activity.resources.displayMetrics.density).toInt()) {
+                "Font picker should show six choices in three rows"
             }
-            check(tabContents.getChildAt(0) is android.widget.ImageView && tabContents.getChildAt(1) is TextView) {
-                "Surface icon and label should remain grouped and accessible"
-            }
-            check((fontGrid.layoutManager as GridLayoutManager).spanCount == 2) { "Font choices should use two columns" }
-            val fontScale = activity.resources.configuration.fontScale
-            val screenHeightDp = activity.resources.configuration.screenHeightDp
-            val expectedRows = if (fontScale > 1.25f || screenHeightDp < 640) 3 else 4
-            val expectedPitch = if (fontScale > 1.25f) 72 else 54
-            check(fontGrid.layoutParams.height == expectedRows * (expectedPitch * activity.resources.displayMetrics.density).toInt()) {
-                "Font choices should use a bounded $expectedRows-row viewport"
-            }
-            check(fontGrid.isVerticalScrollBarEnabled && !fontGrid.isScrollbarFadingEnabled && fontGrid.scrollBarFadeDuration == 0) {
-                "Font grid scrollbar should remain visible"
-            }
-            check(fontGrid.adapter!!.itemCount > expectedRows * 2) { "Remaining fonts should be scrollable in the grid" }
+            fontGrid.scrollToPosition(11)
         }
         instrumentation.waitForIdleSync()
         main {
-            val selectedHome = checkNotNull(fontGrid.findViewHolderForAdapterPosition(8))
-            check(selectedHome.itemView.isSelected) { "Switching to Home should reveal and highlight its current family" }
-            fontGrid.scrollToPosition(11) // Cursive is beyond the initially visible rows.
-        }
-        instrumentation.waitForIdleSync()
-        main {
-            val cursive = checkNotNull(fontGrid.findViewHolderForAdapterPosition(11))
-            check(cursive.itemView is TextView && (cursive.itemView as TextView).text == activity.getString(R.string.font_cursive)) {
-                "Scrolled grid row should show the selected font option"
-            }
-            (cursive.itemView as TextView).performClick()
-            (findDescription(linkedRoot, activity.getString(R.string.font_link_surfaces)) as SwitchCompat).performClick()
-            val linkedGroup = checkNotNull(findTag(linkedRoot, "home-drawer-linked-group")) as LinearLayout
-            val linkedOutline = linkedGroup.background as? GradientDrawable
-            check(linkedOutline != null && linkedOutline.cornerRadius > 0f && linkedGroup.paddingLeft > 0) {
-                "Linked Home and drawer tabs should share one rounded outside outline"
-            }
-            check((findTag(linkedRoot, "home-drawer-divider") as View).visibility == View.VISIBLE) {
-                "Linked tabs should use a subtle shared seam"
-            }
-            check((findTag(linkedRoot, "font-surface-tab-1")!!.layoutParams as LinearLayout.LayoutParams).leftMargin == 0 &&
-                (findTag(linkedRoot, "font-surface-tab-2")!!.layoutParams as LinearLayout.LayoutParams).leftMargin == 0) {
-                "Linked tabs should touch without an inner gap"
-            }
-            check(findTag(linkedRoot, "font-surface-tab-1")!!.background is android.graphics.drawable.RippleDrawable &&
-                findTag(linkedRoot, "font-surface-tab-2")!!.background is android.graphics.drawable.RippleDrawable) {
-                "Linked tabs should use square fills under the shared outline"
-            }
+            fontGrid.findViewHolderForAdapterPosition(11)!!.itemView.performClick()
             findText(linkedRoot, activity.getString(R.string.save))!!.performClick()
-            val result = checkNotNull(applied) { "Apply must return the edited draft" }
-            check(result.linked) { "Link action should enable linked mode" }
-            check(result.homeFamily == "cursive" && result.homeFamily == result.drawerFamily) {
-                "Font selection and linked mode should update both surfaces"
+            val customized = checkNotNull(applied)
+            check(customized.homeFamily == "cursive" && customized.drawerFamily == "cursive" && customized.linked) {
+                "Launcher font changes must apply to both Home and drawer"
             }
-            check(result.homeScale == result.drawerScale) { "Linked mode should copy Home size to drawer" }
+            check(customized.homeScale == customized.drawerScale)
+            check(customized.settingsFamily == initial.settingsFamily && customized.settingsScale == initial.settingsScale)
+            val linkedDialog = showFontAppearanceEditor(activity.layoutInflater, prefs, customized) { applied = it }
+            val root = linkedDialog.window!!.decorView
+            findTag(root, "font-surface-tab-1")!!.performClick()
+            findTag(root, "font-link-lock")!!.performClick()
+            check(!findTag(root, "font-surface-tab-1")!!.isEnabled && findTag(root, "font-surface-tab-0")!!.isSelected) {
+                "Locking must select Settings and disable the whole launcher target"
+            }
+            findTag(root, "font-surface-tab-1")!!.performClick()
+            check(findTag(root, "font-surface-tab-0")!!.isSelected) { "A disabled launcher target must not become active" }
+            check((findTag(root, "font-family-grid") as RecyclerView).isEnabled) { "Shared Settings controls remain editable" }
+            findText(root, activity.getString(R.string.save))!!.performClick()
+            val shared = checkNotNull(applied)
+            check(shared.homeFamily == "__inherit__" && shared.drawerFamily == "__inherit__")
+            check(shared.homeScale == 0f && shared.drawerScale == 0f) {
+                "Linking must follow both the Settings typeface and scale"
+            }
+            val resetDialog = showFontAppearanceEditor(activity.layoutInflater, prefs,
+                shared.copy(settingsFamily = "monospace", settingsScale = 1.3f)) { applied = it }
+            val resetRoot = resetDialog.window!!.decorView
+            check(!findTag(resetRoot, "font-surface-tab-1")!!.isEnabled)
+            findTag(resetRoot, "font-link-lock")!!.performClick()
+            check(findTag(resetRoot, "font-surface-tab-1")!!.isEnabled) { "Unlocking must re-enable the launcher target" }
+            findTag(resetRoot, "font-surface-tab-1")!!.performClick()
+            findText(resetRoot, activity.getString(R.string.save))!!.performClick()
+            val separate = checkNotNull(applied)
+            check(separate.homeFamily == "monospace" && separate.homeScale == 1.3f) {
+                "Unlinking should start from the current shared style"
+            }
+            val defaultDialog = showFontAppearanceEditor(activity.layoutInflater, prefs, separate) { applied = it }
+            val defaultRoot = defaultDialog.window!!.decorView
+            findTag(defaultRoot, "font-surface-tab-1")!!.performClick()
+            findTag(defaultRoot, "font-reset")!!.performClick()
+            findText(defaultRoot, activity.getString(R.string.save))!!.performClick()
+            val defaults = checkNotNull(applied)
+            check(defaults.homeFamily == "" && defaults.drawerFamily == "" && defaults.homeScale == 1f && defaults.drawerScale == 1f)
+            check(defaults.settingsFamily == "monospace" && defaults.settingsScale == 1.3f) {
+                "Launcher reset must preserve the separate Settings style"
+            }
 
             for (scale in listOf(0.8f, 1.5f)) for (landscape in listOf(false, true)) {
                 val widthDp = if (landscape) 800 else 400
@@ -196,25 +175,15 @@ fun runFontAppearanceRegression(instrumentation: android.app.Instrumentation) {
                 }
                 val settingsTabGroup = checkNotNull(findTag(decor, "font-surface-tab-0"))
                 val homeTabContainer = checkNotNull(findTag(decor, "font-surface-tab-1"))
-                val drawerTabContainer = checkNotNull(findTag(decor, "font-surface-tab-2"))
                 val settingsPosition = positionIn(decor as ViewGroup, settingsTabGroup)
                 val homePosition = positionIn(decor, homeTabContainer)
-                val drawerPosition = positionIn(decor, drawerTabContainer)
-                val horizontalTabs = surfaceRow.orientation == LinearLayout.HORIZONTAL
+                val lockPosition = positionIn(decor, findTag(decor, "font-link-lock")!!)
                 if (stacked) {
-                    check(!horizontalTabs) { "Large type on a narrow screen should stack surface tabs" }
-                    check(settingsPosition[1] < homePosition[1] && homePosition[1] < drawerPosition[1]) {
-                        "Tabs should stack on a narrow screen with large text"
-                    }
+                    check(settingsPosition[1] < lockPosition[1] && lockPosition[1] < homePosition[1])
+                    check(surfaceRow.orientation == LinearLayout.VERTICAL && settingsPosition[1] < homePosition[1])
                 } else {
-                    check(horizontalTabs) { "Tabs should remain horizontal when space permits" }
-                    check(settingsPosition[0] < homePosition[0] && homePosition[0] < drawerPosition[0]) {
-                        "Tabs should share a horizontal row at $scale/$landscape: ${settingsPosition.toList()}, ${homePosition.toList()}, ${drawerPosition.toList()}"
-                    }
-                }
-                val pairGroup = checkNotNull(findTag(decor, "home-drawer-linked-group")) as LinearLayout
-                check(pairGroup.background is GradientDrawable && pairGroup.clipToOutline) {
-                    "Linked Home and drawer should share a clipped outside outline across profiles"
+                    check(settingsPosition[0] < lockPosition[0] && lockPosition[0] < homePosition[0])
+                    check(surfaceRow.orientation == LinearLayout.HORIZONTAL && settingsPosition[0] < homePosition[0])
                 }
                 val bitmap = android.graphics.Bitmap.createBitmap(width, height, android.graphics.Bitmap.Config.ARGB_8888)
                 decor.draw(android.graphics.Canvas(bitmap))

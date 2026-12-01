@@ -337,12 +337,10 @@ Para eliminarlo debe ser ≤ 2</string>
     <string name="widget_search">Buscar widgets</string>
     <string name="widget_search_empty">No hay widgets coincidentes</string>
     <string name="widget_resize">Redimensionar widget</string>
-    <string name="widget_resize_width">Ancho · %1$d dp</string>
-    <string name="widget_resize_height">Alto · %1$d dp</string>
-    <string name="widget_resize_no_space">No hay espacio para redimensionar este widget.</string>
+    <string name="widget_resize_width">Ancho · %1$d px</string>
+    <string name="widget_resize_height">Alto · %1$d px</string>
     <string name="time_only">Solo hora</string>
     <string name="clock_seconds">Mostrar segundos</string>
-    <string name="widget_fill_height">Usar altura disponible</string>
     <string name="widget_home_space">Área del widget: aprox. %1$d × %2$d (%3$d × %4$d dp)</string>
     <string name="widget_size_no_room">%1$s · Necesita más espacio</string>
     <string name="widget_loading">Cargando widgets…</string>
@@ -368,7 +366,6 @@ Para eliminarlo debe ser ≤ 2</string>
     <string name="clock_with_minutes">Minutos</string>
     <string name="clock_with_seconds">Segundos</string>
     <string name="wallpaper_folder_access_failed">No se pudo abrir la carpeta de fondos de pantalla</string>
-    <string name="wallpaper_automatic">cambiar automáticamente</string>
     <string name="wallpaper_main_folder">carpeta principal</string>
     <string name="wallpaper_frequency">Frecuencia</string>
     <string name="wallpaper_once_daily">una vez al día</string>

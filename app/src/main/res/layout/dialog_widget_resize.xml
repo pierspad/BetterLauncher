@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -25,25 +26,42 @@
         android:orientation="vertical" />
 
     <TextView
-        android:id="@+id/widgetResizeApply"
-        style="@style/DialogPrimaryAction"
+        android:id="@+id/widgetResizeChange"
+        style="@style/DialogSecondaryAction"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        app:drawableStartCompat="@drawable/ic_sc_grid"
+        app:drawableTint="?attr/primaryColor"
+        android:drawablePadding="8dp"
+        android:text="@string/widget_change" />
+
+    <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
-        android:text="@android:string/ok" />
-
-    <TextView
-        android:id="@+id/widgetResizeFill"
-        style="@style/DialogSecondaryAction"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@string/widget_fill_height"
-        android:visibility="gone" />
-
-    <TextView
-        android:id="@+id/widgetResizeCancel"
-        style="@style/DialogSecondaryAction"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:text="@android:string/cancel" />
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+        <TextView
+            android:id="@+id/widgetResizeCancel"
+            style="@style/DialogSecondaryAction"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="6dp"
+            app:drawableStartCompat="@drawable/ic_close"
+            app:drawableTint="?attr/primaryColor"
+            android:drawablePadding="6dp"
+            android:text="@android:string/cancel" />
+        <TextView
+            android:id="@+id/widgetResizeApply"
+            style="@style/DialogPrimaryAction"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            app:drawableStartCompat="@drawable/ic_check"
+            app:drawableTint="@color/dialogActionText"
+            android:drawablePadding="6dp"
+            android:text="@string/save" />
+    </LinearLayout>
 </LinearLayout>

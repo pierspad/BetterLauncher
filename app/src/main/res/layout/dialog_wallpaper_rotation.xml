@@ -7,12 +7,17 @@
     android:orientation="vertical"
     android:padding="20dp">
 
-    <TextView
+    <androidx.appcompat.widget.SwitchCompat
+        android:id="@+id/wallpaperEnabled"
         style="@style/TextSectionTitle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:minHeight="56dp"
         android:shadowRadius="0"
-        android:text="@string/daily_wallpaper_update" />
+        android:switchPadding="12dp"
+        android:text="@string/daily_wallpaper_update"
+        app:thumbTint="@color/switch_thumb"
+        app:trackTint="@color/switch_track" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
@@ -24,24 +29,6 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:orientation="vertical">
-
-            <androidx.appcompat.widget.SwitchCompat
-                android:id="@+id/wallpaperEnabled"
-                style="@style/SettingsShortcut"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:shadowRadius="0"
-                android:switchPadding="12dp"
-                android:text="@string/wallpaper_automatic"
-                app:thumbTint="@color/switch_thumb"
-                app:trackTint="@color/switch_track" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginVertical="8dp"
-                android:background="?attr/cardStrokeColor" />
 
             <TextView
                 style="@style/TextSmallBold"

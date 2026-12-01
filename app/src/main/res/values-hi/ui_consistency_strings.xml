@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">होम और ऐप ड्रॉअर</string>
+    <string name="font_follow_settings">होम और ऐप ड्रॉअर के लिए सेटिंग्स का फ़ॉन्ट और आकार इस्तेमाल करें</string>
+    <string name="font_scale_percent">%1$d%% · टेक्स्ट का आकार</string>
+    <string name="widget_change">विजेट बदलें</string>
+    <string name="swipe_opening">%1$s  %2$s खोला जा रहा है</string>
+</resources>

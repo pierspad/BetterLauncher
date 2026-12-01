@@ -337,12 +337,10 @@ Zum Entfernen muss er ≤ 2 sein</string>
     <string name="widget_search">Widgets suchen</string>
     <string name="widget_search_empty">Keine passenden Widgets</string>
     <string name="widget_resize">Widget-Größe ändern</string>
-    <string name="widget_resize_width">Breite · %1$d dp</string>
-    <string name="widget_resize_height">Höhe · %1$d dp</string>
-    <string name="widget_resize_no_space">Nicht genügend Platz zum Ändern der Größe dieses Widgets.</string>
+    <string name="widget_resize_width">Breite · %1$d px</string>
+    <string name="widget_resize_height">Höhe · %1$d px</string>
     <string name="time_only">Nur Uhrzeit</string>
     <string name="clock_seconds">Sekunden anzeigen</string>
-    <string name="widget_fill_height">Verfügbare Höhe nutzen</string>
     <string name="widget_home_space">Widget-Bereich: ca. %1$d × %2$d (%3$d × %4$d dp)</string>
     <string name="widget_size_no_room">%1$s · Mehr Platz erforderlich</string>
     <string name="widget_loading">Widgets werden geladen…</string>
@@ -368,7 +366,6 @@ Zum Entfernen muss er ≤ 2 sein</string>
     <string name="clock_with_minutes">Minuten</string>
     <string name="clock_with_seconds">Sekunden</string>
     <string name="wallpaper_folder_access_failed">Der Hintergrundbildordner konnte nicht geöffnet werden</string>
-    <string name="wallpaper_automatic">Automatisch ändern</string>
     <string name="wallpaper_main_folder">Hauptordner</string>
     <string name="wallpaper_frequency">Frequenz</string>
     <string name="wallpaper_once_daily">Einmal am Tag</string>

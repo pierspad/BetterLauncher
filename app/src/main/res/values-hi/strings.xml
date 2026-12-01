@@ -325,10 +325,8 @@
     <string name="widget_resize">विजेट का आकार बदलें</string>
     <string name="widget_resize_width">चौड़ाई · %1$d डीपी</string>
     <string name="widget_resize_height">ऊँचाई · %1$d डीपी</string>
-    <string name="widget_resize_no_space">इस विजेट का आकार बदलने के लिए कोई जगह नहीं है।</string>
     <string name="time_only">केवल समय</string>
     <string name="clock_seconds">सेकंड दिखाएँ</string>
-    <string name="widget_fill_height">उपलब्ध ऊँचाई का उपयोग करें</string>
     <string name="widget_home_space">विजेट क्षेत्र: लगभग %1$d × %2$d (%3$d × %4$d डीपी)</string>
     <string name="widget_size_no_room">%1$s · अधिक जगह की आवश्यकता है</string>
     <string name="widget_loading">विजेट लोड हो रहा है…</string>
@@ -354,7 +352,6 @@
     <string name="clock_with_minutes">मिनट</string>
     <string name="clock_with_seconds">सेकंड</string>
     <string name="wallpaper_folder_access_failed">वॉलपेपर फ़ोल्डर नहीं खुल सका</string>
-    <string name="wallpaper_automatic">स्वचालित रूप से बदलें</string>
     <string name="wallpaper_main_folder">मुख्य फ़ोल्डर</string>
     <string name="wallpaper_frequency">आवृत्ति</string>
     <string name="wallpaper_once_daily">दिन में एक बार</string>

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">Home e drawer</string>
+    <string name="font_follow_settings">Usa tipo e dimensione delle Impostazioni per Home e drawer</string>
+    <string name="font_scale_percent">%1$d%% · dimensione testo</string>
+    <string name="widget_change">Cambia widget</string>
+    <string name="swipe_opening">%1$s  Apertura di %2$s</string>
+</resources>

@@ -337,12 +337,10 @@
     <string name="widget_search">Пошук віджетів</string>
     <string name="widget_search_empty">Відповідних віджетів не знайдено</string>
     <string name="widget_resize">Змінити розмір віджета</string>
-    <string name="widget_resize_width">Ширина · %1$d dp</string>
-    <string name="widget_resize_height">Висота · %1$d dp</string>
-    <string name="widget_resize_no_space">Недостатньо місця для зміни розміру цього віджета.</string>
+    <string name="widget_resize_width">Ширина · %1$d px</string>
+    <string name="widget_resize_height">Висота · %1$d px</string>
     <string name="time_only">Лише час</string>
     <string name="clock_seconds">Показувати секунди</string>
-    <string name="widget_fill_height">Використовувати доступну висоту</string>
     <string name="widget_home_space">Область віджета: бл. %1$d × %2$d (%3$d × %4$d dp)</string>
     <string name="widget_size_no_room">%1$s · Потрібно більше місця</string>
     <string name="widget_loading">Завантаження віджетів…</string>
@@ -368,7 +366,6 @@
     <string name="clock_with_minutes">Хвилини</string>
     <string name="clock_with_seconds">Секунди</string>
     <string name="wallpaper_folder_access_failed">Не вдалося відкрити папку зі шпалерами</string>
-    <string name="wallpaper_automatic">Змінити автоматично</string>
     <string name="wallpaper_main_folder">Основна папка</string>
     <string name="wallpaper_frequency">Частота</string>
     <string name="wallpaper_once_daily">Раз на день</string>

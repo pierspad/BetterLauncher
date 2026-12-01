@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">Hem och applåda</string>
+    <string name="font_follow_settings">Använd inställningarnas typsnitt och storlek för hem och applåda</string>
+    <string name="font_scale_percent">%1$d%% · textstorlek</string>
+    <string name="widget_change">Byt widget</string>
+    <string name="swipe_opening">%1$s  Öppnar %2$s</string>
+</resources>

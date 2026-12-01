@@ -3,14 +3,8 @@
     <string name="font_appearance">Apparence de la police</string>
     <string name="font_settings">Paramètres</string>
     <string name="font_surface">Personnaliser</string>
-    <string name="font_home">Accueil</string>
-    <string name="font_drawer">Drawer</string>
-    <string name="font_same_for_both">Style partagé : accueil et Drawer</string>
-    <string name="font_link_surfaces">Synchroniser la police et la taille entre l’accueil et Drawer</string>
     <string name="font_family">Famille de polices</string>
     <string name="font_size">Taille du texte</string>
-    <string name="font_size_follow_settings">Utiliser la taille générale du texte</string>
-    <string name="font_size_format">%.1f×</string>
     <string name="font_custom_current">Police personnalisée actuelle</string>
     <string name="font_manage_custom">Gérer les polices personnalisées…</string>
 </resources>

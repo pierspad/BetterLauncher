@@ -329,12 +329,10 @@
     <string name="widget_search">חיפוש יישומונים</string>
     <string name="widget_search_empty">לא נמצאו יישומונים מתאימים</string>
     <string name="widget_resize">שינוי גודל יישומון</string>
-    <string name="widget_resize_width">רוחב · %1$d dp</string>
-    <string name="widget_resize_height">גובה · %1$d dp</string>
-    <string name="widget_resize_no_space">אין מספיק מקום לשינוי גודל היישומון הזה.</string>
+    <string name="widget_resize_width">רוחב · %1$d px</string>
+    <string name="widget_resize_height">גובה · %1$d px</string>
     <string name="time_only">שעה בלבד</string>
     <string name="clock_seconds">הצג שניות</string>
-    <string name="widget_fill_height">השתמש בגובה הזמין</string>
     <string name="widget_home_space">אזור יישומון: כ-%1$d × %2$d (%3$d × %4$d dp)</string>
     <string name="widget_size_no_room">%1$s · נדרש מקום נוסף</string>
     <string name="widget_loading">טוען יישומונים…</string>
@@ -360,7 +358,6 @@
     <string name="clock_with_minutes">דקות</string>
     <string name="clock_with_seconds">שניות</string>
     <string name="wallpaper_folder_access_failed">לא ניתן לפתוח את תיקיית הטפטים</string>
-    <string name="wallpaper_automatic">שינוי אוטומטי</string>
     <string name="wallpaper_main_folder">תיקיה ראשית</string>
     <string name="wallpaper_frequency">תדירות</string>
     <string name="wallpaper_once_daily">פעם ביום</string>

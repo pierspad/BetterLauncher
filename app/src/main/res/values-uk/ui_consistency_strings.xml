@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">Головний екран і програми</string>
+    <string name="font_follow_settings">Використовувати шрифт і розмір із налаштувань на головному екрані та в списку програм</string>
+    <string name="font_scale_percent">%1$d%% · розмір тексту</string>
+    <string name="widget_change">Змінити віджет</string>
+    <string name="swipe_opening">%1$s  Відкриття %2$s</string>
+</resources>

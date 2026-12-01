@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">Inicio y cajón</string>
+    <string name="font_follow_settings">Usar el tipo y tamaño de letra de Ajustes en Inicio y cajón</string>
+    <string name="font_scale_percent">%1$d%% · tamaño del texto</string>
+    <string name="widget_change">Cambiar widget</string>
+    <string name="swipe_opening">%1$s  Abriendo %2$s</string>
+</resources>

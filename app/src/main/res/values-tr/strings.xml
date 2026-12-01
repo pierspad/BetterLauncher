@@ -337,12 +337,10 @@ Kaldırmak için ≤ 2 olmalıdır</string>
     <string name="widget_search">Widget ara</string>
     <string name="widget_search_empty">Eşleşen widget yok</string>
     <string name="widget_resize">Widget boyutunu değiştir</string>
-    <string name="widget_resize_width">Genişlik · %1$d dp</string>
-    <string name="widget_resize_height">Yükseklik · %1$d dp</string>
-    <string name="widget_resize_no_space">Bu widget’ı yeniden boyutlandırmak için yer yok.</string>
+    <string name="widget_resize_width">Genişlik · %1$d px</string>
+    <string name="widget_resize_height">Yükseklik · %1$d px</string>
     <string name="time_only">Sadece saat</string>
     <string name="clock_seconds">Saniyeyi göster</string>
-    <string name="widget_fill_height">Kullanılabilir yüksekliği kullan</string>
     <string name="widget_home_space">Widget alanı: yaklaşık %1$d × %2$d (%3$d × %4$d dp)</string>
     <string name="widget_size_no_room">%1$s · Daha fazla alan gerekiyor</string>
     <string name="widget_loading">Widget’lar yükleniyor…</string>
@@ -368,7 +366,6 @@ Kaldırmak için ≤ 2 olmalıdır</string>
     <string name="clock_with_minutes">Dakika</string>
     <string name="clock_with_seconds">Saniye</string>
     <string name="wallpaper_folder_access_failed">Duvar kâğıdı klasörü açılamadı</string>
-    <string name="wallpaper_automatic">Otomatik olarak değiştir</string>
     <string name="wallpaper_main_folder">Ana klasör</string>
     <string name="wallpaper_frequency">Frekans</string>
     <string name="wallpaper_once_daily">Günde bir kez</string>

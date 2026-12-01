@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">בית ומגירת יישומים</string>
+    <string name="font_follow_settings">שימוש בגופן ובגודל של ההגדרות בבית ובמגירת היישומים</string>
+    <string name="font_scale_percent">%1$d%% · גודל טקסט</string>
+    <string name="widget_change">החלפת וידג׳ט</string>
+    <string name="swipe_opening">%1$s  פתיחת %2$s</string>
+</resources>

@@ -3,14 +3,8 @@
     <string name="font_appearance">ফন্টের চেহারা</string>
     <string name="font_settings">সেটিংস</string>
     <string name="font_surface">কাস্টমাইজ</string>
-    <string name="font_home">হোম</string>
-    <string name="font_drawer">Drawer</string>
-    <string name="font_same_for_both">একই স্টাইল: হোম ও Drawer</string>
-    <string name="font_link_surfaces">হোম ও Drawer-এর ফন্ট ও আকার সিঙ্ক করুন</string>
     <string name="font_family">ফন্টের ধরন</string>
     <string name="font_size">লেখার আকার</string>
-    <string name="font_size_follow_settings">সাধারণ লেখার আকার ব্যবহার করুন</string>
-    <string name="font_size_format">%.1f×</string>
     <string name="font_custom_current">বর্তমান কাস্টম ফন্ট</string>
     <string name="font_manage_custom">কাস্টম ফন্ট পরিচালনা করুন…</string>
 </resources>

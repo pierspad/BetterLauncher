@@ -3,12 +3,8 @@ package app.olauncher.ui
 import android.app.Dialog
 import android.content.res.Configuration
 import android.graphics.Color
-import androidx.core.graphics.ColorUtils
 import android.graphics.Typeface
-import android.graphics.drawable.GradientDrawable
-import android.graphics.drawable.RippleDrawable
 import android.graphics.drawable.InsetDrawable
-import android.content.res.ColorStateList
 import android.text.TextUtils
 import android.util.TypedValue
 import android.view.Gravity
@@ -20,7 +16,10 @@ import android.widget.ImageView
 import android.widget.SeekBar
 import android.widget.TextView
 import android.view.View
-import androidx.appcompat.widget.SwitchCompat
+import androidx.appcompat.widget.AppCompatImageButton
+import androidx.core.view.ViewCompat
+import androidx.core.view.AccessibilityDelegateCompat
+import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.appcompat.widget.AppCompatSeekBar
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toDrawable
@@ -90,6 +89,8 @@ internal fun showFontAppearanceEditor(
         orientation = if (isLandscape) LinearLayout.HORIZONTAL else LinearLayout.VERTICAL
         gravity = Gravity.CENTER
         setPadding(dp(12))
+        minimumHeight = dp(56)
+        tag = "font-preview"
         setBackgroundResource(R.drawable.rounded_settings_search)
     }
     val previewText = TextView(context).apply {
@@ -101,14 +102,17 @@ internal fun showFontAppearanceEditor(
         gravity = Gravity.CENTER
     }
     preview.addView(previewText, LinearLayout.LayoutParams(-1, -2))
-    root.addView(preview, LinearLayout.LayoutParams(-1, dp(if (isLandscape) 64 else 96)).apply {
+    root.addView(preview, LinearLayout.LayoutParams(-1, -2).apply {
         topMargin = dp(8)
     })
 
     val options = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
 
-    var draft = initial
-    var activeSurface = 0 // settings, home, drawer
+    var draft = if (initial.homeFamily == INHERIT_FONT_FAMILY && initial.homeScale == 0f) initial
+        else initial.copy(homeFamily = initial.homeFamily.let { if (it == INHERIT_FONT_FAMILY) initial.settingsFamily else it },
+            homeScale = initial.homeScale.let { if (it == 0f) initial.settingsScale else it })
+    var activeSurface = 0 // settings, launcher (home and drawer)
+    fun followsSettings() = draft.homeFamily == INHERIT_FONT_FAMILY && draft.homeScale == 0f
     val refreshers = mutableListOf<() -> Unit>()
     var refreshFontGrid: (() -> Unit)? = null
     fun selectedFamily() = when (activeSurface) {
@@ -167,8 +171,7 @@ internal fun showFontAppearanceEditor(
     data class SurfaceTab(val surface: Int, val button: LinearLayout, val label: TextView, val icon: ImageView)
     val surfaceButtons = listOf(
         Triple(R.string.font_settings, R.drawable.ic_font, 0),
-        Triple(R.string.font_home, R.drawable.ic_sc_home, 1),
-        Triple(R.string.font_drawer, R.drawable.ic_sc_grid, 2),
+        Triple(R.string.font_launcher, R.drawable.ic_sc_home, 1),
     ).map { (labelRes, iconRes, surface) ->
         val label = TextView(context).apply {
             setText(labelRes)
@@ -203,6 +206,7 @@ internal fun showFontAppearanceEditor(
             addView(icon)
             addView(label, LinearLayout.LayoutParams(-2, -2))
             setOnClickListener {
+                if (surface == 1 && followsSettings()) return@setOnClickListener
                 activeSurface = surface
                 render()
                 scrollToSelectedFont?.invoke()
@@ -210,128 +214,59 @@ internal fun showFontAppearanceEditor(
         }
         SurfaceTab(surface, button, label, icon)
     }
-    val settingsTab = surfaceButtons.first { it.surface == 0 }
-    val homeTab = surfaceButtons.first { it.surface == 1 }
-    val drawerTab = surfaceButtons.first { it.surface == 2 }
-    val homeDrawerGroup = LinearLayout(context).apply {
-        orientation = if (stackedSurfaces) LinearLayout.VERTICAL else LinearLayout.HORIZONTAL
-        isBaselineAligned = false
-        tag = "home-drawer-linked-group"
-        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-    }
-    val linkedDivider = View(context).apply {
-        setBackgroundColor(ColorUtils.setAlphaComponent(
-            context.getColorFromAttr(R.attr.cardStrokeColor), 110,
-        ))
-        tag = "home-drawer-divider"
-    }
-    homeDrawerGroup.addView(homeTab.button, if (stackedSurfaces) LinearLayout.LayoutParams(-1, -2)
-        else LinearLayout.LayoutParams(0, -2, 1f))
-    homeDrawerGroup.addView(linkedDivider, if (stackedSurfaces) LinearLayout.LayoutParams(-1, 0)
-        else LinearLayout.LayoutParams(0, -1))
-    homeDrawerGroup.addView(drawerTab.button, if (stackedSurfaces) LinearLayout.LayoutParams(-1, -2)
-        else LinearLayout.LayoutParams(0, -2, 1f))
-
-    surfaces.addView(settingsTab.button, (if (stackedSurfaces) LinearLayout.LayoutParams(-1, -2)
-        else LinearLayout.LayoutParams(0, -2, 1f)).apply {
-        setMargins(dp(2), dp(2), if (stackedSurfaces) dp(2) else dp(6), dp(if (stackedSurfaces) 6 else 2))
-    })
-    surfaces.addView(homeDrawerGroup, (if (stackedSurfaces) LinearLayout.LayoutParams(-1, -2)
-        else LinearLayout.LayoutParams(0, -2, 2f)).apply {
-        setMargins(if (stackedSurfaces) dp(2) else 0, dp(2), dp(2), dp(2))
-    })
-    refreshers += {
-        surfaceButtons.forEach { tab ->
-            val selected = tab.surface == activeSurface
-            tab.button.isSelected = selected
-            tab.label.setTextColor(if (selected) selectedText else primary)
-            tab.icon.setColorFilter(if (selected) selectedText else primary)
-            if (draft.linked && tab.surface != 0) {
-                val fill = if (selected) ContextCompat.getColor(context, R.color.dialogActionSurface)
-                    else context.getColorFromAttr(R.attr.primaryShadeColor)
-                tab.button.background = RippleDrawable(
-                    ColorStateList.valueOf(ContextCompat.getColor(context, R.color.dialogActionRipple)),
-                    fill.toDrawable(), null,
-                )
-                (tab.button.layoutParams as? LinearLayout.LayoutParams)?.let { params ->
-                    params.setMargins(0, 0, 0, 0)
-                    tab.button.layoutParams = params
-                }
-            } else {
-                tab.button.setBackgroundResource(if (selected) R.drawable.dialog_primary_action
-                    else R.drawable.rounded_settings_search)
-                (tab.button.layoutParams as? LinearLayout.LayoutParams)?.let { params ->
-                    if (tab.surface == 0) {
-                        params.setMargins(dp(2), dp(2), if (stackedSurfaces) dp(2) else dp(6), dp(if (stackedSurfaces) 6 else 2))
-                    } else {
-                        params.setMargins(dp(2), dp(2), dp(2), dp(2))
-                    }
-                    tab.button.layoutParams = params
-                }
-            }
-        }
-        linkedDivider.isVisible = draft.linked
-        if (draft.linked) {
-            homeDrawerGroup.background = GradientDrawable().apply {
-                shape = GradientDrawable.RECTANGLE
-                setColor(context.getColorFromAttr(R.attr.primaryShadeColor))
-                cornerRadius = dp(20).toFloat()
-                setStroke(dp(1), context.getColorFromAttr(R.attr.cardStrokeColor))
-            }
-            homeDrawerGroup.setPadding(dp(1), dp(1), dp(1), dp(1))
-            homeDrawerGroup.clipToOutline = true
-            val params = linkedDivider.layoutParams as LinearLayout.LayoutParams
-            if (stackedSurfaces) params.height = dp(1) else params.width = dp(1)
-            linkedDivider.layoutParams = params
-        } else {
-            homeDrawerGroup.background = Color.TRANSPARENT.toDrawable()
-            homeDrawerGroup.setPadding(0, 0, 0, 0)
-            homeDrawerGroup.clipToOutline = false
-            linkedDivider.layoutParams = if (stackedSurfaces) LinearLayout.LayoutParams(-1, 0)
-                else LinearLayout.LayoutParams(0, -1)
-        }
-    }
-
-    // One explicit switch controls the existing Home/drawer linked state. The Settings
-    // surface remains independently configurable.
-    val linkRow = LinearLayout(context).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
-        minimumHeight = dp(56)
-        setPadding(dp(10), dp(8), dp(10), dp(8))
-        setBackgroundResource(R.drawable.rounded_settings_search)
-    }
-    val linkLabel = TextView(context).apply {
-        setText(R.string.font_same_for_both)
-        setTextColor(primary)
-        textSize = 14f
-        FontHelper.applyTo(this)
-    }
-    val linkSwitch = SwitchCompat(context).apply {
-        contentDescription = context.getString(R.string.font_link_surfaces)
+    val linkLock = AppCompatImageButton(context).apply {
+        tag = "font-link-lock"
+        contentDescription = context.getString(R.string.font_follow_settings)
+        setPadding(dp(10))
+        scaleType = ImageView.ScaleType.CENTER_INSIDE
         isFocusable = true
-    }
-    linkRow.addView(linkLabel, LinearLayout.LayoutParams(0, -2, 1f).apply {
-        marginEnd = dp(8)
-    })
-    linkRow.addView(linkSwitch, LinearLayout.LayoutParams(-2, -2))
-    root.addView(linkRow, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(4) })
-    linkRow.setOnClickListener { linkSwitch.isChecked = !linkSwitch.isChecked }
-    linkSwitch.setOnCheckedChangeListener { _, checked ->
-        if (checked != draft.linked) {
-            draft = if (checked) {
-                val family = selectedFamily().takeIf { activeSurface != 0 }
-                    ?: if (draft.homeFamily == INHERIT_FONT_FAMILY) draft.settingsFamily else draft.homeFamily
-                val scale = if (activeSurface == 2) draft.drawerScale else draft.homeScale
-                draft.copy(homeFamily = family, drawerFamily = family,
-                    homeScale = scale, drawerScale = scale, linked = true)
-            } else draft.copy(linked = false)
+        setOnClickListener {
+            draft = if (!followsSettings()) draft.copy(homeFamily = INHERIT_FONT_FAMILY,
+                drawerFamily = INHERIT_FONT_FAMILY, homeScale = 0f, drawerScale = 0f, linked = true)
+            else draft.copy(homeFamily = draft.settingsFamily, drawerFamily = draft.settingsFamily,
+                homeScale = draft.settingsScale, drawerScale = draft.settingsScale, linked = true)
+            if (followsSettings()) activeSurface = 0
             render()
             scrollToSelectedFont?.invoke()
         }
     }
+    ViewCompat.setAccessibilityDelegate(linkLock, object : AccessibilityDelegateCompat() {
+        override fun onInitializeAccessibilityNodeInfo(host: View, info: AccessibilityNodeInfoCompat) {
+            super.onInitializeAccessibilityNodeInfo(host, info)
+            info.className = "android.widget.Switch"
+            info.isCheckable = true
+            info.isChecked = followsSettings()
+        }
+    })
+    surfaceButtons.forEach { tab ->
+        if (tab.surface == 1) {
+            surfaces.addView(linkLock, LinearLayout.LayoutParams(dp(48), dp(56)).apply {
+                gravity = Gravity.CENTER
+                setMargins(dp(4), dp(2), dp(4), dp(2))
+            })
+        }
+        surfaces.addView(tab.button, (if (stackedSurfaces) LinearLayout.LayoutParams(-1, -2)
+            else LinearLayout.LayoutParams(0, -2, 1f)).apply { setMargins(dp(2), dp(2), dp(2), dp(2)) })
+    }
     refreshers += {
-        if (linkSwitch.isChecked != draft.linked) linkSwitch.isChecked = draft.linked
+        surfaceButtons.forEach { tab ->
+            val selected = tab.surface == activeSurface
+            val enabled = tab.surface == 0 || !followsSettings()
+            tab.button.isSelected = selected
+            tab.button.isEnabled = enabled
+            tab.button.alpha = if (enabled) 1f else 0.4f
+            tab.label.isEnabled = enabled
+            tab.icon.isEnabled = enabled
+            tab.label.setTextColor(if (selected) selectedText else primary)
+            tab.icon.setColorFilter(if (selected) selectedText else primary)
+            tab.button.setBackgroundResource(if (selected) R.drawable.dialog_primary_action
+                else R.drawable.rounded_settings_search)
+        }
+        linkLock.isSelected = followsSettings()
+        linkLock.setImageResource(if (followsSettings()) R.drawable.ic_lock else R.drawable.ic_lock_open)
+        linkLock.setColorFilter(if (followsSettings()) selectedText else primary)
+        linkLock.setBackgroundResource(if (followsSettings()) R.drawable.dialog_primary_action
+            else R.drawable.rounded_settings_search)
     }
 
     val scroll = NestedScrollView(context).apply { isFillViewport = false }
@@ -360,13 +295,14 @@ internal fun showFontAppearanceEditor(
     val fontChoices = if (customFamily != null) fonts + (customFamily to R.string.font_custom_current) else fonts
     val familySection = LinearLayout(context).apply { orientation = LinearLayout.VERTICAL }
     options.addView(familySection)
+    familySection.setBackgroundResource(R.drawable.rounded_settings_search)
+    familySection.setPadding(dp(8), 0, dp(8), dp(4))
     familySection.addView(label(R.string.font_family).apply {
         setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_font, 0, 0, 0)
         compoundDrawablePadding = dp(8)
         compoundDrawablesRelative.firstOrNull()?.setTint(primary)
     })
-    val configuredRows = if (context.resources.configuration.fontScale > 1.25f ||
-        context.resources.configuration.screenHeightDp < 640) 3 else 4
+    val configuredRows = 3
     val gridRowPitchDp = if (context.resources.configuration.fontScale > 1.25f) 72 else 54
     // XML initializes the platform ScrollBarDrawable before enabling a nonfading bar.
     // Enabling scrollbars only through setters leaves it null on some MIUI versions.
@@ -425,11 +361,12 @@ internal fun showFontAppearanceEditor(
             holder.itemView.layoutParams = RecyclerView.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, gridRowPitchPx - 2 * dp(1),
             ).apply { setMargins(dp(2), dp(1), dp(2), dp(1)) }
+            item.isEnabled = activeSurface == 0 || !followsSettings()
             item.setOnClickListener {
+                if (activeSurface > 0 && followsSettings()) return@setOnClickListener
                 draft = when (activeSurface) {
                     0 -> draft.copy(settingsFamily = family)
-                    1 -> if (draft.linked) draft.copy(homeFamily = family, drawerFamily = family)
-                        else draft.copy(homeFamily = family)
+                    1 -> draft.copy(homeFamily = family, drawerFamily = family, linked = true)
                     else -> if (draft.linked) draft.copy(homeFamily = family, drawerFamily = family)
                         else draft.copy(drawerFamily = family)
                 }
@@ -505,36 +442,31 @@ internal fun showFontAppearanceEditor(
     }
     sizeSection.addView(sizeBar, LinearLayout.LayoutParams(-1, -2))
     val inheritButton = TextView(context).apply {
-        setText(R.string.font_size_follow_settings)
+        setText(R.string.reset_to_default)
+        tag = "font-reset"
         setTextColor(primary)
         gravity = Gravity.CENTER
         minHeight = dp(48)
         setBackgroundResource(R.drawable.rounded_settings_search)
         FontHelper.applyTo(this)
         setOnClickListener {
-            draft = when (activeSurface) {
-                0 -> draft
-                1 -> if (draft.linked) draft.copy(homeScale = 0f, drawerScale = 0f)
-                    else draft.copy(homeScale = 0f)
-                else -> if (draft.linked) draft.copy(homeScale = 0f, drawerScale = 0f)
-                    else draft.copy(drawerScale = 0f)
-            }
+            draft = if (activeSurface == 0) draft.copy(settingsFamily = "", settingsScale = 1f)
+                else draft.copy(homeFamily = "", drawerFamily = "", homeScale = 1f, drawerScale = 1f, linked = true)
             render()
         }
     }
-    sizeSection.addView(inheritButton)
+    options.addView(inheritButton, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(12) })
     sizeBar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
         override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
             val scale = 0.5f + progress * 0.1f
             if (fromUser) draft = when (activeSurface) {
                 0 -> draft.copy(settingsScale = scale)
-                1 -> if (draft.linked) draft.copy(homeScale = scale, drawerScale = scale)
-                    else draft.copy(homeScale = scale)
+                1 -> draft.copy(homeScale = scale, drawerScale = scale, linked = true)
                 else -> if (draft.linked) draft.copy(homeScale = scale, drawerScale = scale)
                     else draft.copy(drawerScale = scale)
             }
             val value = selectedScale()
-            sizeValue.text = context.getString(R.string.font_size_format, value)
+            sizeValue.text = context.getString(R.string.font_scale_percent, (value * 100).roundToInt())
             sizeBar.contentDescription = "${context.getString(R.string.font_size)}, ${sizeValue.text}"
             updatePreviewScale(value)
         }
@@ -542,12 +474,12 @@ internal fun showFontAppearanceEditor(
         override fun onStopTrackingTouch(seekBar: SeekBar?) { render() }
     })
     refreshers += {
-        val inherited = activeSurface > 0 && selectedScaleRaw() == 0f
+        val inherited = selectedFamily().isBlank() && selectedScale() == 1f
         val value = selectedScale()
         sizeBar.progress = ((value - 0.5f) * 10).roundToInt().coerceIn(0, 10)
-        sizeValue.text = context.getString(R.string.font_size_format, value)
+        sizeValue.text = context.getString(R.string.font_scale_percent, (value * 100).roundToInt())
         sizeBar.contentDescription = "${context.getString(R.string.font_size)}, ${sizeValue.text}"
-        inheritButton.isVisible = activeSurface > 0
+        inheritButton.isVisible = true
         inheritButton.isSelected = inherited
         inheritButton.setBackgroundResource(if (inherited) R.drawable.dialog_primary_action
             else R.drawable.rounded_settings_search)
@@ -584,12 +516,10 @@ internal fun showFontAppearanceEditor(
     root.addView(actions, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(8) })
 
     if (isLandscape) {
-        // Keep the target tabs and actions available on short screens; the preview
-        // and link setting scroll with the font controls when vertical space is scarce.
+        // Keep the targets, lock and actions available on short screens.
+        // The preview scrolls with the font controls when vertical space is scarce.
         root.removeView(preview)
         options.addView(preview, 0, LinearLayout.LayoutParams(-1, -2))
-        root.removeView(linkRow)
-        options.addView(linkRow, 1, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(6) })
     }
     render()
     scrollToSelectedFont?.invoke()
@@ -598,7 +528,7 @@ internal fun showFontAppearanceEditor(
     dialog.setContentView(root)
     dialog.window?.setBackgroundDrawable(InsetDrawable(Color.TRANSPARENT.toDrawable(), 10.dpToPx()))
     cancel.setOnClickListener { dialog.dismiss() }
-    save.setOnClickListener { onApply(draft); dialog.dismiss() }
+    save.setOnClickListener { onApply(draft.copy(drawerFamily = draft.homeFamily, drawerScale = draft.homeScale, linked = true)); dialog.dismiss() }
     dialog.show()
     dialog.window?.setLayout(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
     return dialog

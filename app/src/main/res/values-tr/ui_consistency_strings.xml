@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">Ana ekran ve uygulama çekmecesi</string>
+    <string name="font_follow_settings">Ana ekran ve uygulama çekmecesinde Ayarlar yazı tipini ve boyutunu kullan</string>
+    <string name="font_scale_percent">%1$d%% · metin boyutu</string>
+    <string name="widget_change">Widget değiştir</string>
+    <string name="swipe_opening">%1$s  %2$s açılıyor</string>
+</resources>

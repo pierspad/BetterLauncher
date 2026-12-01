@@ -318,6 +318,11 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
             binding.scrollView.scrollTo(0, 0)
         }
 
+        if (arguments?.getBoolean("openWidgetPicker") == true) {
+            arguments?.remove("openWidgetPicker")
+            binding.root.post { if (_binding != null) startWidgetPick() }
+        }
+
         val savedScrollY = prefs.settingsScrollY
         if (savedScrollY > 0) {
             prefs.settingsScrollY = 0
@@ -1427,6 +1432,10 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         val state = ViewModelProvider(requireActivity())[WidgetPickerState::class.java]
         widgetPicker = showWidgetPicker(layoutInflater, appWidgetManager, state, prefs, onDismiss = {
             if (widgetPicker?.isShowing == false) widgetPicker = null
+        }, onCancel = {
+            if (arguments?.getBoolean("widgetPickerFromHome") == true) {
+                findNavController().popBackStack(R.id.mainFragment, false)
+            }
         }) { info ->
             val appWidgetId = allocatePendingWidget() ?: return@showWidgetPicker
             bindWidget(appWidgetId, info.provider)
@@ -1501,6 +1510,9 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         populateWidget()
         viewModel.refreshHome(false)
         requireContext().showToast(getString(R.string.widget_added))
+        if (arguments?.getBoolean("widgetPickerFromHome") == true) {
+            findNavController().popBackStack(R.id.mainFragment, false)
+        }
     }
 
     private fun discardPendingWidget(id: Int) {

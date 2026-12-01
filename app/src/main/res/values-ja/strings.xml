@@ -336,12 +336,10 @@
     <string name="widget_search">ウィジェットを検索</string>
     <string name="widget_search_empty">一致するウィジェットがありません</string>
     <string name="widget_resize">ウィジェットのサイズ変更</string>
-    <string name="widget_resize_width">幅 · %1$d dp</string>
-    <string name="widget_resize_height">高さ · %1$d dp</string>
-    <string name="widget_resize_no_space">このウィジェットのサイズを変更するスペースがありません。</string>
+    <string name="widget_resize_width">幅 · %1$d px</string>
+    <string name="widget_resize_height">高さ · %1$d px</string>
     <string name="time_only">時刻のみ</string>
     <string name="clock_seconds">秒を表示</string>
-    <string name="widget_fill_height">利用可能な高さを使用</string>
     <string name="widget_home_space">ウィジェット領域: 約 %1$d × %2$d (%3$d × %4$d dp)</string>
     <string name="widget_size_no_room">%1$s · スペースが不足しています</string>
     <string name="widget_loading">ウィジェットを読み込み中…</string>
@@ -367,7 +365,6 @@
     <string name="clock_with_minutes">分</string>
     <string name="clock_with_seconds">秒</string>
     <string name="wallpaper_folder_access_failed">壁紙フォルダを開けませんでした</string>
-    <string name="wallpaper_automatic">自動で変更</string>
     <string name="wallpaper_main_folder">メインフォルダー</string>
     <string name="wallpaper_frequency">周波数</string>
     <string name="wallpaper_once_daily">1日1回</string>

@@ -321,12 +321,10 @@
     <string name="widget_search">검색 위젯</string>
     <string name="widget_search_empty">일치하는 위젯이 없습니다</string>
     <string name="widget_resize">위젯 크기 조정</string>
-    <string name="widget_resize_width">폭 · %1$d dp</string>
-    <string name="widget_resize_height">높이 · %1$d dp</string>
-    <string name="widget_resize_no_space">이 위젯의 크기를 조정할 공간이 없습니다.</string>
+    <string name="widget_resize_width">폭 · %1$d px</string>
+    <string name="widget_resize_height">높이 · %1$d px</string>
     <string name="time_only">시간만</string>
     <string name="clock_seconds">초 표시</string>
-    <string name="widget_fill_height">사용 가능한 높이 사용</string>
     <string name="widget_home_space">위젯 영역: 약 %1$d × %2$d (%3$d × %4$d dp)</string>
     <string name="widget_size_no_room">%1$s · 공간이 더 필요함</string>
     <string name="widget_loading">위젯 로드 중…</string>
@@ -352,7 +350,6 @@
     <string name="clock_with_minutes">분</string>
     <string name="clock_with_seconds">초</string>
     <string name="wallpaper_folder_access_failed">배경화면 폴더를 열 수 없습니다</string>
-    <string name="wallpaper_automatic">자동으로 변경</string>
     <string name="wallpaper_main_folder">메인 폴더</string>
     <string name="wallpaper_frequency">주파수</string>
     <string name="wallpaper_once_daily">하루에 한 번</string>

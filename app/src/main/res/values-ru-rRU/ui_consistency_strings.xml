@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">Главный экран и приложения</string>
+    <string name="font_follow_settings">Использовать шрифт и размер из настроек на главном экране и в списке приложений</string>
+    <string name="font_scale_percent">%1$d%% · размер текста</string>
+    <string name="widget_change">Сменить виджет</string>
+    <string name="swipe_opening">%1$s  Открывается %2$s</string>
+</resources>

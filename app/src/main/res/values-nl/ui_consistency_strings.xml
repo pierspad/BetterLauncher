@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">Startscherm en applade</string>
+    <string name="font_follow_settings">Lettertype en grootte van Instellingen gebruiken voor startscherm en applade</string>
+    <string name="font_scale_percent">%1$d%% · tekstgrootte</string>
+    <string name="widget_change">Widget wijzigen</string>
+    <string name="swipe_opening">%1$s  %2$s openen</string>
+</resources>

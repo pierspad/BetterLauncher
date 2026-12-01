@@ -3,14 +3,8 @@
     <string name="font_appearance">फ़ॉन्ट का रूप</string>
     <string name="font_settings">सेटिंग</string>
     <string name="font_surface">अनुकूलित करें</string>
-    <string name="font_home">होम</string>
-    <string name="font_drawer">Drawer</string>
-    <string name="font_same_for_both">साझा शैली: होम और Drawer</string>
-    <string name="font_link_surfaces">होम और Drawer के फ़ॉन्ट और आकार सिंक करें</string>
     <string name="font_family">फ़ॉन्ट परिवार</string>
     <string name="font_size">टेक्स्ट का आकार</string>
-    <string name="font_size_follow_settings">सामान्य टेक्स्ट आकार उपयोग करें</string>
-    <string name="font_size_format">%.1f×</string>
     <string name="font_custom_current">मौजूदा कस्टम फ़ॉन्ट</string>
     <string name="font_manage_custom">कस्टम फ़ॉन्ट प्रबंधित करें…</string>
 </resources>

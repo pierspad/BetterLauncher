@@ -335,12 +335,10 @@ För att ta bort måste den vara ≤ 2</string>
     <string name="widget_search">Sök widgetar</string>
     <string name="widget_search_empty">Inga matchande widgetar</string>
     <string name="widget_resize">Ändra storlek på widget</string>
-    <string name="widget_resize_width">Bredd · %1$d dp</string>
-    <string name="widget_resize_height">Höjd · %1$d dp</string>
-    <string name="widget_resize_no_space">Det finns inget utrymme för att ändra storlek på den här widgeten.</string>
+    <string name="widget_resize_width">Bredd · %1$d px</string>
+    <string name="widget_resize_height">Höjd · %1$d px</string>
     <string name="time_only">Endast tid</string>
     <string name="clock_seconds">Visa sekunder</string>
-    <string name="widget_fill_height">Använd tillgänglig höjd</string>
     <string name="widget_home_space">Widgetyta: ca %1$d × %2$d (%3$d × %4$d dp)</string>
     <string name="widget_size_no_room">%1$s · Behöver mer utrymme</string>
     <string name="widget_loading">Läser in widgetar…</string>
@@ -366,7 +364,6 @@ För att ta bort måste den vara ≤ 2</string>
     <string name="clock_with_minutes">Minuter</string>
     <string name="clock_with_seconds">Sekunder</string>
     <string name="wallpaper_folder_access_failed">Det gick inte att öppna mappen med bakgrundsbilder</string>
-    <string name="wallpaper_automatic">Ändra automatiskt</string>
     <string name="wallpaper_main_folder">Huvudmapp</string>
     <string name="wallpaper_frequency">Frekvens</string>
     <string name="wallpaper_once_daily">En gång om dagen</string>

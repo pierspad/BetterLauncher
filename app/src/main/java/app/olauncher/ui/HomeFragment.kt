@@ -134,6 +134,9 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
 
     override fun onResume() {
         super.onResume()
+        swipeFeedback?.let { binding.mainLayout.removeView(it) }
+        swipeFeedback = null
+        swipeLaunchPending = false
         try {
             appWidgetHost?.startListening()
         } catch (e: Exception) {
@@ -748,30 +751,73 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
         )
     }
 
+    private var swipeFeedback: TextView? = null
+    private var swipeLaunchPending = false
+
+    private fun showSwipeLaunchFeedback(left: Boolean, appName: String, launch: () -> Unit) {
+        if (swipeLaunchPending) return
+        swipeLaunchPending = true
+        val root = binding.mainLayout
+        val feedback = TextView(requireContext()).apply {
+            text = getString(R.string.swipe_opening, if (left) "←" else "→", appName)
+            setTextColor(requireContext().getColorFromAttr(R.attr.primaryColor))
+            setBackgroundResource(R.drawable.rounded_dialog_surface)
+            textSize = 16f
+            gravity = Gravity.CENTER
+            setPadding(20.dpToPx(), 14.dpToPx(), 20.dpToPx(), 14.dpToPx())
+            maxWidth = resources.displayMetrics.widthPixels - 48.dpToPx()
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
+            accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
+            FontHelper.applyTo(this)
+        }
+        swipeFeedback?.let(root::removeView)
+        swipeFeedback = feedback
+        root.addView(feedback, FrameLayout.LayoutParams(-2, -2, Gravity.CENTER))
+        feedback.translationX = (if (left) 18 else -18).dpToPx().toFloat()
+        feedback.animate().translationX(0f).setDuration(180).start()
+        // Give the confirmation a frame to draw before dispatching the launch.
+        feedback.postOnAnimation {
+            feedback.postOnAnimation {
+                if (isResumed && swipeFeedback === feedback) launch()
+            }
+        }
+        feedback.postDelayed({
+            if (swipeFeedback === feedback) {
+                root.removeView(feedback)
+                swipeFeedback = null
+                swipeLaunchPending = false
+            }
+        }, 1800)
+    }
+
     private fun openSwipeRightApp() {
         if (!prefs.swipeRightEnabled) return
-        launchAppOrShortcut(
-            appName = prefs.appNameSwipeRight,
-            packageName = prefs.appPackageSwipeRight,
-            activityClassName = prefs.appActivityClassNameRight,
-            shortcutId = prefs.shortcutIdSwipeRight,
-            isShortcut = prefs.isShortcutSwipeRight,
-            userString = prefs.appUserSwipeRight,
-            fallback = { openDialerApp(requireContext()) }
-        )
+        showSwipeLaunchFeedback(left = false, appName = prefs.appNameSwipeRight) {
+            launchAppOrShortcut(
+                appName = prefs.appNameSwipeRight,
+                packageName = prefs.appPackageSwipeRight,
+                activityClassName = prefs.appActivityClassNameRight,
+                shortcutId = prefs.shortcutIdSwipeRight,
+                isShortcut = prefs.isShortcutSwipeRight,
+                userString = prefs.appUserSwipeRight,
+                fallback = { openDialerApp(requireContext()) }
+            )
+        }
     }
 
     private fun openSwipeLeftApp() {
         if (!prefs.swipeLeftEnabled) return
-        launchAppOrShortcut(
-            appName = prefs.appNameSwipeLeft,
-            packageName = prefs.appPackageSwipeLeft,
-            activityClassName = prefs.appActivityClassNameSwipeLeft,
-            shortcutId = prefs.shortcutIdSwipeLeft,
-            isShortcut = prefs.isShortcutSwipeLeft,
-            userString = prefs.appUserSwipeLeft,
-            fallback = { openCameraApp(requireContext()) }
-        )
+        showSwipeLaunchFeedback(left = true, appName = prefs.appNameSwipeLeft) {
+            launchAppOrShortcut(
+                appName = prefs.appNameSwipeLeft,
+                packageName = prefs.appPackageSwipeLeft,
+                activityClassName = prefs.appActivityClassNameSwipeLeft,
+                shortcutId = prefs.shortcutIdSwipeLeft,
+                isShortcut = prefs.isShortcutSwipeLeft,
+                userString = prefs.appUserSwipeLeft,
+                fallback = { openCameraApp(requireContext()) }
+            )
+        }
     }
 
     private fun showAppList(flag: Int, rename: Boolean = false, includeHiddenApps: Boolean = false) {
@@ -1294,10 +1340,6 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
         val (widthRange, heightRange) = widgetSizeRanges(hostView, info, widgetSpace())
         val canResizeWidth = !widthRange.isEmpty() && widthRange.first < widthRange.last
         val canResizeHeight = !heightRange.isEmpty() && heightRange.first < heightRange.last
-        if (!canResizeWidth && !canResizeHeight) {
-            Toast.makeText(requireContext(), R.string.widget_resize_no_space, Toast.LENGTH_SHORT).show()
-            return true
-        }
         val context = requireContext()
         val content = app.olauncher.databinding.DialogWidgetResizeBinding.inflate(layoutInflater)
         val controls = content.widgetResizeControls
@@ -1307,11 +1349,12 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
                 typeface = content.widgetResizeCancel.typeface
             }
             controls.addView(label)
-            return SeekBar(context).apply {
+            return androidx.appcompat.widget.AppCompatSeekBar(context).apply {
+                minimumHeight = 48.dpToPx()
                 max = range.last - range.first
                 progress = current.coerceIn(range) - range.first
                 fun updateLabel(value: Int) {
-                    label.text = getString(title, widgetPxToDp(range.first + value))
+                    label.text = getString(title, range.first + value)
                     contentDescription = label.text
                 }
                 updateLabel(progress)
@@ -1327,11 +1370,11 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
         val height = if (canResizeHeight) addSlider(R.string.widget_resize_height, heightRange, hostView.height) else null
         val saved = prefs.widgetSize.split(':')
         val previousSize = saved.takeIf { it.size == 3 && it[0].toIntOrNull() == hostView.appWidgetId }
-        fun saveSize(fillHeight: Boolean) {
+        fun saveSize() {
             if (hostView.appWidgetId != prefs.widgetId) return
             val newWidth = width?.let { widgetPxToDp(widthRange.first + it.progress) }
                 ?: previousSize?.get(1)?.toIntOrNull() ?: 0
-            val newHeight = if (fillHeight) WIDGET_FILL_AVAILABLE else {
+            val newHeight = if (height != null && height.progress == height.max) WIDGET_FILL_AVAILABLE else {
                 height?.let { widgetPxToDp(heightRange.first + it.progress) }
                     ?: previousSize?.get(2)?.toIntOrNull() ?: 0
             }
@@ -1341,13 +1384,13 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
         val dialog = AlertDialog.Builder(context).setView(content.root).create()
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
         content.widgetResizeApply.setOnClickListener {
-            saveSize(fillHeight = false)
+            saveSize()
             dialog.dismiss()
         }
-        content.widgetResizeFill.isVisible = canResizeHeight
-        content.widgetResizeFill.setOnClickListener {
-            saveSize(fillHeight = true)
+        content.widgetResizeChange.setOnClickListener {
             dialog.dismiss()
+            findNavController().navigate(R.id.action_mainFragment_to_settingsFragment,
+                bundleOf("openWidgetPicker" to true, "widgetPickerFromHome" to true))
         }
         content.widgetResizeCancel.setOnClickListener { dialog.dismiss() }
         widgetResizeDialog = dialog
@@ -1533,9 +1576,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
             }
 
             hostView.setOnLongClickListener(
-                if (info.resizeMode != AppWidgetProviderInfo.RESIZE_NONE) View.OnLongClickListener {
-                    showWidgetResize(hostView)
-                } else null
+                View.OnLongClickListener { showWidgetResize(hostView) }
             )
             hostView.outlineProvider = object : android.view.ViewOutlineProvider() {
                 override fun getOutline(view: View, outline: android.graphics.Outline) {
@@ -1544,7 +1585,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
                 }
             }
             hostView.clipToOutline = true
-            hostView.isLongClickable = info.resizeMode != AppWidgetProviderInfo.RESIZE_NONE
+            hostView.isLongClickable = true
             container.isVisible = true
             container.post { positionWidget() }
         } catch (e: Exception) {
@@ -1555,6 +1596,10 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
     }
 
     override fun onDestroyView() {
+        swipeFeedback?.animate()?.cancel()
+        swipeFeedback?.let { binding.mainLayout.removeView(it) }
+        swipeFeedback = null
+        swipeLaunchPending = false
         widgetResizeDialog?.dismiss()
         widgetResizeDialog = null
         binding.mainLayout.viewTreeObserver.removeOnGlobalLayoutListener(widgetLayoutListener)

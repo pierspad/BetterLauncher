@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">الرئيسية ودرج التطبيقات</string>
+    <string name="font_follow_settings">استخدام خط الإعدادات وحجمه للرئيسية ودرج التطبيقات</string>
+    <string name="font_scale_percent">%1$d%% · حجم النص</string>
+    <string name="widget_change">تغيير الأداة</string>
+    <string name="swipe_opening">%1$s  جارٍ فتح %2$s</string>
+</resources>

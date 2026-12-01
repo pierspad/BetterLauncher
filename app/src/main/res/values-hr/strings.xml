@@ -336,12 +336,10 @@ Za uklanjanje mora biti ≤ 2</string>
     <string name="widget_search">Pretraži widgete</string>
     <string name="widget_search_empty">Nema odgovarajućih widgeta</string>
     <string name="widget_resize">Promijeni veličinu widgeta</string>
-    <string name="widget_resize_width">Širina · %1$d dp</string>
-    <string name="widget_resize_height">Visina · %1$d dp</string>
-    <string name="widget_resize_no_space">Nema prostora za promjenu veličine ovog widgeta.</string>
+    <string name="widget_resize_width">Širina · %1$d px</string>
+    <string name="widget_resize_height">Visina · %1$d px</string>
     <string name="time_only">Samo vrijeme</string>
     <string name="clock_seconds">Prikaži sekunde</string>
-    <string name="widget_fill_height">Koristi dostupnu visinu</string>
     <string name="widget_home_space">Prostor za widget: oko %1$d × %2$d (%3$d × %4$d dp)</string>
     <string name="widget_size_no_room">%1$s · Treba više prostora</string>
     <string name="widget_loading">Učitavanje widgeta…</string>
@@ -367,7 +365,6 @@ Za uklanjanje mora biti ≤ 2</string>
     <string name="clock_with_minutes">Minute</string>
     <string name="clock_with_seconds">Sekunde</string>
     <string name="wallpaper_folder_access_failed">Nije moguće otvoriti mapu s pozadinama</string>
-    <string name="wallpaper_automatic">Promijeni automatski</string>
     <string name="wallpaper_main_folder">Glavna mapa</string>
     <string name="wallpaper_frequency">Učestalost</string>
     <string name="wallpaper_once_daily">Jednom dnevno</string>

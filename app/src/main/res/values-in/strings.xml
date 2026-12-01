@@ -335,12 +335,10 @@ Untuk menghapus harus ≤ 2</string>
     <string name="widget_search">Cari widget</string>
     <string name="widget_search_empty">Tidak ada widget yang cocok</string>
     <string name="widget_resize">Ubah ukuran widget</string>
-    <string name="widget_resize_width">Lebar · %1$d dp</string>
-    <string name="widget_resize_height">Tinggi · %1$d dp</string>
-    <string name="widget_resize_no_space">Tidak ada ruang untuk mengubah ukuran widget ini.</string>
+    <string name="widget_resize_width">Lebar · %1$d px</string>
+    <string name="widget_resize_height">Tinggi · %1$d px</string>
     <string name="time_only">Hanya waktu</string>
     <string name="clock_seconds">Tampilkan detik</string>
-    <string name="widget_fill_height">Gunakan tinggi yang tersedia</string>
     <string name="widget_home_space">Area widget: sekitar %1$d × %2$d (%3$d × %4$d dp)</string>
     <string name="widget_size_no_room">%1$s · Butuh lebih banyak ruang</string>
     <string name="widget_loading">Memuat widget…</string>
@@ -366,7 +364,6 @@ Untuk menghapus harus ≤ 2</string>
     <string name="clock_with_minutes">Menit</string>
     <string name="clock_with_seconds">Detik</string>
     <string name="wallpaper_folder_access_failed">Tidak dapat membuka folder wallpaper</string>
-    <string name="wallpaper_automatic">Berubah secara otomatis</string>
     <string name="wallpaper_main_folder">Folder utama</string>
     <string name="wallpaper_frequency">Frekuensi</string>
     <string name="wallpaper_once_daily">Sekali sehari</string>

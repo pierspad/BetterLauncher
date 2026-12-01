@@ -338,12 +338,10 @@
     <string name="widget_search">Поиск виджетов</string>
     <string name="widget_search_empty">Подходящие виджеты не найдены</string>
     <string name="widget_resize">Изменить размер виджета</string>
-    <string name="widget_resize_width">Ширина · %1$d dp</string>
-    <string name="widget_resize_height">Высота · %1$d dp</string>
-    <string name="widget_resize_no_space">Недостаточно места для изменения размера этого виджета.</string>
+    <string name="widget_resize_width">Ширина · %1$d px</string>
+    <string name="widget_resize_height">Высота · %1$d px</string>
     <string name="time_only">Только время</string>
     <string name="clock_seconds">Показывать секунды</string>
-    <string name="widget_fill_height">Использовать доступную высоту</string>
     <string name="widget_home_space">Область виджета: ок. %1$d × %2$d (%3$d × %4$d dp)</string>
     <string name="widget_size_no_room">%1$s · Нужно больше места</string>
     <string name="widget_loading">Загрузка виджетов…</string>
@@ -369,7 +367,6 @@
     <string name="clock_with_minutes">Минуты</string>
     <string name="clock_with_seconds">Секунды</string>
     <string name="wallpaper_folder_access_failed">Не удалось открыть папку с обоями</string>
-    <string name="wallpaper_automatic">Изменить автоматически</string>
     <string name="wallpaper_main_folder">Основная папка</string>
     <string name="wallpaper_frequency">Частота</string>
     <string name="wallpaper_once_daily">Один раз в день</string>

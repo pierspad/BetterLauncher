@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">홈 및 앱 서랍</string>
+    <string name="font_follow_settings">홈 및 앱 서랍에 설정의 글꼴과 크기 사용</string>
+    <string name="font_scale_percent">%1$d%% · 글자 크기</string>
+    <string name="widget_change">위젯 변경</string>
+    <string name="swipe_opening">%1$s  %2$s 여는 중</string>
+</resources>

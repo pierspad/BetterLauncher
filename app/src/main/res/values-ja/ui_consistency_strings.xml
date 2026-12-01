@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">ホームとドロワー</string>
+    <string name="font_follow_settings">ホームとドロワーに設定画面のフォントとサイズを使用</string>
+    <string name="font_scale_percent">%1$d%% · 文字サイズ</string>
+    <string name="widget_change">ウィジェットを変更</string>
+    <string name="swipe_opening">%1$s  %2$s を開いています</string>
+</resources>

@@ -3,14 +3,8 @@
     <string name="font_appearance">Yazı tipi görünümü</string>
     <string name="font_settings">Ayarlar</string>
     <string name="font_surface">Özelleştir</string>
-    <string name="font_home">Ana ekran</string>
-    <string name="font_drawer">Drawer</string>
-    <string name="font_same_for_both">Ortak stil: Ana ekran ve Drawer</string>
-    <string name="font_link_surfaces">Ana ekran ve Drawer arasında yazı tipini ve boyutunu eşitle</string>
     <string name="font_family">Yazı tipi ailesi</string>
     <string name="font_size">Metin boyutu</string>
-    <string name="font_size_follow_settings">Genel metin boyutunu kullan</string>
-    <string name="font_size_format">%.1f×</string>
     <string name="font_custom_current">Mevcut özel yazı tipi</string>
     <string name="font_manage_custom">Özel yazı tiplerini yönet…</string>
 </resources>

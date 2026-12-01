@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="font_launcher">主屏幕和应用抽屉</string>
+    <string name="font_follow_settings">主屏幕和应用抽屉使用设置的字体和大小</string>
+    <string name="font_scale_percent">%1$d%% · 文字大小</string>
+    <string name="widget_change">更换小部件</string>
+    <string name="swipe_opening">%1$s  正在打开%2$s</string>
+</resources>
