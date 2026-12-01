@@ -348,7 +348,7 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         fun step(view: TextView, number: Int, title: Int, completed: Boolean?) {
             view.setDetectedStatus(getString(R.string.setup_step_label, number, getString(title)), completed)
         }
-        step(binding.accessibilityShortcut, 1, R.string.accessibility_features, isAccessServiceEnabled(requireContext()))
+        step(binding.accessibilityShortcut, 1, R.string.accessibility_features, null)
         step(binding.restrictedSettingsShortcut, 2, R.string.restricted_settings, null)
         step(binding.batteryShortcut, 3, R.string.battery_settings, batteryUnrestricted)
         step(binding.autostartShortcut, 4, R.string.autostart_settings, DeviceSettings.autostartAllowed(requireContext()))
