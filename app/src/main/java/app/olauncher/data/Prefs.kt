@@ -1,5 +1,6 @@
 package app.olauncher.data
 
+import android.annotation.SuppressLint
 import android.content.Context
 import android.content.SharedPreferences
 import android.os.Build
@@ -29,6 +30,7 @@ internal const val DEFAULT_TEXT_SIZE_SCALE = 0.8f
 class Prefs(private val context: Context) {
 
     private val preferenceTypes = mutableMapOf<String, String>()
+    private val preferenceReaders = mutableMapOf<String, () -> Any?>()
 
     private val prefs: SharedPreferences =
         context.getSharedPreferences(PREFS_FILENAME, Context.MODE_PRIVATE)
@@ -594,7 +596,14 @@ class Prefs(private val context: Context) {
             .put("exportedAtEpochMillis", System.currentTimeMillis())
         val format = JSONObject().put("t", "i").put("v", 1).put("source", source)
         val root = JSONObject().put("BACKUP_FORMAT_VERSION", format)
-        for ((key, value) in prefs.all) {
+        // Include effective defaults so restoring a backup does not depend on the
+        // defaults shipped by a later app version. Keep dynamic app/slot keys too.
+        val snapshot = preferenceReaders.mapValues { (_, read) -> read() }.toMutableMap().apply {
+            putAll(prefs.all)
+            put("SEARCH_MODE", if (preciseSearchDefaultApplied) storedSearchMode else 0)
+            put("PRECISE_SEARCH_DEFAULT_APPLIED", true)
+        }
+        for ((key, value) in snapshot) {
             val entry = JSONObject()
             when (value) {
                 is Boolean -> entry.put("t", "b").put("v", value)
@@ -616,6 +625,12 @@ class Prefs(private val context: Context) {
             }
             root.put(key, entry)
         }
+
+        val sections = JSONObject()
+        context.getSharedPreferences("settings_sections", Context.MODE_PRIVATE).all.forEach { (key, value) ->
+            if (value is Boolean) sections.put(key, value)
+        }
+        root.put("SETTINGS_SECTIONS", JSONObject().put("t", "s").put("v", sections.toString()))
 
         // Export the custom font file as Base64 if it exists in private storage.
         runCatching {
@@ -640,6 +655,9 @@ class Prefs(private val context: Context) {
         var savedFont: File? = null
         val fontFile = File(context.filesDir, CUSTOM_FONT_FILENAME)
         val previous = prefs.all
+        val sectionStore = context.getSharedPreferences("settings_sections", Context.MODE_PRIVATE)
+        val previousSections = sectionStore.all
+        var sectionsChanged = false
         var preferencesChanged = false
         var fontChanged = false
         var completed = false
@@ -667,6 +685,8 @@ class Prefs(private val context: Context) {
                 put("PENDING_WIDGET_ID", -1)
                 // Backups before explicit defaults used 100% when this key was absent.
                 putIfAbsent("TEXT_SIZE_SCALE", 1f)
+                val size = (get("WIDGET_SIZE") as? String).orEmpty().split(':')
+                if (size.size == 3) put("WIDGET_SIZE", "-1:${size[1]}:${size[2]}")
             }
             if (backup.fontBase64.isNotEmpty()) {
                 val bytes = Base64.decode(backup.fontBase64, Base64.NO_WRAP)
@@ -678,8 +698,8 @@ class Prefs(private val context: Context) {
                 values["CUSTOM_FONT_PATH"] = fontFile.absolutePath
             } else {
                 values["CUSTOM_FONT_PATH"] = ""
-                if ((values["FONT_FAMILY"] as? String)?.startsWith("custom:") == true) {
-                    values["FONT_FAMILY"] = ""
+                for (key in listOf("FONT_FAMILY", "HOME_FONT_FAMILY", "DRAWER_FONT_FAMILY")) {
+                    if ((values[key] as? String)?.startsWith("custom:") == true) values[key] = ""
                 }
             }
             // Keep the original until both the file replacement and preferences succeed.
@@ -691,10 +711,13 @@ class Prefs(private val context: Context) {
             stagedFont?.let { check(it.renameTo(fontFile)) }
             preferencesChanged = true
             check(replacePreferences(values))
+            sectionsChanged = true
+            check(replaceSectionPreferences(sectionStore, backup.settingsSections))
             completed = true
             true
         } catch (_: Exception) {
             if (preferencesChanged) replacePreferences(previous)
+            if (sectionsChanged) replaceSectionPreferences(sectionStore, previousSections)
             if (fontChanged) {
                 fontFile.delete()
                 savedFont?.let { if (it.renameTo(fontFile)) savedFont = null }
@@ -704,6 +727,13 @@ class Prefs(private val context: Context) {
             stagedFont?.delete()
             if (completed || !fontChanged) savedFont?.delete()
         }
+    }
+
+    @SuppressLint("UseKtx") // The KTX edit helper discards the commit result needed for rollback.
+    private fun replaceSectionPreferences(store: SharedPreferences, values: Map<String, *>): Boolean {
+        val editor = store.edit().clear()
+        for ((key, value) in values) if (value is Boolean) editor.putBoolean(key, value)
+        return editor.commit()
     }
 
     private fun replacePreferences(values: Map<String, *>): Boolean {
@@ -721,6 +751,12 @@ class Prefs(private val context: Context) {
         return editor.commit()
     }
 
+    /** Rebind imported dimensions to the new, device-local widget ID. */
+    fun adoptRestoredWidgetSize(id: Int) {
+        val size = widgetSize.split(':')
+        if (id >= 0 && size.size == 3 && size[0] == "-1") widgetSize = "$id:${size[1]}:${size[2]}"
+    }
+
     fun resetToDefaults() = prefs.edit { clear() }
 
     // ---- Property-delegate factories ----
@@ -735,6 +771,7 @@ class Prefs(private val context: Context) {
         write: (T) -> Unit,
     ): ReadWriteProperty<Any?, T> {
         preferenceTypes[key] = type
+        preferenceReaders[key] = { read() }
         return object : ReadWriteProperty<Any?, T> {
             override fun getValue(thisRef: Any?, property: KProperty<*>): T = read()
             override fun setValue(thisRef: Any?, property: KProperty<*>, value: T) = write(value)

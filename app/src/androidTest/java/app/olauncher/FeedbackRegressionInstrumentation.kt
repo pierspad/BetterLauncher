@@ -58,6 +58,7 @@ class FeedbackRegressionInstrumentation : Instrumentation() {
                 checkCase("home labels follow app and shortcut renames") { onMain { runHomeRenameLabelRegression(isolated) } }
                 checkCase("home reflects drawer rename on return") { runHomeRenameUiRegression(this) }
                 checkCase("shortcut icon actions follow drag order") { onMain { runShortcutIconOrderRegression(isolated) } }
+                checkCase("complete backup coverage and text defaults") { runBackupCoverageRegression(isolated) }
                 checkCase("precise default migration") { runSearchDefaultMigrationRegression(isolated) }
                 checkCase("gesture recognition and game safety") { runGestureRecognitionRegression() }
                 checkCase("gesture navigation geometry") { runGestureNavigationRegression() }

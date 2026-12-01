@@ -1254,6 +1254,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
         val hostView = container.getChildAt(0) as? AppWidgetHostView ?: return
         val info = hostView.appWidgetInfo ?: return
         val params = container.layoutParams as FrameLayout.LayoutParams
+        prefs.adoptRestoredWidgetSize(hostView.appWidgetId)
         val saved = prefs.widgetSize.split(':')
         val hasSavedSize = saved.size == 3 && saved[0].toIntOrNull() == hostView.appWidgetId
         val (widthRange, heightRange) = widgetSizeRanges(hostView, info, space)
@@ -1368,6 +1369,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
         }
         val width = if (canResizeWidth) addSlider(R.string.widget_resize_width, widthRange, hostView.width) else null
         val height = if (canResizeHeight) addSlider(R.string.widget_resize_height, heightRange, hostView.height) else null
+        prefs.adoptRestoredWidgetSize(hostView.appWidgetId)
         val saved = prefs.widgetSize.split(':')
         val previousSize = saved.takeIf { it.size == 3 && it[0].toIntOrNull() == hostView.appWidgetId }
         fun saveSize() {

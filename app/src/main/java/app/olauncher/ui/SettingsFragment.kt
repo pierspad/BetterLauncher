@@ -1503,6 +1503,7 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
             }
         }
         prefs.widgetId = appWidgetId
+        prefs.adoptRestoredWidgetSize(appWidgetId)
         prefs.widgetProviderPackage = info.provider.packageName
         prefs.widgetProviderClass = info.provider.className
         pendingWidgetId = AppWidgetManager.INVALID_APPWIDGET_ID
