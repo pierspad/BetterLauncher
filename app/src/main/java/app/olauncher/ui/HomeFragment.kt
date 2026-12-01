@@ -482,7 +482,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
         }
         return setHomeAppText(
             textView,
-            prefs.getAppName(location),
+            prefs.getHomeAppDisplayName(location),
             prefs.getAppPackage(location),
             prefs.getAppUser(location),
             prefs.getIsShortcut(location),
@@ -1045,8 +1045,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
 
     // newOrder[destination] = source visible index. Visible index maps 1:1 to icon slot.
     private fun commitIconsOrder(newOrder: List<Int>) {
-        val snapshot = newOrder.indices.map { prefs.readIconSlot(it) }
-        newOrder.forEachIndexed { dest, src -> prefs.writeIconSlot(dest, snapshot[src]) }
+        prefs.reorderIconSlots(newOrder)
         reorderHasChanges = true
         _binding?.reorderDone?.text = getString(R.string.reorder_save)
         refreshAndKeepReorder()
@@ -1368,7 +1367,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
             )
             return
         }
-        when (slot) {
+        when (prefs.getShortcutDefaultAction(slot)) {
             Constants.SHORTCUT_ACTION_BROWSER -> openBrowserApp(requireContext())
             Constants.SHORTCUT_ACTION_GALLERY -> openGalleryApp(requireContext())
             Constants.SHORTCUT_ACTION_CAMERA -> openCameraApp(requireContext())
@@ -1434,8 +1433,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
                         0 -> showAppList(Constants.FLAG_SET_SHORTCUT_ICON_1 + slot)
                         1 -> showIconPickerDialog(slot)
                         2 -> {
-                            prefs.clearShortcutTarget(slot)
-                            prefs.setShortcutIconIndex(slot, Constants.SHORTCUT_DEFAULT_ICONS[slot])
+                            prefs.resetShortcutIcon(slot)
                             populateShortcutIcons()
                         }
                     }

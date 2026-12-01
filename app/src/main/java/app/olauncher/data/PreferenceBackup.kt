@@ -16,6 +16,7 @@ internal data class PreferenceBackup(
         private val homeString = Regex("(?:APP_NAME|APP_PACKAGE|APP_ACTIVITY_CLASS_NAME|APP_USER|SHORTCUT_ID|FOLDER_ID)_[1-8]")
         private val homeBoolean = Regex("(?:IS_SHORTCUT|IS_FOLDER)_[1-8]")
         private val iconString = Regex("SHORTCUT_(?:PKG|CLS|USR|LBL)_[0-7]")
+        private val iconAction = Regex("SHORTCUT_DEFAULT_ACTION_[0-7]")
         private val iconIndex = Regex("SHORTCUT_ICON_INDEX_[0-7]")
         private val packageName = Regex("[A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z_][A-Za-z0-9_]*)+")
 
@@ -37,7 +38,7 @@ internal data class PreferenceBackup(
                     types.containsKey(key) -> types.getValue(key)
                     homeString.matches(key) || iconString.matches(key) -> "s"
                     homeBoolean.matches(key) -> "b"
-                    iconIndex.matches(key) -> "i"
+                    iconIndex.matches(key) || iconAction.matches(key) -> "i"
                     key.startsWith("LIMIT_LEVEL_") || key.startsWith("LIMIT_RETRY_COUNT_") || key.startsWith("USAGE_") -> "i"
                     key.startsWith("LIMIT_UNTIL_") || key.startsWith("LIMIT_LAST_OPEN_DAY_") || key.startsWith("LIMIT_LAST_OPEN_") -> "l"
                     packageName.matches(key) -> "s" // Historical package-keyed app renames.
@@ -74,6 +75,7 @@ internal data class PreferenceBackup(
                     key == "OPACITY_HOME" || key == "OPACITY_DRAWER" -> require(value as Float in 0f..1f)
                     key == "HOME_APPS_NUM" -> require(value as Int in 0..8)
                     key == "HOME_SHORTCUT_ICONS_NUM" -> require(value as Int in 0..Constants.SHORTCUT_COUNT)
+                    iconAction.matches(key) -> require(value as Int in 0 until Constants.SHORTCUT_COUNT)
                     iconIndex.matches(key) -> require(value as Int in ShortcutIcons.entries.indices)
                     key == "SEARCH_MODE" -> require(value as Int in 0..2)
                     key == "WALLPAPER_MORNING_START" || key == "WALLPAPER_EVENING_START" ->

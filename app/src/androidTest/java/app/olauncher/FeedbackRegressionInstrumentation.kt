@@ -55,6 +55,9 @@ class FeedbackRegressionInstrumentation : Instrumentation() {
                 fun checkCase(name: String, block: () -> Unit) {
                     runCatching(block).onFailure { failures += "$name:\n${it.stackTraceToString()}" }
                 }
+                checkCase("home labels follow app and shortcut renames") { onMain { runHomeRenameLabelRegression(isolated) } }
+                checkCase("home reflects drawer rename on return") { runHomeRenameUiRegression(this) }
+                checkCase("shortcut icon actions follow drag order") { onMain { runShortcutIconOrderRegression(isolated) } }
                 checkCase("precise default migration") { runSearchDefaultMigrationRegression(isolated) }
                 checkCase("gesture recognition and game safety") { runGestureRecognitionRegression() }
                 checkCase("gesture navigation geometry") { runGestureNavigationRegression() }

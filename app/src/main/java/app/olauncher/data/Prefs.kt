@@ -340,6 +340,16 @@ class Prefs(private val context: Context) {
     }
 
     fun getAppRenameLabel(appPackage: String): String = prefs.getString(appPackage, "").orEmpty()
+    /** Resolve the current drawer alias instead of the label captured when pinning. */
+    fun getHomeAppDisplayName(location: Int): String {
+        val renamed = if (getIsShortcut(location)) {
+            getShortcutRenameLabel(getAppPackage(location), getAppUser(location), getShortcutId(location))
+        } else {
+            getAppRenameLabel(getAppPackage(location))
+        }
+        return renamed.ifBlank { getAppName(location) }
+    }
+
     fun setAppRenameLabel(appPackage: String, renameLabel: String) = prefs.edit { putString(appPackage, renameLabel) }
 
     fun getShortcutRenameLabel(packageName: String, user: String, shortcutId: String): String =
@@ -355,6 +365,19 @@ class Prefs(private val context: Context) {
         prefs.getInt("SHORTCUT_ICON_INDEX_$slot", Constants.SHORTCUT_DEFAULT_ICONS[slot])
 
     fun setShortcutIconIndex(slot: Int, index: Int) = prefs.edit { putInt("SHORTCUT_ICON_INDEX_$slot", index) }
+
+    // Legacy configurations derive the default action from the original slot.
+    // Persist it when moving an icon so that its behavior travels with its glyph.
+    fun getShortcutDefaultAction(slot: Int): Int = prefs.getInt("SHORTCUT_DEFAULT_ACTION_$slot", slot)
+
+    fun resetShortcutIcon(slot: Int) = prefs.edit {
+        remove("SHORTCUT_PKG_$slot")
+        remove("SHORTCUT_CLS_$slot")
+        remove("SHORTCUT_USR_$slot")
+        remove("SHORTCUT_LBL_$slot")
+        remove("SHORTCUT_DEFAULT_ACTION_$slot")
+        remove("SHORTCUT_ICON_INDEX_$slot")
+    }
 
     fun getShortcutTargetPackage(slot: Int): String = prefs.getString("SHORTCUT_PKG_$slot", "").orEmpty()
     fun getShortcutTargetClassName(slot: Int): String = prefs.getString("SHORTCUT_CLS_$slot", "").orEmpty()
@@ -519,16 +542,26 @@ class Prefs(private val context: Context) {
 
     fun readIconSlot(slot: Int): IconSlotData = IconSlotData(
         iconIndex = getShortcutIconIndex(slot),
+        defaultAction = getShortcutDefaultAction(slot),
         pkg = getShortcutTargetPackage(slot),
         cls = getShortcutTargetClassName(slot),
         user = getShortcutTargetUser(slot),
         label = getShortcutTargetLabel(slot),
     )
 
-    fun writeIconSlot(slot: Int, data: IconSlotData) {
-        setShortcutIconIndex(slot, data.iconIndex)
-        if (data.pkg.isEmpty()) clearShortcutTarget(slot)
-        else setShortcutTarget(slot, data.pkg, data.cls, data.user, data.label)
+    fun writeIconSlot(slot: Int, data: IconSlotData) = prefs.edit {
+        putInt("SHORTCUT_ICON_INDEX_$slot", data.iconIndex)
+        putInt("SHORTCUT_DEFAULT_ACTION_$slot", data.defaultAction)
+        putString("SHORTCUT_PKG_$slot", data.pkg)
+        putString("SHORTCUT_CLS_$slot", data.cls)
+        putString("SHORTCUT_USR_$slot", data.user)
+        putString("SHORTCUT_LBL_$slot", data.label)
+    }
+
+    fun reorderIconSlots(newOrder: List<Int>) {
+        require(newOrder.size <= Constants.SHORTCUT_COUNT && newOrder.sorted() == newOrder.indices.toList())
+        val snapshot = newOrder.indices.map(::readIconSlot)
+        newOrder.forEachIndexed { dest, src -> writeIconSlot(dest, snapshot[src]) }
     }
 
     fun reduceHomeApps(oldNum: Int, newNum: Int) {
@@ -745,6 +778,7 @@ data class HomeSlotData(
 /** Snapshot of everything stored for a single shortcut-icon slot (0..7). */
 data class IconSlotData(
     val iconIndex: Int,
+    val defaultAction: Int,
     val pkg: String,
     val cls: String,
     val user: String,

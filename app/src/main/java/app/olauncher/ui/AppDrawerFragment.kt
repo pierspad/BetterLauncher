@@ -513,6 +513,7 @@ class AppDrawerFragment : Fragment() {
                     else -> return@AppDrawerAdapter
                 }
                 viewModel.getAppList()
+                viewModel.refreshHome(false)
             },
             appFolderListener = { appModel -> showFolderAssignDialog(appModel) },
             appAddToHomeListener = { _ -> viewModel.refreshHome(false) },
