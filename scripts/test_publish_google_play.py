@@ -232,6 +232,41 @@ class PublishTest(unittest.TestCase):
         self.assertTrue(all("/upload/" in call.args[1] for call in calls[6:8]))
         self.assertTrue(calls[-1].args[1].endswith(":commit"))
 
+    def test_localized_screenshots_are_synced_even_when_english_is_unchanged(self):
+        root = self.screenshots()
+        self.metadata("it-IT")
+        folder = root / "it-IT" / "images" / "phoneScreenshots"
+        folder.mkdir(parents=True)
+        (folder / "01.jpg").write_bytes(b"\xff\xd8italian-first")
+        (folder / "02.jpg").write_bytes(b"\xff\xd8italian-second")
+        english = [{"sha256": hashlib.sha256(b"\xff\xd8" + name).hexdigest()}
+                   for name in (b"first", b"second")]
+        listings = [{"language": language, "title": "Title", "shortDescription": "Short", "fullDescription": "Full"}
+                    for language in ("en-US", "it-IT")]
+        self.respond({"id": "edit"}, {"tracks": [{"track": "production", "releases": [
+            {"versionCodes": ["134"], "status": "completed"}]}]},
+            {"bundles": [{"versionCode": 134, "sha256": self.digest}]}, {"listings": listings},
+            {"images": english}, {"images": []}, {}, {}, {}, {})
+        publish(self.session, self.bundle, "production", "completed", "v1.5.0", root,
+                ["en-US", "it-IT"], sync_screenshots=True)
+        uploads = [call for call in self.session.request.call_args_list
+                   if call.args[0] == "POST" and "/upload/" in call.args[1]]
+        self.assertEqual(len(uploads), 2)
+        self.assertTrue(all("/listings/it-IT/phoneScreenshots" in call.args[1] for call in uploads))
+        self.assertEqual([call.kwargs["data"] for call in uploads],
+                         [b"\xff\xd8italian-first", b"\xff\xd8italian-second"])
+
+    def test_incomplete_localized_images_fail_before_opening_an_edit(self):
+        root = self.screenshots()
+        self.metadata("it-IT")
+        folder = root / "it-IT" / "images" / "phoneScreenshots"
+        folder.mkdir(parents=True)
+        (folder / "01.jpg").write_bytes(b"\xff\xd8single")
+        with self.assertRaisesRegex(ValueError, "JPEG phone screenshots for it-IT"):
+            publish(self.session, self.bundle, "production", "completed", "v1.5.0", root,
+                    ["en-US", "it-IT"], sync_screenshots=True)
+        self.session.request.assert_not_called()
+
     def test_missing_screenshots_fail_before_opening_play_edit(self):
         root = self.metadata()
         with self.assertRaisesRegex(ValueError, "JPEG phone screenshots"):

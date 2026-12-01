@@ -58,8 +58,8 @@ def read_listings(metadata_dir, locales):
     return listings
 
 
-def sync_phone_screenshots(session, edit_id, screenshots):
-    path = f"/edits/{quote(edit_id, safe='')}/listings/en-US/phoneScreenshots"
+def sync_phone_screenshots(session, edit_id, screenshots, language="en-US"):
+    path = f"/edits/{quote(edit_id, safe='')}/listings/{quote(language, safe='')}/phoneScreenshots"
     current = request(session, "GET", API + path).get("images", [])
     if [image.get("sha256") for image in current] == [
         hashlib.sha256(image).hexdigest() for image in screenshots
@@ -81,14 +81,18 @@ def publish(session, bundle, track, status, version_name, metadata_dir=None,
     if status not in ("draft", "completed"):
         raise ValueError("Release status must be draft or completed")
     desired_listings = read_listings(metadata_dir, metadata_locales) if metadata_locales else {}
-    screenshots = []
+    screenshots = {}
     if sync_screenshots:
         if "en-US" not in desired_listings:
             raise ValueError("Phone screenshots require the en-US listing")
-        folder = Path(metadata_dir) / "en-US" / "images" / "phoneScreenshots"
-        screenshots = [path.read_bytes() for path in sorted(folder.glob("*.jpg"))]
-        if not 2 <= len(screenshots) <= 8 or any(not image.startswith(b"\xff\xd8") for image in screenshots):
-            raise ValueError("Expected 2–8 JPEG phone screenshots")
+        for language in desired_listings:
+            folder = Path(metadata_dir) / language / "images" / "phoneScreenshots"
+            if language != "en-US" and not folder.is_dir():
+                continue
+            images = [path.read_bytes() for path in sorted(folder.glob("*.jpg"))]
+            if not 2 <= len(images) <= 8 or any(not image.startswith(b"\xff\xd8") for image in images):
+                raise ValueError(f"Expected 2–8 JPEG phone screenshots for {language}")
+            screenshots[language] = images
     edit_id = request(session, "POST", f"{API}/edits", json={})["id"]
     edit = f"{API}/edits/{quote(edit_id, safe='')}"
     committed = False
@@ -124,7 +128,10 @@ def publish(session, bundle, track, status, version_name, metadata_dir=None,
                     merged["language"] = language
                     request(session, "PUT", f"{edit}/listings/{quote(language, safe='')}", json=merged)
                     listings_changed = True
-        screenshots_changed = bool(screenshots) and sync_phone_screenshots(session, edit_id, screenshots)
+        screenshots_changed = False
+        for language, images in screenshots.items():
+            if sync_phone_screenshots(session, edit_id, images, language):
+                screenshots_changed = True
         if not track_changed and not listings_changed and not screenshots_changed:
             return version_code  # Already published; finally discards the read-only edit.
         if track_changed:
