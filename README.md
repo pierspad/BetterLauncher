@@ -17,28 +17,29 @@ An Android launcher based on [Olauncher](https://github.com/tanujnotes/olauncher
 ## Features
 
 - Text-based home screen with adjustable font, size, alignment and background opacity.
+- A compact font editor: link Settings and Home/drawer styles with a lock, or customize them separately. New configurations start at 80% text size; saved choices are preserved.
 - Up to eight home apps and eight customizable shortcut icons; drag to reorder.
 - Collapsible app groups with drag-to-reorder and searchable multi-app selection.
-- A home-screen widget slot, a built-in photo widget, hidden apps and optional monochrome Lawnicons.
+- A home-screen widget slot with long-press replacement and size sliders, a built-in photo widget, hidden apps and optional monochrome Lawnicons.
 - App opening protected by device credentials or biometrics within the launcher.
 - Optional app limits with progressive cooldowns.
 - Precise and flexible app search, with optional contact and Android settings results.
 - Custom TrueType/OpenType fonts and an app language independent of the system.
 - Settings import/export through JSON files or clipboard.
-- Optional double tap to lock the screen.
+- Optional double tap to lock the screen, plus visual confirmation when a sideways swipe opens an app.
 - Offline wallpaper rotation from folders you choose, once or twice a day.
 
 ## Screenshots
 
 Select a screenshot to open it at full size.
 
-| Home screen | App groups | Edit group apps |
+| Home screen | App groups | Settings |
 | :---: | :---: | :---: |
-| <a href="docs/images/screenshots/home.jpg"><img src="docs/images/screenshots/home.jpg" width="180" alt="Text-based Home with monochrome shortcuts" /></a> | <a href="docs/images/screenshots/drawer-groups.jpg"><img src="docs/images/screenshots/drawer-groups.jpg" width="180" alt="App drawer showing two expanded groups" /></a> | <a href="docs/images/screenshots/group-editor.jpg"><img src="docs/images/screenshots/group-editor.jpg" width="180" alt="Search and select multiple apps for a group" /></a> |
+| <a href="docs/images/screenshots/home.jpg"><img src="docs/images/screenshots/home.jpg" width="180" alt="Text-based Home with configurable shortcuts" /></a> | <a href="docs/images/screenshots/drawer-groups.jpg"><img src="docs/images/screenshots/drawer-groups.jpg" width="180" alt="App drawer with Everyday and Tools groups" /></a> | <a href="docs/images/screenshots/settings.jpg"><img src="docs/images/screenshots/settings.jpg" width="180" alt="Searchable BetterLauncher settings" /></a> |
 
-| Settings | Wallpaper rotation | Photo widget |
+| Font appearance | Wallpaper rotation | Widget controls |
 | :---: | :---: | :---: |
-| <a href="docs/images/screenshots/settings.jpg"><img src="docs/images/screenshots/settings.jpg" width="180" alt="Searchable BetterLauncher settings" /></a> | <a href="docs/images/screenshots/wallpaper-rotation.jpg"><img src="docs/images/screenshots/wallpaper-rotation.jpg" width="180" alt="Morning and evening wallpaper settings" /></a> | <a href="docs/images/screenshots/photo-widget.jpg"><img src="docs/images/screenshots/photo-widget.jpg" width="180" alt="Photo widget configured to rotate a local folder twice a day" /></a> |
+| <a href="docs/images/screenshots/font-appearance.jpg"><img src="docs/images/screenshots/font-appearance.jpg" width="180" alt="Compact font editor with a lock between Settings and Home and drawer" /></a> | <a href="docs/images/screenshots/wallpaper-rotation.jpg"><img src="docs/images/screenshots/wallpaper-rotation.jpg" width="180" alt="Wallpaper rotation switch beside the title" /></a> | <a href="docs/images/screenshots/widget-resize.jpg"><img src="docs/images/screenshots/widget-resize.jpg" width="180" alt="Widget size sliders and Change widget action" /></a> |
 
 ## Install
 
@@ -48,11 +49,22 @@ BetterLauncher is also available on [F-Droid](https://f-droid.org/packages/com.p
 
 ## Settings backups
 
-Export or import a JSON file from Settings → Import / Export settings. Invalid
-values are rejected before replacing the saved configuration. Backups can include
-a custom font, but Android permissions and widget bindings must be configured
-again on the destination device. Keep exported files private: they contain your
-launcher configuration, including app choices and aliases.
+Export or import a JSON file from Settings → Import / Export settings. The backup
+includes effective default values, linked or separate font styles and sizes, Home
+apps and folders, shortcut icons and their actions/order, app aliases, search
+preferences, widget provider and dimensions, wallpaper schedule and collapsed
+settings sections. An imported custom font is restored from the attached file.
+Invalid values are rejected before replacing the saved configuration.
+
+Android permissions and widget IDs belong to the device. Restore the permissions,
+reselect wallpaper folders and configure the widget again, including any photo
+widget sources. Screen locking and Xiaomi accessibility gestures stay off until
+set up again. Widget dimensions are applied to the new binding where supported.
+Legacy backups without a text-size entry retain their original 100% default.
+
+Keep exported files private: they contain your launcher configuration, including
+app choices and aliases. Screenshots use disposable emulator data; see
+[screenshot capture](docs/screenshots.md) to reproduce them.
 
 ## Search
 

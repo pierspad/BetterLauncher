@@ -216,27 +216,18 @@ class TranslationsAndMetadataTest(unittest.TestCase):
         images_dir = FASTLANE_DIR / "en-US" / "images"
         self.assertTrue((images_dir / "icon.png").is_file())
         self.assertTrue((images_dir / "featureGraphic.jpg").is_file())
-        screenshots = sorted((images_dir / "phoneScreenshots").glob("*.jpg"))
-        self.assertEqual(
-            [p.name for p in screenshots],
-            ["01.jpg", "02.jpg", "03.jpg", "04.jpg"],
-        )
-        for shot in screenshots:
-            self.assertGreater(
-                shot.stat().st_size,
-                50_000,
-                f"Screenshot {shot} is unexpectedly small ({shot.stat().st_size} bytes)",
-            )
+        localized_images = {"en-US", "it-IT"}
+        for locale in localized_images:
+            screenshots = sorted((FASTLANE_DIR / locale / "images" / "phoneScreenshots").glob("*.jpg"))
+            self.assertEqual([p.name for p in screenshots], [f"{index:02}.jpg" for index in range(1, 7)])
+            for shot in screenshots:
+                self.assertGreater(shot.stat().st_size, 50_000, f"Screenshot {shot} is unexpectedly small")
+                self.assertEqual(shot.read_bytes()[:2], b"\xff\xd8", f"Screenshot {shot} is not a JPEG")
 
-        # Ensure no other locale folder has stale/leftover phoneScreenshots overriding en-US
         for locale_dir in FASTLANE_DIR.iterdir():
-            if locale_dir.is_dir() and locale_dir.name != "en-US":
-                extra_shots = list((locale_dir / "images" / "phoneScreenshots").glob("*")) if (locale_dir / "images" / "phoneScreenshots").exists() else []
-                self.assertEqual(
-                    extra_shots,
-                    [],
-                    f"Unexpected localized screenshots in {locale_dir.name}: {extra_shots}",
-                )
+            if locale_dir.is_dir() and locale_dir.name not in localized_images:
+                self.assertFalse(list((locale_dir / "images" / "phoneScreenshots").glob("*")),
+                                 f"Unexpected localized images in {locale_dir.name}")
 
 
 if __name__ == "__main__":

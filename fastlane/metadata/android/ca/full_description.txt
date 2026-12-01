@@ -1,4 +1,5 @@
 <p>BetterLauncher és un llançador gratuït i de codi obert per a Android. Tingues a mà les aplicacions i dreceres que més fas servir en una pantalla d’inici de text, sense anuncis ni funcions de pagament.</p>
+<p>Utilitza el mateix tipus i mida de lletra als ajustos, a Inici i al calaix, o tria un estil separat per al llançador. Mantén premut el giny per canviar-lo o redimensionar-lo. Un indicador visual mostra quina app s’obre en lliscar. Canvia el fons des de carpetes locals una o dues vegades al dia.</p>
 <p><b>Personalitza la pantalla d’inici.</b> Organitza fins a vuit aplicacions i vuit dreceres. Afegeix carpetes i un giny d’Android, ajusta els tipus de lletra i l’alineació i millora la llegibilitat sobre el fons de pantalla.</p>
 <p><b>Troba les teves aplicacions.</b> Fes servir la cerca precisa o flexible a la llista d’aplicacions. També pots cercar opcions de la configuració d’Android i, si hi dones permís, contactes.</p>
 <p><b>Fes una pausa.</b> Configura pauses opcionals o demana l’autenticació del dispositiu en obrir determinades aplicacions des de BetterLauncher. Desa o restaura les preferències amb una còpia en JSON.</p>

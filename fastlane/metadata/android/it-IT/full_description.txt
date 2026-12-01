@@ -1,4 +1,5 @@
 <p>BetterLauncher è un launcher Android libero e open source. Tieni a portata di mano le app e le scorciatoie che usi di più, con una Home testuale senza pubblicità né funzioni a pagamento.</p>
+<p>Usa lo stesso tipo e la stessa dimensione del carattere per Impostazioni, Home e menu delle app, oppure scegli uno stile separato per il launcher. Tieni premuto il widget della Home per cambiarlo o ridimensionarlo. Un riscontro visivo mostra quale app stai aprendo con uno scorrimento. Cambia sfondo da cartelle locali una o due volte al giorno.</p>
 <p><b>Personalizza la Home.</b> Disponi fino a otto app e otto scorciatoie. Aggiungi cartelle e un widget Android, regola font e allineamento e migliora la leggibilità dei nomi sullo sfondo.</p>
 <p><b>Trova e apri le app.</b> Usa la ricerca precisa o flessibile nel menu delle app. Puoi cercare anche nelle impostazioni Android e, se concedi il permesso, tra i tuoi contatti.</p>
 <p><b>Prenditi una pausa dalle app che ti distraggono.</b> Imposta tempi di attesa facoltativi o richiedi l’autenticazione del dispositivo quando apri determinate app da BetterLauncher. Salva o ripristina le impostazioni con un backup JSON.</p>

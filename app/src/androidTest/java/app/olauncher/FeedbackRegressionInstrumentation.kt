@@ -28,12 +28,20 @@ import org.json.JSONObject
 
 /** Runs against real Android APIs, with isolated preferences and font storage. */
 class FeedbackRegressionInstrumentation : Instrumentation() {
+    private var screenshotLanguage: String? = null
     override fun onCreate(arguments: Bundle?) {
         super.onCreate(arguments)
+        screenshotLanguage = arguments?.getString("storeScreenshots")
         start()
     }
 
     override fun onStart() {
+        screenshotLanguage?.let { language ->
+            val result = runCatching { captureStoreScreenshots(this, language) }
+            finish(if (result.isSuccess) Activity.RESULT_OK else Activity.RESULT_CANCELED,
+                Bundle().apply { putString("stream", result.exceptionOrNull()?.stackTraceToString() ?: "PASS: store screenshots ($language)\n") })
+            return
+        }
         val output = StringBuilder()
         var status = Activity.RESULT_OK
         val isolated = object : ContextWrapper(targetContext) {

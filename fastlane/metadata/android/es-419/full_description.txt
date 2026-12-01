@@ -1,4 +1,5 @@
 <p>BetterLauncher es un lanzador gratuito y de código abierto para Android. Ten a mano tus aplicaciones y accesos directos favoritos en una pantalla de inicio de texto, sin anuncios ni funciones de pago.</p>
+<p>Usa el mismo tipo y tamaño de letra en Ajustes, Inicio y el cajón, o elige un estilo distinto para el lanzador. Mantén pulsado el widget para cambiarlo o redimensionarlo. Una indicación visual muestra qué app se abre al deslizar. Cambia el fondo desde carpetas locales una o dos veces al día.</p>
 <p><b>Personaliza la pantalla de inicio.</b> Organiza hasta ocho aplicaciones y ocho accesos directos. Añade carpetas y un widget de Android, ajusta las fuentes y la alineación, y mejora la legibilidad sobre el fondo de pantalla.</p>
 <p><b>Encuentra tus aplicaciones.</b> Usa la búsqueda precisa o flexible en el lista de apps. También puedes buscar configuración de Android y, con tu permiso, contactos.</p>
 <p><b>Haz una pausa.</b> Configura pausas opcionales o solicita la autenticación del dispositivo al abrir determinadas aplicaciones desde BetterLauncher. Guarda o restaura tus configuración con una copia en JSON.</p>

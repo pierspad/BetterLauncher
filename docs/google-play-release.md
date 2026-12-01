@@ -103,14 +103,19 @@ Titolo e descrizioni sono in `fastlane/metadata/android/<lingua>/`:
 - `short_description.txt`: descrizione breve, massimo 80 caratteri;
 - `full_description.txt`: descrizione completa, massimo 4.000 caratteri.
 
-L’azione `publish-play` sincronizza `it-IT`, `en-US`, `ca` ed `es-ES` nello stesso
-edit Google Play usato per il bundle. Prima di contattare Google, controlla che
-tutti i file selezionati siano leggibili, non vuoti e nei limiti. La traduzione
-parziale `de` resta disponibile per F-Droid e non viene inviata a Play.
+L’azione `publish-play` sincronizza tutte le lingue di `PLAY_LOCALES` per la
+produzione; per la beta seleziona `it-IT`, `en-US`, `ca` ed `es-ES`. Testi e bundle
+usano lo stesso edit Google Play. Prima di contattare Google, controlla che tutti
+i file selezionati siano leggibili, non vuoti e nei limiti. La cartella `de` resta
+disponibile per F-Droid e non viene inviata a Play.
 
-Vengono modificati solo titolo e descrizioni delle lingue selezionate: video,
-immagini e altre lingue già presenti restano conservati. Le modifiche identiche
-non vengono inviate di nuovo. Una descrizione può essere aggiornata anche quando
+In produzione vengono sincronizzati anche gli screenshot del telefono. Ogni
+lingua selezionata con una cartella `images/phoneScreenshots/` deve avere da due a
+otto JPEG numerati; attualmente sono presenti sei immagini in inglese e sei in
+italiano. Le lingue senza immagini locali conservano quelle già presenti su Play.
+Il controllo degli hash evita caricamenti ripetuti. Video, icona e immagine in
+evidenza restano conservati. Le modifiche identiche non vengono inviate di nuovo.
+Una descrizione può essere aggiornata anche quando
 il bundle è già sul canale: il workflow manuale usa i testi del branch su cui
 viene eseguito, insieme all’AAB del tag scelto. Questo permette di correggere i
 testi senza creare un nuovo binario. Un push di soli testi non crea una release;

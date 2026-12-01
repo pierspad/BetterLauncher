@@ -1,4 +1,5 @@
 <p>BetterLauncher is a free, open-source Android launcher with a text-based home screen. Put your favorite apps and shortcuts within reach, without ads or paid upgrades.</p>
+<p>Use one font style for Settings, Home and drawer, or choose a separate launcher style. Replace and resize the Home widget with a long press. Swipe feedback shows which app is opening. Rotate local wallpapers once or twice a day.</p>
 <p><b>Make it yours.</b> Arrange up to eight apps and eight shortcuts. Add folders and an Android widget, adjust fonts and alignment, and make labels easier to read over your wallpaper.</p>
 <p><b>Find and open apps.</b> Search the app drawer with precise or flexible matching. You can also search Android settings and, with permission, your contacts.</p>
 <p><b>Take breaks from distracting apps.</b> Set optional cooldowns or require device authentication when opening selected apps from BetterLauncher. Save or restore your settings with a JSON backup.</p>
