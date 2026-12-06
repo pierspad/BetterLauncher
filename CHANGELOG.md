@@ -1,3 +1,13 @@
+## [1.13.0](https://github.com/pierspad/BetterLauncher/compare/v1.12.0...v1.13.0) (2026-12-06)
+
+### Features
+
+* add biometric folder protection and improve drawer search ([583b1e1](https://github.com/pierspad/BetterLauncher/commit/583b1e118c1bda5a1524c4fdb5dd249b3be9138c))
+
+### Bug Fixes
+
+* enforce dark theme and scrims across daytime configurations ([ad1dad7](https://github.com/pierspad/BetterLauncher/commit/ad1dad7bc6bf3bbcb6bcff8b310b92eb5e31232a))
+
 ## [1.12.0](https://github.com/pierspad/BetterLauncher/compare/v1.11.1...v1.12.0) (2026-12-01)
 
 ### Features
