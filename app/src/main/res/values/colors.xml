@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Opaque surface for dialogs (light theme; overridden in values-night). -->
-    <color name="dialogSurface">#FFF5F5F5</color>
+    <!-- Opaque surface for dialogs; independent of the system night configuration. -->
+    <color name="dialogSurface">#FF1A1A1A</color>
     <color name="colorPrimary">@android:color/white</color>
     <color name="colorPrimaryDark">@android:color/darker_gray</color>
     <color name="colorAccent">#FFEB3B</color>
-    <!-- Severe cooldown block (ban violated): darker red on light, lighter on dark. -->
-    <color name="cooldownSevere">#D32F2F</color>
+    <!-- Severe cooldown block (ban violated), on dark surfaces. -->
+    <color name="cooldownSevere">#FF5252</color>
 
     <!--White-->
     <color name="white">#FFFFFF</color>
@@ -20,19 +20,7 @@
     <color name="whiteInverseTrans80">#CC000000</color>
     <color name="whiteInverseTrans90">#E6000000</color>
 
-    <!--Black-->
-    <color name="black">#000000</color>
-    <color name="blackTrans90">#E6000000</color>
-    <color name="blackTrans80">#CC000000</color>
-    <color name="blackTrans50">#80000000</color>
-    <color name="blackInverse">#FFFFFF</color>
-    <color name="blackInverseTrans10">#1AFFFFFF</color>
-    <color name="blackInverseTrans25">#40FFFFFF</color>
-    <color name="blackInverseTrans50">#80FFFFFF</color>
-    <color name="blackInverseTrans80">#CCFFFFFF</color>
-    <color name="blackInverseTrans90">#E6FFFFFF</color>
-
-    <color name="dialogActionSurface">#FFE0E0E0</color>
-    <color name="dialogActionText">#FF212121</color>
-    <color name="dialogActionRipple">#22000000</color>
+    <color name="dialogActionSurface">#FF383838</color>
+    <color name="dialogActionText">@color/white</color>
+    <color name="dialogActionRipple">#33FFFFFF</color>
 </resources>

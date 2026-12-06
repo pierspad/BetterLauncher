@@ -14,6 +14,8 @@ observable behavior that must survive future updates:
 - Group reordering affects only the selected group. Hidden/unavailable members
   keep their stored positions. The group order lock prevents reordering while
   membership editing remains available; accessibility follows the same lock.
+- Settings, dialogs and wallpaper scrims remain dark under both daytime and
+  nighttime resource configurations, including newly inflated settings rows.
 - Unknown OEM permission states display no completion/pending indicator.
 - Moved settings remain searchable through their translated names and aliases.
 - Invalid backups leave the complete configuration and custom font intact.

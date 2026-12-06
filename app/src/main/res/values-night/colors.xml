@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<resources>
-    <!-- Opaque surface for dialogs (dark theme). -->
-    <color name="dialogSurface">#FF1A1A1A</color>
-    <color name="cooldownSevere">#FF5252</color>
-    <color name="dialogActionSurface">#FF383838</color>
-    <color name="dialogActionText">@color/white</color>
-    <color name="dialogActionRipple">#33FFFFFF</color>
-</resources>

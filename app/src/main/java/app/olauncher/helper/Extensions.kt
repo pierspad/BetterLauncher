@@ -6,7 +6,6 @@ import android.app.SearchManager
 import android.app.role.RoleManager
 import android.content.ComponentName
 import android.content.Context
-import android.content.res.Configuration
 import android.content.Intent
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
@@ -210,20 +209,18 @@ fun Int.dpToPx(): Int {
     return (this * Resources.getSystem().displayMetrics.density).toInt()
 }
 
-// Background-opacity scrim colour. It darkens (black) in dark mode and lightens
-// (white) in light mode, so the scrim always increases contrast with the theme's
-// text colour. [alpha] is 0..255. Uses the *applied* config (AppCompat overrides it).
+// Wallpaper scrim from the app palette; alpha is 0..255.
 fun Context.scrimColor(alpha: Int): Int {
-    val night = (resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) ==
-            Configuration.UI_MODE_NIGHT_YES
-    val channel = if (night) 0 else 255
-    return android.graphics.Color.argb(alpha.coerceIn(0, 255), channel, channel, channel)
+    // Follow the app palette, not the system/OEM uiMode. A daytime configuration
+    // must not put a white scrim behind the launcher's permanently white text.
+    val background = getColorFromAttr(R.attr.primaryInverseColor)
+    return androidx.core.graphics.ColorUtils.setAlphaComponent(background, alpha.coerceIn(0, 255))
 }
 
 // A themed label must remain readable even over the opposite end of the wallpaper's
-// luminance range. The two alpha floors give black/white text at least 4.5:1.
+// luminance range. The alpha floor gives white text at least 4.5:1.
 fun Context.themedSurfaceOpacity(opacity: Float): Float {
-    val minimumAlpha = if (scrimColor(255) == android.graphics.Color.BLACK) 137 else 117
+    val minimumAlpha = 137
     return opacity.coerceIn(minimumAlpha / 255f, 1f)
 }
 

@@ -28,10 +28,10 @@ fun runWallpaperAndInsetsRegression(context: Context) {
                 if (night) Configuration.UI_MODE_NIGHT_YES else Configuration.UI_MODE_NIGHT_NO
         }
         val themed = ContextThemeWrapper(context.createConfigurationContext(configuration), R.style.AppTheme)
-        val themedForeground = if (night) Color.WHITE else Color.BLACK
+        val themedForeground = Color.WHITE
         val minimumOpacity = themed.themedSurfaceOpacity(0f)
         val minimumScrim = themed.scrimColor((minimumOpacity * 255).toInt())
-        val worstWallpaper = if (night) Color.WHITE else Color.BLACK
+        val worstWallpaper = Color.WHITE
         val minimumBackground = ColorUtils.compositeColors(minimumScrim, worstWallpaper)
         check(ColorUtils.calculateContrast(themedForeground, minimumBackground) >= 4.5)
         val noScrim = themed.scrimColor(0)
