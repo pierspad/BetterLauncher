@@ -379,4 +379,15 @@
     <string name="move_group_app_up">그룹에서 앱 위로 이동</string>
     <string name="move_group_app_down">그룹에서 앱 아래로 이동</string>
     <string name="select_app">앱 선택</string>
+    <string name="folder_lock">폴더 보호</string>
+    <string name="folder_remove_lock">보호 해제</string>
+    <string name="folder_unlock_duration">폴더 잠금 해제 유지 시간</string>
+    <string name="folder_one_minute">1분</string>
+    <string name="folder_five_minutes">5분</string>
+    <string name="folder_fifteen_minutes">15분</string>
+    <string name="folder_until_screen_off">화면이 꺼질 때까지</string>
+    <string name="folder_protection_description">지문 또는 기기 PIN으로 잠금을 해제합니다. 화면이 꺼지면 폴더가 다시 잠깁니다.</string>
+    <string name="folder_state_locked">잠김</string>
+    <string name="folder_state_unlocked">일시적으로 잠금 해제됨</string>
+    <string name="folder_unlock">폴더 잠금 해제</string>
 </resources>

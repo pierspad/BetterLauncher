@@ -387,4 +387,15 @@
     <string name="move_group_app_up">העברת האפליקציה למעלה בקבוצה</string>
     <string name="move_group_app_down">העברת האפליקציה למטה בקבוצה</string>
     <string name="select_app">בחירת יישום</string>
+    <string name="folder_lock">הגנה על תיקייה</string>
+    <string name="folder_remove_lock">הסרת ההגנה</string>
+    <string name="folder_unlock_duration">השארת התיקייה פתוחה למשך</string>
+    <string name="folder_one_minute">דקה אחת</string>
+    <string name="folder_five_minutes">5 דקות</string>
+    <string name="folder_fifteen_minutes">15 דקות</string>
+    <string name="folder_until_screen_off">עד כיבוי המסך</string>
+    <string name="folder_protection_description">פתיחה באמצעות טביעת אצבע או קוד ה-PIN של המכשיר. התיקייה תינעל שוב כשהמסך ייכבה.</string>
+    <string name="folder_state_locked">נעולה</string>
+    <string name="folder_state_unlocked">פתוחה זמנית</string>
+    <string name="folder_unlock">פתיחת תיקייה</string>
 </resources>

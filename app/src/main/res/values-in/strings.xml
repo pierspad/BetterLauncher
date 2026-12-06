@@ -393,4 +393,15 @@ Untuk menghapus harus ≤ 2</string>
     <string name="move_group_app_up">Pindahkan aplikasi ke atas dalam grup</string>
     <string name="move_group_app_down">Pindahkan aplikasi ke bawah dalam grup</string>
     <string name="select_app">Pilih aplikasi</string>
+    <string name="folder_lock">Lindungi folder</string>
+    <string name="folder_remove_lock">Hapus perlindungan</string>
+    <string name="folder_unlock_duration">Biarkan folder terbuka selama</string>
+    <string name="folder_one_minute">1 menit</string>
+    <string name="folder_five_minutes">5 menit</string>
+    <string name="folder_fifteen_minutes">15 menit</string>
+    <string name="folder_until_screen_off">Hingga layar mati</string>
+    <string name="folder_protection_description">Buka dengan sidik jari atau PIN perangkat. Folder akan terkunci kembali saat layar mati.</string>
+    <string name="folder_state_locked">Terkunci</string>
+    <string name="folder_state_unlocked">Terbuka sementara</string>
+    <string name="folder_unlock">Buka kunci folder</string>
 </resources><!-- Indonesian -->

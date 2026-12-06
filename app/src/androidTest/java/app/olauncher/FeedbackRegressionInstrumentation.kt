@@ -63,6 +63,7 @@ class FeedbackRegressionInstrumentation : Instrumentation() {
                 fun checkCase(name: String, block: () -> Unit) {
                     runCatching(block).onFailure { failures += "$name:\n${it.stackTraceToString()}" }
                 }
+                checkCase("dark palette survives daytime resource selection") { onMain { runDarkThemeRegression(isolated) } }
                 checkCase("home labels follow app and shortcut renames") { onMain { runHomeRenameLabelRegression(isolated) } }
                 checkCase("home reflects drawer rename on return") { runHomeRenameUiRegression(this) }
                 checkCase("shortcut icon actions follow drag order") { onMain { runShortcutIconOrderRegression(isolated) } }
@@ -78,6 +79,7 @@ class FeedbackRegressionInstrumentation : Instrumentation() {
                 }
                 checkCase("automatic settings status indicators") { onMain { runSettingsStatusRegression(isolated) } }
                 checkCase("settings search") { onMain { runSettingsSearchRegression(isolated) } }
+                checkCase("folder protection dialog and state icons") { runFolderProtectionUiRegression(this) }
                 checkCase("font appearance and independent surfaces") { runFontAppearanceRegression(this) }
                 checkCase("attached settings hierarchy") { runAttachedSettingsHierarchyRegression(this) }
                 checkCase("wallpaper contrast and settings system bars") { onMain { runWallpaperAndInsetsRegression(isolated) } }

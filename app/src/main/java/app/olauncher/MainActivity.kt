@@ -348,6 +348,17 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun authenticateAndLaunch(appModel: AppModel) {
+        val folder = viewModel.lockedFolderFor(appModel)
+        if (folder != null) {
+            app.olauncher.helper.FolderLock.authenticate(this, folder) {
+                authenticateAndLaunch(appModel)
+            }
+            return
+        }
+        if (!viewModel.isAppLocked(appModel)) {
+            viewModel.launchAppDirectly(appModel)
+            return
+        }
         val executor = ContextCompat.getMainExecutor(this)
         val callback = object : BiometricPrompt.AuthenticationCallback() {
             override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {

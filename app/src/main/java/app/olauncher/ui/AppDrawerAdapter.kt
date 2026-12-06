@@ -406,7 +406,11 @@ class AppDrawerAdapter(
 
     private fun autoLaunch(query: FuzzySearch.PreparedQuery) {
         try {
-            if (itemCount == 1
+            val exact = currentList.filterIsInstance<AppModel.App>().filter {
+                FuzzySearch.score(preparedLabels.getValue(it.appLabel), query) == 1100
+            }
+            val exactMatch = lastQuery.trim().length >= 3 && exact.size == 1
+            if ((itemCount == 1 || exactMatch)
                 && autoLaunch
                 && isBangSearch.not()
                 && flag == Constants.FLAG_LAUNCH_APP
@@ -415,7 +419,7 @@ class AppDrawerAdapter(
                 && currentList[0] is AppModel.App
                 && launchedQueryGeneration != queryGeneration
             ) {
-                val app = currentList[0]
+                val app = if (exactMatch) exact.single() else currentList[0]
                 val label = preparedLabels.getValue(app.appLabel)
                 if (FuzzySearch.score(label, query) < 0) return
                 launchedQueryGeneration = queryGeneration
@@ -476,8 +480,11 @@ class AppDrawerAdapter(
         for (folder in folders) {
             val members = folder.apps.mapNotNull { byKey[it] }
             if (members.isEmpty() && folder.apps.isNotEmpty()) continue
-            out.add(AppModel.FolderHeader(folder.id, folder.name))
-            out.addAll(members.map { it.copy(drawerGroupId = folder.id) })
+            out.add(AppModel.FolderHeader(folder.id, folder.name, folder.locked,
+                folder.locked && app.olauncher.helper.FolderLock.isUnlocked(folder)))
+            if (!folder.locked || app.olauncher.helper.FolderLock.isUnlocked(folder)) {
+                out.addAll(members.map { it.copy(drawerGroupId = folder.id) })
+            }
         }
         return out
     }
@@ -548,6 +555,10 @@ class AppDrawerAdapter(
         ) = with(binding) {
             folderId = folder.folderId
             folderTitle.text = folder.name
+            folderIcon.setImageResource(app.olauncher.helper.FolderProtectionUi.icon(folder.protected, folder.unlocked))
+            ViewCompat.setStateDescription(root, if (folder.protected) root.context.getString(
+                if (folder.unlocked) R.string.folder_state_unlocked else R.string.folder_state_locked
+            ) else null)
             folderTitle.gravity = appLabelGravity
             root.setOnClickListener { manageListener(folder.folderId) }
             root.setOnLongClickListener {

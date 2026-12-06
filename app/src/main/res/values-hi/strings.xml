@@ -381,4 +381,15 @@
     <string name="move_group_app_up">समूह में ऐप ऊपर ले जाएँ</string>
     <string name="move_group_app_down">समूह में ऐप नीचे ले जाएँ</string>
     <string name="select_app">ऐप चुनें</string>
+    <string name="folder_lock">फ़ोल्डर सुरक्षित करें</string>
+    <string name="folder_remove_lock">सुरक्षा हटाएँ</string>
+    <string name="folder_unlock_duration">फ़ोल्डर अनलॉक रखें</string>
+    <string name="folder_one_minute">1 मिनट</string>
+    <string name="folder_five_minutes">5 मिनट</string>
+    <string name="folder_fifteen_minutes">15 मिनट</string>
+    <string name="folder_until_screen_off">स्क्रीन बंद होने तक</string>
+    <string name="folder_protection_description">फ़िंगरप्रिंट या डिवाइस के पिन से अनलॉक करें। स्क्रीन बंद होने पर फ़ोल्डर फिर से लॉक हो जाएगा।</string>
+    <string name="folder_state_locked">लॉक है</string>
+    <string name="folder_state_unlocked">अस्थायी रूप से अनलॉक है</string>
+    <string name="folder_unlock">फ़ोल्डर अनलॉक करें</string>
 </resources>

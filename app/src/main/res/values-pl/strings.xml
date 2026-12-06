@@ -393,4 +393,15 @@ Aby go usunąć, musi wynosić ≤ 2</string>
     <string name="move_group_app_up">Przenieś aplikację wyżej w grupie</string>
     <string name="move_group_app_down">Przenieś aplikację niżej w grupie</string>
     <string name="select_app">Wybierz aplikację</string>
+    <string name="folder_lock">Chroń folder</string>
+    <string name="folder_remove_lock">Usuń ochronę</string>
+    <string name="folder_unlock_duration">Pozostaw folder odblokowany przez</string>
+    <string name="folder_one_minute">1 minutę</string>
+    <string name="folder_five_minutes">5 minut</string>
+    <string name="folder_fifteen_minutes">15 minut</string>
+    <string name="folder_until_screen_off">Do wyłączenia ekranu</string>
+    <string name="folder_protection_description">Odblokuj odciskiem palca lub kodem PIN urządzenia. Folder zablokuje się ponownie po wyłączeniu ekranu.</string>
+    <string name="folder_state_locked">Zablokowany</string>
+    <string name="folder_state_unlocked">Tymczasowo odblokowany</string>
+    <string name="folder_unlock">Odblokuj folder</string>
 </resources><!-- Polish -->

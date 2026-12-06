@@ -424,4 +424,15 @@ Non è possibile nascondere le scorciatoie bloccate</string>
     <string name="move_group_app_up">Sposta l’app in alto nel gruppo</string>
     <string name="move_group_app_down">Sposta l’app in basso nel gruppo</string>
     <string name="select_app">Seleziona un’app</string>
+    <string name="folder_lock">Proteggi cartella</string>
+    <string name="folder_remove_lock">Rimuovi protezione</string>
+    <string name="folder_unlock_duration">Mantieni la cartella sbloccata per</string>
+    <string name="folder_one_minute">1 minuto</string>
+    <string name="folder_five_minutes">5 minuti</string>
+    <string name="folder_fifteen_minutes">15 minuti</string>
+    <string name="folder_until_screen_off">Fino allo spegnimento dello schermo</string>
+    <string name="folder_protection_description">Sblocca con l’impronta digitale o il PIN del telefono. La cartella si blocca di nuovo quando lo schermo si spegne.</string>
+    <string name="folder_state_locked">Bloccata</string>
+    <string name="folder_state_unlocked">Temporaneamente sbloccata</string>
+    <string name="folder_unlock">Sblocca cartella</string>
 </resources><!-- Italian -->

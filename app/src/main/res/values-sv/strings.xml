@@ -393,4 +393,15 @@ För att ta bort måste den vara ≤ 2</string>
     <string name="move_group_app_up">Flytta upp appen i gruppen</string>
     <string name="move_group_app_down">Flytta ned appen i gruppen</string>
     <string name="select_app">Välj en app</string>
+    <string name="folder_lock">Skydda mapp</string>
+    <string name="folder_remove_lock">Ta bort skydd</string>
+    <string name="folder_unlock_duration">Håll mappen upplåst i</string>
+    <string name="folder_one_minute">1 minut</string>
+    <string name="folder_five_minutes">5 minuter</string>
+    <string name="folder_fifteen_minutes">15 minuter</string>
+    <string name="folder_until_screen_off">Tills skärmen stängs av</string>
+    <string name="folder_protection_description">Lås upp med fingeravtryck eller enhetens PIN-kod. Mappen låses igen när skärmen stängs av.</string>
+    <string name="folder_state_locked">Låst</string>
+    <string name="folder_state_unlocked">Tillfälligt upplåst</string>
+    <string name="folder_unlock">Lås upp mapp</string>
 </resources><!-- Swedish -->

@@ -394,4 +394,15 @@ Om te verwijderen moet dit ≤ 2 zijn</string>
     <string name="move_group_app_up">App omhoog verplaatsen in de groep</string>
     <string name="move_group_app_down">App omlaag verplaatsen in de groep</string>
     <string name="select_app">Selecteer een app</string>
+    <string name="folder_lock">Map beveiligen</string>
+    <string name="folder_remove_lock">Beveiliging verwijderen</string>
+    <string name="folder_unlock_duration">Map ontgrendeld houden voor</string>
+    <string name="folder_one_minute">1 minuut</string>
+    <string name="folder_five_minutes">5 minuten</string>
+    <string name="folder_fifteen_minutes">15 minuten</string>
+    <string name="folder_until_screen_off">Tot het scherm uitgaat</string>
+    <string name="folder_protection_description">Ontgrendel met je vingerafdruk of de pincode van je apparaat. De map wordt opnieuw vergrendeld zodra het scherm uitgaat.</string>
+    <string name="folder_state_locked">Vergrendeld</string>
+    <string name="folder_state_unlocked">Tijdelijk ontgrendeld</string>
+    <string name="folder_unlock">Map ontgrendelen</string>
 </resources><!-- Dutch -->

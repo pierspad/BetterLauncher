@@ -42,6 +42,57 @@ fun runSearchRuntimeRegression(
     }
     val camera = AppModel.App("Camera", null, "app.camera", "Main", user = Process.myUserHandle())
     val chrome = camera.copy(appLabel = "Chrome", appPackage = "app.chrome")
+    test("Exact Boo auto-launches despite Notebook and duplicate exact names do not") {
+        val boo = camera.copy(appLabel = "Boo", appPackage = "app.boo")
+        val notebook = camera.copy(appLabel = "Notebook", appPackage = "app.notebook")
+        val clicked = mutableListOf<AppModel>()
+        lateinit var drawer: AppDrawerAdapter
+        onMain {
+            drawer = adapter(clicked)
+            drawer.setAppList(mutableListOf(boo, notebook))
+            drawer.applyFilter("boo")
+        }
+        awaitList(drawer, listOf(boo, notebook))
+        onMain { check(clicked == listOf(boo)) { "Exact Boo was not launched: $clicked" } }
+        val otherBoo = boo.copy(appPackage = "other.boo")
+        onMain {
+            clicked.clear()
+            drawer = adapter(clicked)
+            drawer.setAppList(mutableListOf(boo, otherBoo, notebook))
+            drawer.applyFilter("boo")
+        }
+        awaitList(drawer, listOf(boo, otherBoo, notebook))
+        onMain { check(clicked.isEmpty()) { "Ambiguous exact labels launched: $clicked" } }
+    }
+    test("Locked folder serialization preserves policy and defaults old folders safely") {
+        val folder = app.olauncher.data.Folder("private", "Private", mutableListOf("app.boo|user"), true, 0)
+        val restored = app.olauncher.data.Folder.listFromJson(app.olauncher.data.Folder.listToJson(listOf(folder))).single()
+        check(restored == folder)
+        check(!app.olauncher.helper.FolderLock.isUnlocked(restored))
+        val legacy = app.olauncher.data.Folder.listFromJson("""[{"id":"old","name":"Old","apps":[]}]""").single()
+        check(!legacy.locked && legacy.unlockMinutes == 5)
+    }
+    test("Clearing search restores folders and the full app list; locked members stay concealed") {
+        val clicked = mutableListOf<AppModel>()
+        val folder = app.olauncher.data.Folder("private", "Private",
+            mutableListOf(camera.appPackage + "|" + camera.user), locked = true)
+        lateinit var drawer: AppDrawerAdapter
+        onMain {
+            drawer = adapter(clicked)
+            drawer.allowAutoLaunch = false
+            drawer.setAppList(mutableListOf(camera, chrome), listOf(folder))
+            drawer.applyFilter("camera")
+        }
+        awaitList(drawer, listOf(camera))
+        onMain { drawer.applyFilter("") }
+        awaitList(drawer, listOf(AppModel.GroupsSection(false), AppModel.FolderHeader(folder.id, folder.name, protected = true),
+            AppModel.GroupsDivider, camera, chrome,
+            AppModel.App("", null, "", "", user = Process.myUserHandle())))
+        onMain {
+            check(drawer.currentList.filterIsInstance<AppModel.App>().none { it.drawerGroupId == folder.id })
+            check(clicked.isEmpty())
+        }
+    }
     test("Enter uses computed query results before async diff commits") {
         val clicked = mutableListOf<AppModel>()
         lateinit var drawer: AppDrawerAdapter

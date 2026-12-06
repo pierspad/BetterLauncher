@@ -132,6 +132,27 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
 
     }
 
+    private val folderIconHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    private var folderIconStates = emptyList<Triple<Int, String, Boolean>>()
+    private val refreshFolderIcons = object : Runnable {
+        override fun run() {
+            if (_binding == null) return
+            val states = (1..prefs.homeAppsNum.coerceIn(1, 8)).mapNotNull { slot ->
+                if (!prefs.getIsFolder(slot)) return@mapNotNull null
+                val folder = prefs.getFolder(prefs.getFolderIdAt(slot)) ?: return@mapNotNull null
+                if (!folder.locked) return@mapNotNull null
+                Triple(slot, folder.id, app.olauncher.helper.FolderLock.isUnlocked(folder))
+            }
+            if (states != folderIconStates) {
+                folderIconStates = states
+                homeAppViews().forEachIndexed { index, view ->
+                    if (prefs.getIsFolder(index + 1)) bindHomeSlot(view, index + 1)
+                }
+            }
+            folderIconHandler.postDelayed(this, 1000)
+        }
+    }
+
     override fun onResume() {
         super.onResume()
         swipeFeedback?.let { binding.mainLayout.removeView(it) }
@@ -143,6 +164,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
             e.printStackTrace()
         }
         populateHomeScreen(false)
+        folderIconHandler.post(refreshFolderIcons)
         finalizePendingWidget()
         renderWidget()
         viewModel.isOlauncherDefault()
@@ -159,6 +181,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
     }
 
     override fun onPause() {
+        folderIconHandler.removeCallbacks(refreshFolderIcons)
         super.onPause()
         if (reorderMode) exitReorderMode(announce = false)
         try {
@@ -450,12 +473,17 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
     private fun bindHomeSlot(textView: TextView, location: Int): Boolean {
         val showIcons = prefs.showHomeIcons
         val onlyIcons = prefs.showHomeOnlyIcons
+        androidx.core.view.ViewCompat.setStateDescription(textView, null)
 
         if (prefs.getIsFolder(location)) {
             val folder = prefs.getFolder(prefs.getFolderIdAt(location))
             if (folder != null) {
+                androidx.core.view.ViewCompat.setStateDescription(textView, if (folder.locked) getString(
+                    if (app.olauncher.helper.FolderLock.isUnlocked(folder)) R.string.folder_state_unlocked
+                    else R.string.folder_state_locked) else null)
                 if (showIcons) {
-                    val icon = ContextCompat.getDrawable(requireContext(), R.drawable.ic_sc_folder)
+                    val icon = ContextCompat.getDrawable(requireContext(), app.olauncher.helper.FolderProtectionUi.icon(
+                        folder.locked, app.olauncher.helper.FolderLock.isUnlocked(folder)))
                     icon?.let {
                         val iconSize = (textView.textSize * 1.2).toInt()
                         it.setBounds(0, 0, iconSize, iconSize)
@@ -496,6 +524,12 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
     // Opens a folder placed on a home slot as a simple picker of its (installed) apps.
     private fun openHomeFolder(location: Int) {
         val folder = prefs.getFolder(prefs.getFolderIdAt(location)) ?: return
+        if (folder.locked && !app.olauncher.helper.FolderLock.isUnlocked(folder)) {
+            app.olauncher.helper.FolderLock.authenticate(requireActivity(), folder) {
+                if (isAdded && view != null) openHomeFolder(location)
+            }
+            return
+        }
         val ctx = requireContext()
         val launcherApps = ctx.getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
 
@@ -574,6 +608,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
 
         val showIcons = prefs.showHomeIcons
         val onlyIcons = prefs.showHomeOnlyIcons
+        androidx.core.view.ViewCompat.setStateDescription(textView, null)
 
         val key = "$packageName|$userHandle"
         val until = prefs.limitUntil(key)

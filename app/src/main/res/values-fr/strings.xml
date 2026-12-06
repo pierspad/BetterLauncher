@@ -395,4 +395,15 @@ Pour la supprimer, il doit être ≤ 2</string>
     <string name="move_group_app_up">Monter l’application dans le groupe</string>
     <string name="move_group_app_down">Descendre l’application dans le groupe</string>
     <string name="select_app">Sélectionner une application</string>
+    <string name="folder_lock">Protéger le dossier</string>
+    <string name="folder_remove_lock">Retirer la protection</string>
+    <string name="folder_unlock_duration">Garder le dossier déverrouillé pendant</string>
+    <string name="folder_one_minute">1 minute</string>
+    <string name="folder_five_minutes">5 minutes</string>
+    <string name="folder_fifteen_minutes">15 minutes</string>
+    <string name="folder_until_screen_off">Jusqu’à l’extinction de l’écran</string>
+    <string name="folder_protection_description">Déverrouillez avec votre empreinte digitale ou le code PIN de l’appareil. Le dossier se verrouille à nouveau à l’extinction de l’écran.</string>
+    <string name="folder_state_locked">Verrouillé</string>
+    <string name="folder_state_unlocked">Déverrouillé temporairement</string>
+    <string name="folder_unlock">Déverrouiller le dossier</string>
 </resources><!-- French -->

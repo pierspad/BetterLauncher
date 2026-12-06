@@ -420,4 +420,15 @@ No es permet amagar dreceres fixades</string>
     <string name="move_group_app_up">Mou l’aplicació amunt dins del grup</string>
     <string name="move_group_app_down">Mou l’aplicació avall dins del grup</string>
     <string name="select_app">Selecciona una aplicació</string>
+    <string name="folder_lock">Protegeix la carpeta</string>
+    <string name="folder_remove_lock">Treu la protecció</string>
+    <string name="folder_unlock_duration">Mantén la carpeta desbloquejada durant</string>
+    <string name="folder_one_minute">1 minut</string>
+    <string name="folder_five_minutes">5 minuts</string>
+    <string name="folder_fifteen_minutes">15 minuts</string>
+    <string name="folder_until_screen_off">Fins que s’apagui la pantalla</string>
+    <string name="folder_protection_description">Desbloqueja amb l’empremta digital o el PIN del dispositiu. La carpeta es torna a bloquejar quan s’apaga la pantalla.</string>
+    <string name="folder_state_locked">Bloquejada</string>
+    <string name="folder_state_unlocked">Desbloquejada temporalment</string>
+    <string name="folder_unlock">Desbloqueja la carpeta</string>
 </resources>

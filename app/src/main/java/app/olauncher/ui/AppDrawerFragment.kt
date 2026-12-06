@@ -346,6 +346,8 @@ class AppDrawerFragment : Fragment() {
         binding.drawerOpacityScrim.setBackgroundColor(android.graphics.Color.TRANSPARENT)
     }
 
+    private var previousSearchLength = 0
+
     private fun initSearch() {
         binding.btnClearSearch?.setOnClickListener {
             binding.search.setQuery("", false)
@@ -365,8 +367,11 @@ class AppDrawerFragment : Fragment() {
                 try {
                     binding.btnClearSearch?.isVisible = newText.isNotEmpty()
                     binding.newGroup.isVisible = flag == Constants.FLAG_LAUNCH_APP && newText.isBlank()
-                    adapter.allowAutoLaunch = !isSearchComposing()
-                    adapter.applyFilter(newText)
+                    adapter.allowAutoLaunch = !isSearchComposing() && newText.length > previousSearchLength
+                    previousSearchLength = newText.length
+                    adapter.applyFilter(newText) {
+                        if (newText.isBlank()) _binding?.recyclerView?.scrollToPosition(0)
+                    }
                     binding.appRename.visibility =
                         if (canRename && newText.isNotBlank()) View.VISIBLE else View.GONE
                     return true
@@ -905,6 +910,12 @@ class AppDrawerFragment : Fragment() {
     }
 
     private fun editFolderApps(folder: Folder, creating: Boolean = false) {
+        if (folder.locked && !app.olauncher.helper.FolderLock.isUnlocked(folder)) {
+            app.olauncher.helper.FolderLock.authenticate(requireActivity(), folder) {
+                if (_binding != null) editFolderApps(folder, creating)
+            }
+            return
+        }
         binding.search.hideKeyboard()
         val privateApps = if (currentPrivateSpaceLocked) emptyList() else currentPrivateSpaceApps.orEmpty()
         val apps = (currentAppList.orEmpty() + privateApps).filterIsInstance<AppModel.App>()
@@ -967,9 +978,17 @@ class AppDrawerFragment : Fragment() {
                     minimumHeight = 52.dpToPx()
                     setPaddingRelative(8.dpToPx(), 8.dpToPx(), 12.dpToPx(), 8.dpToPx())
                     isChecked = key in folder.apps
-                    setOnCheckedChangeListener { _, _ ->
-                        prefs.toggleAppInFolder(folder.id, key)
-                        updateCombinedAppList()
+                    setOnClickListener {
+                        if (folder.locked && !app.olauncher.helper.FolderLock.isUnlocked(folder)) {
+                            isChecked = key in folder.apps
+                            dialog.dismiss()
+                            app.olauncher.helper.FolderLock.authenticate(requireActivity(), folder) {
+                                if (_binding != null) showFolderAssignDialog(appModel)
+                            }
+                        } else {
+                            prefs.toggleAppInFolder(folder.id, key)
+                            updateCombinedAppList()
+                        }
                     }
                 }
                 list.addView(row)
@@ -984,6 +1003,12 @@ class AppDrawerFragment : Fragment() {
 
     private fun showFolderManageDialog(folderId: String) {
         val folder = prefs.getFolder(folderId) ?: return
+        if (folder.locked && !app.olauncher.helper.FolderLock.isUnlocked(folder)) {
+            app.olauncher.helper.FolderLock.authenticate(requireActivity(), folder) {
+                if (_binding != null) adapter.updateGroups(prefs.folders)
+            }
+            return
+        }
         showGroupOptions(folder.name) { list, dialog ->
             fun action(label: Int, icon: Int, run: () -> Unit) {
                 addGroupAction(list, getString(label), icon) {
@@ -992,11 +1017,39 @@ class AppDrawerFragment : Fragment() {
                 }
             }
 
+            action(if (folder.locked) R.string.folder_remove_lock else R.string.folder_lock,
+                if (folder.locked) R.drawable.ic_lock_open else R.drawable.ic_lock) {
+                if (folder.locked) {
+                    app.olauncher.helper.FolderLock.authenticate(requireActivity(), folder) {
+                        if (_binding != null) {
+                            folder.locked = false
+                            prefs.upsertFolder(folder)
+                            adapter.updateGroups(prefs.folders)
+                            viewModel.refreshHome(false)
+                        }
+                    }
+                } else showFolderLockDuration(folder)
+            }
             action(R.string.edit_group_apps, R.drawable.ic_sc_grid) { editFolderApps(folder) }
             action(R.string.rename_folder, R.drawable.ic_rename) { showRenameFolderDialog(folder) }
-            action(R.string.add_to_home, R.drawable.ic_sc_grid) { showAddFolderToHomeDialog(folder) }
+            action(R.string.add_to_home, R.drawable.ic_sc_home) { showAddFolderToHomeDialog(folder) }
             action(R.string.delete_folder, R.drawable.ic_delete) { confirmDeleteFolder(folder) }
         }
+    }
+
+    private fun showFolderLockDuration(folder: Folder) {
+        app.olauncher.helper.FolderProtectionUi.createDialog(requireActivity(), folder) { minutes ->
+            app.olauncher.helper.FolderLock.authenticate(requireActivity(), folder) {
+                if (_binding != null) {
+                    folder.locked = true
+                    folder.unlockMinutes = minutes
+                    app.olauncher.helper.FolderLock.relock(folder.id)
+                    prefs.upsertFolder(folder)
+                    adapter.updateGroups(prefs.folders)
+                    viewModel.refreshHome(false)
+                }
+            }
+        }.show()
     }
 
     private fun confirmDeleteFolder(folder: Folder) {
@@ -1113,8 +1166,25 @@ class AppDrawerFragment : Fragment() {
             viewModel.checkForMessages.call()
     }
 
+    private val folderLockHandler = android.os.Handler(android.os.Looper.getMainLooper())
+    private var folderLockStates = emptyList<Pair<String, Boolean>>()
+    private val refreshFolderLocks = object : Runnable {
+        override fun run() {
+            if (_binding == null) return
+            val states = prefs.folders.filter { it.locked }.map {
+                it.id to app.olauncher.helper.FolderLock.isUnlocked(it)
+            }
+            if (states != folderLockStates) {
+                folderLockStates = states
+                adapter.updateGroups(prefs.folders)
+            }
+            folderLockHandler.postDelayed(this, 1000)
+        }
+    }
+
     override fun onStart() {
         super.onStart()
+        folderLockHandler.post(refreshFolderLocks)
         binding.search.showKeyboard(prefs.autoShowKeyboard)
     }
 
@@ -1124,6 +1194,7 @@ class AppDrawerFragment : Fragment() {
     }
 
     override fun onStop() {
+        folderLockHandler.removeCallbacks(refreshFolderLocks)
         searchOptionsPopup?.dismiss()
         searchOptionsPopup = null
         binding.search.hideKeyboard()

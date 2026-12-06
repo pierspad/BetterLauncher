@@ -396,4 +396,15 @@
     <string name="move_group_app_up">在分组中上移应用</string>
     <string name="move_group_app_down">在分组中下移应用</string>
     <string name="select_app">选择应用</string>
+    <string name="folder_lock">保护文件夹</string>
+    <string name="folder_remove_lock">移除保护</string>
+    <string name="folder_unlock_duration">保持文件夹解锁时长</string>
+    <string name="folder_one_minute">1 分钟</string>
+    <string name="folder_five_minutes">5 分钟</string>
+    <string name="folder_fifteen_minutes">15 分钟</string>
+    <string name="folder_until_screen_off">直到屏幕关闭</string>
+    <string name="folder_protection_description">使用指纹或设备 PIN 码解锁。屏幕关闭时，文件夹会重新锁定。</string>
+    <string name="folder_state_locked">已锁定</string>
+    <string name="folder_state_unlocked">已暂时解锁</string>
+    <string name="folder_unlock">解锁文件夹</string>
 </resources><!-- Chinese -->

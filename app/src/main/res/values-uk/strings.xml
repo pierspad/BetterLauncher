@@ -395,4 +395,15 @@
     <string name="move_group_app_up">Перемістити програму вище в групі</string>
     <string name="move_group_app_down">Перемістити програму нижче в групі</string>
     <string name="select_app">Виберіть додаток</string>
+    <string name="folder_lock">Захистити папку</string>
+    <string name="folder_remove_lock">Зняти захист</string>
+    <string name="folder_unlock_duration">Залишити папку розблокованою на</string>
+    <string name="folder_one_minute">1 хвилину</string>
+    <string name="folder_five_minutes">5 хвилин</string>
+    <string name="folder_fifteen_minutes">15 хвилин</string>
+    <string name="folder_until_screen_off">До вимкнення екрана</string>
+    <string name="folder_protection_description">Розблокуйте відбитком пальця або PIN-кодом пристрою. Папка знову заблокується, коли екран вимкнеться.</string>
+    <string name="folder_state_locked">Заблокована</string>
+    <string name="folder_state_unlocked">Тимчасово розблокована</string>
+    <string name="folder_unlock">Розблокувати папку</string>
 </resources><!-- Ukrainian -->

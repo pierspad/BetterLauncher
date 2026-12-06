@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:paddingHorizontal="24dp" android:paddingVertical="24dp">
+    <androidx.core.widget.NestedScrollView android:id="@+id/protectionScroll"
+        android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@drawable/rounded_dialog_surface"
+        android:overScrollMode="never" android:scrollbars="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="20dp"
+            android:paddingTop="24dp" android:paddingBottom="16dp">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:gravity="center_vertical" android:orientation="horizontal">
+                <androidx.appcompat.widget.AppCompatImageView
+                    android:layout_width="28dp" android:layout_height="28dp"
+                    android:importantForAccessibility="no" app:srcCompat="@drawable/ic_folder_locked"
+                    app:tint="?attr/primaryColor" />
+                <TextView android:id="@+id/protectionTitle" style="@style/TextSectionTitle"
+                    android:layout_width="0dp" android:layout_height="wrap_content"
+                    android:layout_weight="1" android:layout_marginStart="14dp"
+                    android:text="@string/folder_lock" />
+            </LinearLayout>
+            <TextView android:id="@+id/folderName" style="@style/TextSmallBold"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:textColor="?attr/primaryColor" />
+            <TextView style="@style/TextSmall" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                android:text="@string/folder_protection_description"
+                android:textColor="?attr/primaryColorTrans80" />
+            <TextView style="@style/TextSmallBold" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:layout_marginTop="22dp"
+                android:layout_marginBottom="8dp" android:text="@string/folder_unlock_duration"
+                android:textColor="?attr/primaryColor" />
+            <LinearLayout android:id="@+id/durationOptions" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:orientation="vertical" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="16dp" android:gravity="end" android:orientation="vertical">
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/protectButton"
+                    style="?attr/borderlessButtonStyle" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:minHeight="48dp"
+                    android:text="@string/folder_lock" android:textAllCaps="false"
+                    android:textColor="?attr/primaryColor" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/cancelButton"
+                    style="?attr/borderlessButtonStyle" android:layout_width="match_parent"
+                    android:layout_height="wrap_content" android:minHeight="48dp"
+                    android:text="@android:string/cancel" android:textAllCaps="false"
+                    android:textColor="?attr/primaryColorTrans80" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</FrameLayout>

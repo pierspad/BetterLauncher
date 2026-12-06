@@ -394,4 +394,15 @@
     <string name="move_group_app_up">グループ内でアプリを上へ移動</string>
     <string name="move_group_app_down">グループ内でアプリを下へ移動</string>
     <string name="select_app">アプリを選択</string>
+    <string name="folder_lock">フォルダを保護</string>
+    <string name="folder_remove_lock">保護を解除</string>
+    <string name="folder_unlock_duration">ロック解除の有効期間</string>
+    <string name="folder_one_minute">1分</string>
+    <string name="folder_five_minutes">5分</string>
+    <string name="folder_fifteen_minutes">15分</string>
+    <string name="folder_until_screen_off">画面がオフになるまで</string>
+    <string name="folder_protection_description">指紋または端末のPINでロックを解除します。画面がオフになると、フォルダは再びロックされます。</string>
+    <string name="folder_state_locked">ロック中</string>
+    <string name="folder_state_unlocked">一時的にロック解除中</string>
+    <string name="folder_unlock">フォルダのロックを解除</string>
 </resources> <!-- Japanese -->

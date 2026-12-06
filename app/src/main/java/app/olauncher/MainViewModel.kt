@@ -320,7 +320,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         appModel.appPackage + "|" + appModel.user.toString()
 
     fun isAppLocked(appModel: AppModel): Boolean =
-        (appModel is AppModel.App || appModel is AppModel.PinnedShortcut) && prefs.isAppLocked(appKey(appModel))
+        (appModel is AppModel.App || appModel is AppModel.PinnedShortcut) && (prefs.isAppLocked(appKey(appModel)) || lockedFolderFor(appModel) != null)
+
+    fun lockedFolderFor(appModel: AppModel): app.olauncher.data.Folder? = prefs.folders.firstOrNull {
+        it.locked && appKey(appModel) in it.apps && !app.olauncher.helper.FolderLock.isUnlocked(it)
+    }
 
     // Toggles the locked state of an app and returns the new state (true = locked).
     fun toggleAppLock(appModel: AppModel): Boolean {

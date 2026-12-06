@@ -395,4 +395,15 @@ Zum Entfernen muss er ≤ 2 sein</string>
     <string name="move_group_app_up">App in der Gruppe nach oben verschieben</string>
     <string name="move_group_app_down">App in der Gruppe nach unten verschieben</string>
     <string name="select_app">App auswählen</string>
+    <string name="folder_lock">Ordner schützen</string>
+    <string name="folder_remove_lock">Schutz entfernen</string>
+    <string name="folder_unlock_duration">Ordner entsperrt lassen für</string>
+    <string name="folder_one_minute">1 Minute</string>
+    <string name="folder_five_minutes">5 Minuten</string>
+    <string name="folder_fifteen_minutes">15 Minuten</string>
+    <string name="folder_until_screen_off">Bis der Bildschirm ausgeschaltet wird</string>
+    <string name="folder_protection_description">Mit Fingerabdruck oder Geräte-PIN entsperren. Der Ordner wird beim Ausschalten des Bildschirms erneut gesperrt.</string>
+    <string name="folder_state_locked">Gesperrt</string>
+    <string name="folder_state_unlocked">Vorübergehend entsperrt</string>
+    <string name="folder_unlock">Ordner entsperren</string>
 </resources>

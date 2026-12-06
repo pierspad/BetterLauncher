@@ -396,4 +396,15 @@
     <string name="move_group_app_up">Переместить приложение выше в группе</string>
     <string name="move_group_app_down">Переместить приложение ниже в группе</string>
     <string name="select_app">Выберите приложение</string>
+    <string name="folder_lock">Защитить папку</string>
+    <string name="folder_remove_lock">Снять защиту</string>
+    <string name="folder_unlock_duration">Оставить папку разблокированной на</string>
+    <string name="folder_one_minute">1 минуту</string>
+    <string name="folder_five_minutes">5 минут</string>
+    <string name="folder_fifteen_minutes">15 минут</string>
+    <string name="folder_until_screen_off">До выключения экрана</string>
+    <string name="folder_protection_description">Разблокируйте отпечатком пальца или PIN-кодом устройства. Папка снова заблокируется при выключении экрана.</string>
+    <string name="folder_state_locked">Заблокирована</string>
+    <string name="folder_state_unlocked">Временно разблокирована</string>
+    <string name="folder_unlock">Разблокировать папку</string>
 </resources><!-- Russian -->

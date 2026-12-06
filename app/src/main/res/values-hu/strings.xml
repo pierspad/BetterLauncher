@@ -397,4 +397,15 @@ Az eltávolításhoz ≤ 2-nek kell lennie</string>
     <string name="move_group_app_up">Alkalmazás feljebb helyezése a csoportban</string>
     <string name="move_group_app_down">Alkalmazás lejjebb helyezése a csoportban</string>
     <string name="select_app">Válassz alkalmazást</string>
+    <string name="folder_lock">Mappa védelme</string>
+    <string name="folder_remove_lock">Védelem eltávolítása</string>
+    <string name="folder_unlock_duration">Mappa feloldva tartása</string>
+    <string name="folder_one_minute">1 percig</string>
+    <string name="folder_five_minutes">5 percig</string>
+    <string name="folder_fifteen_minutes">15 percig</string>
+    <string name="folder_until_screen_off">A képernyő kikapcsolásáig</string>
+    <string name="folder_protection_description">Feloldás ujjlenyomattal vagy a készülék PIN-kódjával. A mappa a képernyő kikapcsolásakor újra zárolódik.</string>
+    <string name="folder_state_locked">Zárolva</string>
+    <string name="folder_state_unlocked">Ideiglenesen feloldva</string>
+    <string name="folder_unlock">Mappa feloldása</string>
 </resources><!-- Hungarian -->

@@ -395,4 +395,15 @@ Kaldırmak için ≤ 2 olmalıdır</string>
     <string name="move_group_app_up">Uygulamayı grupta yukarı taşı</string>
     <string name="move_group_app_down">Uygulamayı grupta aşağı taşı</string>
     <string name="select_app">Bir uygulama seçin</string>
+    <string name="folder_lock">Klasörü koru</string>
+    <string name="folder_remove_lock">Korumayı kaldır</string>
+    <string name="folder_unlock_duration">Klasörü açık tutma süresi</string>
+    <string name="folder_one_minute">1 dakika</string>
+    <string name="folder_five_minutes">5 dakika</string>
+    <string name="folder_fifteen_minutes">15 dakika</string>
+    <string name="folder_until_screen_off">Ekran kapanana kadar</string>
+    <string name="folder_protection_description">Parmak izinizle veya cihaz PIN’iyle kilidi açın. Ekran kapandığında klasör yeniden kilitlenir.</string>
+    <string name="folder_state_locked">Kilitli</string>
+    <string name="folder_state_unlocked">Geçici olarak kilidi açık</string>
+    <string name="folder_unlock">Klasör kilidini aç</string>
 </resources><!-- Turkish -->

@@ -65,6 +65,8 @@ sealed class AppModel : Comparable<AppModel> {
     data class FolderHeader(
         val folderId: String,
         val name: String,
+        val protected: Boolean = false,
+        val unlocked: Boolean = false,
         override val user: UserHandle = android.os.Process.myUserHandle(),
     ) : AppModel() {
         override val appLabel: String = name

@@ -461,4 +461,15 @@ Hiding pinned shortcuts is not allowed</string>
     <string name="move_group_app_up">Move app up in group</string>
     <string name="move_group_app_down">Move app down in group</string>
     <string name="select_app">Select an app</string>
+    <string name="folder_lock">Protect folder</string>
+    <string name="folder_remove_lock">Remove protection</string>
+    <string name="folder_unlock_duration">Keep folder unlocked for</string>
+    <string name="folder_one_minute">1 minute</string>
+    <string name="folder_five_minutes">5 minutes</string>
+    <string name="folder_fifteen_minutes">15 minutes</string>
+    <string name="folder_until_screen_off">Until screen turns off</string>
+    <string name="folder_protection_description">Unlock with your fingerprint or device PIN. The folder locks again when the screen turns off.</string>
+    <string name="folder_state_locked">Locked</string>
+    <string name="folder_state_unlocked">Temporarily unlocked</string>
+    <string name="folder_unlock">Unlock folder</string>
 </resources>

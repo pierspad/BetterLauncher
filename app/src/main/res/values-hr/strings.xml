@@ -394,4 +394,15 @@ Za uklanjanje mora biti ≤ 2</string>
     <string name="move_group_app_up">Pomakni aplikaciju gore u grupi</string>
     <string name="move_group_app_down">Pomakni aplikaciju dolje u grupi</string>
     <string name="select_app">Odaberi aplikaciju</string>
+    <string name="folder_lock">Zaštiti mapu</string>
+    <string name="folder_remove_lock">Ukloni zaštitu</string>
+    <string name="folder_unlock_duration">Ostavi mapu otključanu</string>
+    <string name="folder_one_minute">1 minutu</string>
+    <string name="folder_five_minutes">5 minuta</string>
+    <string name="folder_fifteen_minutes">15 minuta</string>
+    <string name="folder_until_screen_off">Do isključivanja zaslona</string>
+    <string name="folder_protection_description">Otključajte otiskom prsta ili PIN-om uređaja. Mapa se ponovno zaključava kad se zaslon isključi.</string>
+    <string name="folder_state_locked">Zaključana</string>
+    <string name="folder_state_unlocked">Privremeno otključana</string>
+    <string name="folder_unlock">Otključaj mapu</string>
 </resources><!-- Croatian -->

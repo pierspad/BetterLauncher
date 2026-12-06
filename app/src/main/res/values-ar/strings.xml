@@ -393,4 +393,15 @@
     <string name="move_group_app_up">نقل التطبيق إلى أعلى المجموعة</string>
     <string name="move_group_app_down">نقل التطبيق إلى أسفل المجموعة</string>
     <string name="select_app">اختر تطبيقًا</string>
+    <string name="folder_lock">حماية المجلد</string>
+    <string name="folder_remove_lock">إزالة الحماية</string>
+    <string name="folder_unlock_duration">إبقاء المجلد مفتوحًا لمدة</string>
+    <string name="folder_one_minute">دقيقة واحدة</string>
+    <string name="folder_five_minutes">5 دقائق</string>
+    <string name="folder_fifteen_minutes">15 دقيقة</string>
+    <string name="folder_until_screen_off">حتى إطفاء الشاشة</string>
+    <string name="folder_protection_description">افتح المجلد ببصمة إصبعك أو رمز PIN للجهاز. يُقفل المجلد مجددًا عند إطفاء الشاشة.</string>
+    <string name="folder_state_locked">مقفل</string>
+    <string name="folder_state_unlocked">مفتوح مؤقتًا</string>
+    <string name="folder_unlock">فتح المجلد</string>
 </resources>
