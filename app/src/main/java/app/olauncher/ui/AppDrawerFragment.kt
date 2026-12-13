@@ -723,6 +723,11 @@ class AppDrawerFragment : Fragment() {
     }
 
     private fun initObservers() {
+        if (flag == Constants.FLAG_LAUNCH_APP) {
+            app.olauncher.helper.FolderLock.changes.observe(viewLifecycleOwner) {
+                adapter.updateGroups(prefs.folders)
+            }
+        }
         IconManager.ready.observe(viewLifecycleOwner) { ready ->
             if (ready) adapter.notifyItemRangeChanged(0, adapter.itemCount)
         }
@@ -1166,25 +1171,8 @@ class AppDrawerFragment : Fragment() {
             viewModel.checkForMessages.call()
     }
 
-    private val folderLockHandler = android.os.Handler(android.os.Looper.getMainLooper())
-    private var folderLockStates = emptyList<Pair<String, Boolean>>()
-    private val refreshFolderLocks = object : Runnable {
-        override fun run() {
-            if (_binding == null) return
-            val states = prefs.folders.filter { it.locked }.map {
-                it.id to app.olauncher.helper.FolderLock.isUnlocked(it)
-            }
-            if (states != folderLockStates) {
-                folderLockStates = states
-                adapter.updateGroups(prefs.folders)
-            }
-            folderLockHandler.postDelayed(this, 1000)
-        }
-    }
-
     override fun onStart() {
         super.onStart()
-        folderLockHandler.post(refreshFolderLocks)
         binding.search.showKeyboard(prefs.autoShowKeyboard)
     }
 
@@ -1194,7 +1182,6 @@ class AppDrawerFragment : Fragment() {
     }
 
     override fun onStop() {
-        folderLockHandler.removeCallbacks(refreshFolderLocks)
         searchOptionsPopup?.dismiss()
         searchOptionsPopup = null
         binding.search.hideKeyboard()

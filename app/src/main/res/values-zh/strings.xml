@@ -407,4 +407,7 @@
     <string name="folder_state_locked">已锁定</string>
     <string name="folder_state_unlocked">已暂时解锁</string>
     <string name="folder_unlock">解锁文件夹</string>
+    <string name="time_spent_min">%1$s分钟</string>
+    <string name="time_spent_hour">%1$s小时%2$s分钟</string>
+    <string name="time_spent_under_minute">不足1分钟</string>
 </resources><!-- Chinese -->

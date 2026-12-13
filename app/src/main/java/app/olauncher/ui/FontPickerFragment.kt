@@ -201,9 +201,10 @@ class FontPickerFragment : Fragment() {
         val hasCustomFont = tempCustomFontPath.isNotEmpty() && !isCustomFontDeleted
         if (hasCustomFont) {
             val customPreview = runCatching { Typeface.createFromFile(tempCustomFontPath) }.getOrNull() ?: Typeface.DEFAULT
-            val label = selectedFontFamily.removePrefix(FontHelper.CUSTOM_PREFIX).ifEmpty {
-                originalFontFamily.removePrefix(FontHelper.CUSTOM_PREFIX).ifEmpty { "Custom Font" }
-            }
+            val label = sequenceOf(selectedFontFamily, originalFontFamily)
+                .firstOrNull { it.startsWith(FontHelper.CUSTOM_PREFIX) }
+                ?.removePrefix(FontHelper.CUSTOM_PREFIX)?.takeIf { it.isNotBlank() }
+                ?: getString(R.string.font_custom_current)
             addRow(label, customPreview, selectedFontFamily.startsWith(FontHelper.CUSTOM_PREFIX)) {
                 selectedFontFamily = FontHelper.CUSTOM_PREFIX + label
                 updateSelectionState()

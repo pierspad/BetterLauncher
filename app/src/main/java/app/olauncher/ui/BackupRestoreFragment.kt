@@ -1,8 +1,6 @@
 package app.olauncher.ui
 
 import android.app.Activity
-import android.content.ClipData
-import android.content.ClipboardManager
 import android.content.Context
 import android.os.Bundle
 import android.text.Editable
@@ -26,6 +24,7 @@ import app.olauncher.data.Prefs
 import app.olauncher.data.PreferenceBackup
 import app.olauncher.helper.readBoundedBytes
 import app.olauncher.databinding.FragmentBackupRestoreBinding
+import app.olauncher.helper.copyToClipboard
 import app.olauncher.helper.showToast
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -119,10 +118,7 @@ class BackupRestoreFragment : Fragment() {
         // Copy button
         binding.btnCopy.setOnClickListener {
             val textToCopy = binding.etSettingsJson.text.toString()
-            val clipboard = requireContext().getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
-            val clip = ClipData.newPlainText("BetterLauncher Settings", textToCopy)
-            clipboard.setPrimaryClip(clip)
-            requireContext().showToast(getString(R.string.copied))
+            requireContext().copyToClipboard(textToCopy)
         }
 
         // Clear button

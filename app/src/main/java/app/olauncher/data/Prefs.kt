@@ -405,8 +405,20 @@ class Prefs(private val context: Context) {
 
     // ---- Folders (app groups) ----
 
+    private val folderCacheLock = Any()
+    private var folderCacheJson: String? = null
+    private var folderCache: List<Folder> = emptyList()
+
     var folders: MutableList<Folder>
-        get() = Folder.listFromJson(prefs.getString("FOLDERS", ""))
+        get() = synchronized(folderCacheLock) {
+            val json = prefs.getString("FOLDERS", "")
+            if (json != folderCacheJson) {
+                folderCache = Folder.listFromJson(json)
+                folderCacheJson = json
+            }
+            // Callers edit drafts before saving. Never expose cached mutable data.
+            folderCache.mapTo(ArrayList(folderCache.size)) { it.copy(apps = it.apps.toMutableList()) }
+        }
         set(value) = prefs.edit { putString("FOLDERS", Folder.listToJson(value)) }
 
     fun getFolder(id: String): Folder? = folders.firstOrNull { it.id == id }

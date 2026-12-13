@@ -39,8 +39,10 @@ import androidx.core.view.isVisible
 import androidx.core.view.setPadding
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
+import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
+import app.olauncher.helper.formattedTimeSpent
 import app.olauncher.helper.FontHelper
 import app.olauncher.helper.ResizableWidgetHostView
 import app.olauncher.helper.bindWidgetHostView
@@ -74,6 +76,7 @@ import app.olauncher.listener.ViewSwipeTouchListener
 
 class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener {
 
+    private lateinit var homeIcons: HomeIconLoader
     private lateinit var prefs: Prefs
     private lateinit var viewModel: MainViewModel
     private lateinit var deviceManager: DevicePolicyManager
@@ -104,6 +107,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         prefs = Prefs(requireContext())
+        homeIcons = HomeIconLoader(viewLifecycleOwner.lifecycleScope)
         androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(binding.root) { root, insets ->
             ScreenInsets.apply(root, insets)
             insets
@@ -132,27 +136,6 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
 
     }
 
-    private val folderIconHandler = android.os.Handler(android.os.Looper.getMainLooper())
-    private var folderIconStates = emptyList<Triple<Int, String, Boolean>>()
-    private val refreshFolderIcons = object : Runnable {
-        override fun run() {
-            if (_binding == null) return
-            val states = (1..prefs.homeAppsNum.coerceIn(1, 8)).mapNotNull { slot ->
-                if (!prefs.getIsFolder(slot)) return@mapNotNull null
-                val folder = prefs.getFolder(prefs.getFolderIdAt(slot)) ?: return@mapNotNull null
-                if (!folder.locked) return@mapNotNull null
-                Triple(slot, folder.id, app.olauncher.helper.FolderLock.isUnlocked(folder))
-            }
-            if (states != folderIconStates) {
-                folderIconStates = states
-                homeAppViews().forEachIndexed { index, view ->
-                    if (prefs.getIsFolder(index + 1)) bindHomeSlot(view, index + 1)
-                }
-            }
-            folderIconHandler.postDelayed(this, 1000)
-        }
-    }
-
     override fun onResume() {
         super.onResume()
         swipeFeedback?.let { binding.mainLayout.removeView(it) }
@@ -164,7 +147,6 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
             e.printStackTrace()
         }
         populateHomeScreen(false)
-        folderIconHandler.post(refreshFolderIcons)
         finalizePendingWidget()
         renderWidget()
         viewModel.isOlauncherDefault()
@@ -181,7 +163,6 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
     }
 
     override fun onPause() {
-        folderIconHandler.removeCallbacks(refreshFolderIcons)
         super.onPause()
         if (reorderMode) exitReorderMode(announce = false)
         try {
@@ -275,6 +256,11 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
     }
 
     private fun initObservers() {
+        app.olauncher.helper.FolderLock.changes.observe(viewLifecycleOwner) {
+            homeAppViews().forEachIndexed { index, view ->
+                if (prefs.getIsFolder(index + 1)) bindHomeSlot(view, index + 1)
+            }
+        }
         IconManager.ready.observe(viewLifecycleOwner) { ready ->
             if (ready) viewModel.refreshHome(false)
         }
@@ -471,6 +457,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
     // Binds a single home slot, which may be a folder, a pinned shortcut or a plain app.
     // Returns false when the slot's target no longer exists (caller clears the slot).
     private fun bindHomeSlot(textView: TextView, location: Int): Boolean {
+        homeIcons.cancel(textView)
         val showIcons = prefs.showHomeIcons
         val onlyIcons = prefs.showHomeOnlyIcons
         androidx.core.view.ViewCompat.setStateDescription(textView, null)
@@ -615,27 +602,18 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
         val remainingMs = until - System.currentTimeMillis()
         val isBanned = prefs.isAppLimited(key) && remainingMs > 0
 
-        // Helper to bind the icon to the TextView
         fun bindIcon() {
-            if (showIcons) {
-                var icon: android.graphics.drawable.Drawable? = null
-                if (isShortcut && shortcutId != null) {
-                    icon = IconManager.getShortcutIcon(requireContext(), packageName, shortcutId, userHandle)
-                }
-                if (icon == null) {
-                    icon = IconManager.getAppIcon(requireContext(), packageName, userHandle, textView.currentTextColor)
-                }
-                if (icon != null) {
-                    val iconSize = (textView.textSize * 1.2).toInt()
-                    icon.setBounds(0, 0, iconSize, iconSize)
-                    textView.setCompoundDrawables(icon, null, null, null)
-                    textView.compoundDrawablePadding = (8 * requireContext().resources.displayMetrics.density).toInt()
-                } else {
-                    textView.setCompoundDrawables(null, null, null, null)
-                }
-            } else {
+            if (!showIcons) {
                 textView.setCompoundDrawables(null, null, null, null)
+                return
             }
+            val context = requireContext().applicationContext
+            val tint = textView.currentTextColor
+            val model = if (isShortcut && shortcutId != null)
+                AppModel.PinnedShortcut(appName, null, packageName, shortcutId, user = userHandle)
+            else AppModel.App(appName, null, packageName, null, user = userHandle)
+            val cached = IconManager.cachedModelIcon(context, model, tint, prefs.useColorfulIcons)
+            homeIcons.bind(textView, cached) { IconManager.getModelIcon(context, model, tint) }
         }
 
         // Helper to bind the text/label to the TextView
@@ -646,15 +624,8 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
             } else {
                 textView.hint = textView.context.getString(R.string.app)
                 if (isBanned) {
-                    val minutes = (remainingMs / 60_000L).coerceAtLeast(1)
-                    val timeStr = if (minutes >= 60) {
-                        val hours = minutes / 60
-                        val mins = minutes % 60
-                        "${hours}h\u00A0${mins}m"
-                    } else {
-                        "${minutes}m"
-                    }
-                    textView.text = "$appName  ⏳︎\u00A0$timeStr"
+                    val timeStr = requireContext().formattedTimeSpent(remainingMs.coerceAtLeast(60_000L))
+                    textView.text = getString(R.string.home_app_cooldown, appName, timeStr)
                 } else {
                     textView.text = appName
                 }
@@ -911,7 +882,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
     private fun openScreenTimeDigitalWellbeing() {
         if (prefs.screenTimeAppPackage.isNotBlank()) {
             launchApp(
-                "Screen Time",
+                getString(R.string.screen_time),
                 prefs.screenTimeAppPackage,
                 prefs.screenTimeAppClassName,
                 prefs.screenTimeAppUser
@@ -1633,6 +1604,7 @@ class HomeFragment : Fragment(), View.OnClickListener, View.OnLongClickListener 
     }
 
     override fun onDestroyView() {
+        homeIcons.clear()
         swipeFeedback?.animate()?.cancel()
         swipeFeedback?.let { binding.mainLayout.removeView(it) }
         swipeFeedback = null

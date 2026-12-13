@@ -188,6 +188,26 @@ class TranslationsAndMetadataTest(unittest.TestCase):
                         self.assertEqual(normalize_format_specifiers(default[key]),
                                          normalize_format_specifiers(localized[key]))
 
+    def test_all_string_resource_files_have_complete_translations(self):
+        # Include future feature files as well as strings.xml: a new file must not
+        # silently fall back to English in one of the selectable languages.
+        for base in sorted((RES_DIR / "values").glob("*.xml")):
+            default, non_translatable, duplicates = parse_strings_xml(base)
+            if not default:
+                continue
+            self.assertFalse(duplicates, str(base))
+            keys = set(default) - non_translatable
+            for locale in self.localized_files:
+                localized_path = locale.with_name(base.name)
+                translated, _, duplicates = parse_strings_xml(localized_path) if localized_path.exists() else ({}, set(), [])
+                with self.subTest(locale=locale.parent.name, file=base.name):
+                    self.assertFalse(duplicates)
+                    self.assertEqual(keys, set(translated))
+                    for key in keys:
+                        self.assertTrue(translated[key].strip())
+                        self.assertEqual(normalize_format_specifiers(default[key]),
+                                         normalize_format_specifiers(translated[key]))
+
     def test_hebrew_folders_are_synchronized(self):
         he_strings, _, _ = parse_strings_xml(RES_DIR / "values-he" / "strings.xml")
         iw_strings, _, _ = parse_strings_xml(RES_DIR / "values-iw" / "strings.xml")

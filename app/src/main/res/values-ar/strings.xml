@@ -404,4 +404,7 @@
     <string name="folder_state_locked">مقفل</string>
     <string name="folder_state_unlocked">مفتوح مؤقتًا</string>
     <string name="folder_unlock">فتح المجلد</string>
+    <string name="time_spent_min">%1$s د</string>
+    <string name="time_spent_hour">%1$s س %2$s د</string>
+    <string name="time_spent_under_minute">أقل من دقيقة</string>
 </resources>

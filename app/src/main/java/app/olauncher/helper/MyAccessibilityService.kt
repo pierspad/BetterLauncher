@@ -52,16 +52,17 @@ class MyAccessibilityService : AccessibilityService() {
             disableSelf()
             return
         }
-        gestureController?.onWindowChanged(event)
         try {
             val eventType = event.eventType
             if (eventType == AccessibilityEvent.TYPE_WINDOW_STATE_CHANGED) {
+                gestureController?.onWindowChanged(event)
                 val pkgName = event.packageName?.toString()
                 if (pkgName != null) {
                     // Ignore stale window events and additional windows within the
                     // same app; neither represents a new attempt to enter it.
+                    if (foregroundPackage == pkgName) return
                     val activePackage = rootInActiveWindow?.packageName?.toString() ?: return
-                    if (activePackage != pkgName || foregroundPackage == pkgName) return
+                    if (activePackage != pkgName) return
                     foregroundPackage = pkgName
                     val now = System.currentTimeMillis()
 
@@ -108,6 +109,11 @@ class MyAccessibilityService : AccessibilityService() {
             }
 
             if (eventType == AccessibilityEvent.TYPE_VIEW_CLICKED) {
+                // The lock target lives in our home only. Avoid retrieving remote
+                // accessibility nodes for every click in every other application.
+                if (!prefs.lockModeOn) return
+                val eventPackage = event.packageName?.toString()
+                if (eventPackage != null && eventPackage != packageName) return
                 val source: AccessibilityNodeInfo = event.source ?: return
                 if (source.className != "android.widget.FrameLayout") return
 

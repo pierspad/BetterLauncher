@@ -407,4 +407,7 @@
     <string name="folder_state_locked">Заблокирована</string>
     <string name="folder_state_unlocked">Временно разблокирована</string>
     <string name="folder_unlock">Разблокировать папку</string>
+    <string name="time_spent_min">%1$s мин</string>
+    <string name="time_spent_hour">%1$s ч %2$s мин</string>
+    <string name="time_spent_under_minute">&lt;1 мин</string>
 </resources><!-- Russian -->

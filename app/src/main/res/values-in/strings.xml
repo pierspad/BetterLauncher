@@ -404,4 +404,7 @@ Untuk menghapus harus ≤ 2</string>
     <string name="folder_state_locked">Terkunci</string>
     <string name="folder_state_unlocked">Terbuka sementara</string>
     <string name="folder_unlock">Buka kunci folder</string>
+    <string name="time_spent_min">%1$s mnt</string>
+    <string name="time_spent_hour">%1$s j %2$s mnt</string>
+    <string name="time_spent_under_minute">&lt;1 mnt</string>
 </resources><!-- Indonesian -->

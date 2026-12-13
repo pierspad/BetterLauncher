@@ -406,4 +406,7 @@ Para eliminarlo debe ser ≤ 2</string>
     <string name="folder_state_locked">Bloqueada</string>
     <string name="folder_state_unlocked">Desbloqueada temporalmente</string>
     <string name="folder_unlock">Desbloquear carpeta</string>
+    <string name="time_spent_min">%1$s min</string>
+    <string name="time_spent_hour">%1$s h %2$s min</string>
+    <string name="time_spent_under_minute">&lt;1 min</string>
 </resources><!-- Spanish -->

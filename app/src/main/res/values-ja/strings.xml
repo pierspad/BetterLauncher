@@ -405,4 +405,7 @@
     <string name="folder_state_locked">ロック中</string>
     <string name="folder_state_unlocked">一時的にロック解除中</string>
     <string name="folder_unlock">フォルダのロックを解除</string>
+    <string name="time_spent_min">%1$s分</string>
+    <string name="time_spent_hour">%1$s時間%2$s分</string>
+    <string name="time_spent_under_minute">1分未満</string>
 </resources> <!-- Japanese -->

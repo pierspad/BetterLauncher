@@ -26,6 +26,8 @@ import androidx.biometric.BiometricPrompt
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavController
 import androidx.navigation.findNavController
 import app.olauncher.data.AppModel
@@ -312,15 +314,18 @@ class MainActivity : AppCompatActivity() {
         dialog.show()
 
         cooldownJob = lifecycleScope.launch {
-            while (true) {
-                val remaining = block.untilMillis - System.currentTimeMillis()
-                if (remaining <= 0) {
-                    binding.cooldownTimer.text = getString(R.string.cooldown_timer_zero)
-                    binding.cooldownMessage.text = getString(R.string.app_limit_cooldown_over)
-                    break
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) {
+                    val remaining = block.untilMillis - System.currentTimeMillis()
+                    if (remaining <= 0) {
+                        binding.cooldownTimer.text = getString(R.string.cooldown_timer_zero)
+                        binding.cooldownMessage.text = getString(R.string.app_limit_cooldown_over)
+                        break
+                    }
+                    binding.cooldownTimer.text = formatCountdown(remaining)
+                    // Wake only when the rounded-up second on screen changes.
+                    delay((remaining - 1) % 1000 + 1)
                 }
-                binding.cooldownTimer.text = formatCountdown(remaining)
-                delay(500)
             }
         }
     }

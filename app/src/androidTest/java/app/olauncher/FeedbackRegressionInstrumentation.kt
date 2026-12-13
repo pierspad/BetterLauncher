@@ -86,6 +86,7 @@ class FeedbackRegressionInstrumentation : Instrumentation() {
                 checkCase("drawer action layout") { onMain { runDrawerActionLayoutRegression(isolated) } }
                 checkCase("device/widget") { onMain { runDeviceRuntimeRegression(isolated) } }
                 runSearchRuntimeRegression(this, isolated) { name, block -> checkCase(name, block) }
+                checkCase("idle folder scheduling, folder snapshots and asynchronous home icons") { runIdleWorkRegression(this, isolated) }
                 checkCase("package callbacks") { runLauncherRefreshRegression() }
                 checkCase("loading") { runLoadingRuntimeRegression(this, isolated) }
                 checkCase("lawnicon index") { runLawniconIndexRegression() }

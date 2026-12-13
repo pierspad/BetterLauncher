@@ -408,4 +408,7 @@ Az eltávolításhoz ≤ 2-nek kell lennie</string>
     <string name="folder_state_locked">Zárolva</string>
     <string name="folder_state_unlocked">Ideiglenesen feloldva</string>
     <string name="folder_unlock">Mappa feloldása</string>
+    <string name="time_spent_min">%1$s p</string>
+    <string name="time_spent_hour">%1$s ó %2$s p</string>
+    <string name="time_spent_under_minute">&lt;1 p</string>
 </resources><!-- Hungarian -->

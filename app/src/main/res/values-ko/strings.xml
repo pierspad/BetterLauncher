@@ -390,4 +390,7 @@
     <string name="folder_state_locked">잠김</string>
     <string name="folder_state_unlocked">일시적으로 잠금 해제됨</string>
     <string name="folder_unlock">폴더 잠금 해제</string>
+    <string name="time_spent_min">%1$s분</string>
+    <string name="time_spent_hour">%1$s시간 %2$s분</string>
+    <string name="time_spent_under_minute">1분 미만</string>
 </resources>

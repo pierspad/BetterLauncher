@@ -618,7 +618,7 @@ fun Context.copyToClipboard(text: String) {
     val clipboardManager = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
     val clipData = ClipData.newPlainText(getString(R.string.app_name), text)
     clipboardManager.setPrimaryClip(clipData)
-    showToast("")
+    if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) showToast(getString(R.string.copied))
 }
 
 fun Context.openUrl(url: String) {

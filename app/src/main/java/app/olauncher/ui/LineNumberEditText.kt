@@ -14,7 +14,13 @@ class LineNumberEditText @JvmOverloads constructor(
     private val rect = Rect()
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
 
+    private var lineIndexReady = false
+    private val physicalLineStarts = ArrayList<Int>()
+    private val lineNumbers = ArrayList<String>()
+
     init {
+        lineIndexReady = true
+        indexLines(text)
         // Enable text wrapping and disable horizontal scrolling natively
         setHorizontallyScrolling(false)
         
@@ -24,9 +30,27 @@ class LineNumberEditText @JvmOverloads constructor(
         setPadding(paddingLeft, paddingTop, paddingRight, paddingBottom)
     }
 
+    override fun onTextChanged(text: CharSequence?, start: Int, lengthBefore: Int, lengthAfter: Int) {
+        super.onTextChanged(text, start, lengthBefore, lengthAfter)
+        // TextView can call this from its constructor, before our fields exist.
+        if (lineIndexReady) indexLines(text)
+    }
+
+    private fun indexLines(text: CharSequence?) {
+        physicalLineStarts.clear()
+        lineNumbers.clear()
+        physicalLineStarts.add(0)
+        lineNumbers.add("1")
+        text?.forEachIndexed { index, char ->
+            if (char == '\n') {
+                physicalLineStarts.add(index + 1)
+                lineNumbers.add(physicalLineStarts.size.toString())
+            }
+        }
+    }
+
     override fun onDraw(canvas: Canvas) {
         val layout = layout ?: return
-        val text = text?.toString() ?: ""
         val r = rect
         val p = paint
         
@@ -44,27 +68,21 @@ class LineNumberEditText @JvmOverloads constructor(
         p.color = currentTextColor
         p.alpha = 110 // Subtle line number coloring
         
-        // Find start offsets of each physical line
-        val physicalLineStarts = ArrayList<Int>()
-        physicalLineStarts.add(0)
-        var index = 0
-        while (true) {
-            index = text.indexOf('\n', index)
-            if (index == -1) break
-            physicalLineStarts.add(index + 1)
-            index++
-        }
-        
-        // Draw line numbers at the layout line index where each physical line starts
-        for (i in 0 until physicalLineStarts.size) {
+        // Index only when text changes; draw only line numbers inside the viewport.
+        // Scrolling a large backup must not copy and scan its entire JSON each frame.
+        val firstVisualLine = layout.getLineForVertical((scrollY - totalPaddingTop).coerceAtLeast(0))
+        val lastVisualLine = layout.getLineForVertical((scrollY + height - totalPaddingTop).coerceAtLeast(0))
+        val firstOffset = layout.getLineStart(firstVisualLine)
+        val lastOffset = layout.getLineEnd(lastVisualLine)
+        val found = physicalLineStarts.binarySearch(firstOffset)
+        val firstPhysicalLine = if (found >= 0) found else -found - 1
+        for (i in firstPhysicalLine until physicalLineStarts.size) {
             val startOffset = physicalLineStarts[i]
+            if (startOffset > lastOffset) break
             val layoutLine = layout.getLineForOffset(startOffset)
-            
-            // Safety check
-            if (layoutLine < 0 || layoutLine >= layout.lineCount) continue
-            
+
             val baseline = getLineBounds(layoutLine, r)
-            val lineNum = (i + 1).toString()
+            val lineNum = lineNumbers[i]
             val textWidth = p.measureText(lineNum)
             // Align numbers to the right, just left of the separator
             val drawX = separatorX - 6 * density - textWidth

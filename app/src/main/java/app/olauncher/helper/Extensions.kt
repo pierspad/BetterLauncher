@@ -166,20 +166,21 @@ fun Context.formattedTimeSpent(timeSpent: Long): String {
     val minutes = seconds / 60
     val hours = minutes / 60
     val remainingMinutes = minutes % 60
+    val numbers = java.text.NumberFormat.getIntegerInstance(resources.configuration.locales[0])
     return when {
-        timeSpent == 0L -> "0m"
+        timeSpent == 0L -> getString(R.string.time_spent_min, numbers.format(0))
 
         hours > 0 -> getString(
             R.string.time_spent_hour,
-            hours.toString(),
-            remainingMinutes.toString()
+            numbers.format(hours),
+            numbers.format(remainingMinutes)
         )
 
         minutes > 0 -> {
-            getString(R.string.time_spent_min, minutes.toString())
+            getString(R.string.time_spent_min, numbers.format(minutes))
         }
 
-        else -> "<1m"
+        else -> getString(R.string.time_spent_under_minute)
     }
 }
 
