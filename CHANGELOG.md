@@ -1,3 +1,9 @@
+## [1.13.1](https://github.com/pierspad/BetterLauncher/compare/v1.13.0...v1.13.1) (2026-12-13)
+
+### Bug Fixes
+
+* **search:** avoid auto-opening ambiguous app prefixes ([a308e9b](https://github.com/pierspad/BetterLauncher/commit/a308e9bfcb90b2ac78be6a1bb3eb960741584b4f))
+
 ## [1.13.0](https://github.com/pierspad/BetterLauncher/compare/v1.12.0...v1.13.0) (2026-12-06)
 
 ### Features
