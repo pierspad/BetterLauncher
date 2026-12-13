@@ -164,6 +164,8 @@ class AppDrawerAdapter(
     private var latestResults: List<AppModel> = emptyList()
     private var preparedLabels: Map<String, FuzzySearch.PreparedLabel> = emptyMap()
 
+    private class SearchResult(val item: AppModel, val score: Int, val usage: Int, val sortKey: String)
+
     val hasSearchResults: Boolean get() = latestResults.any { isActionable(it) }
 
     private fun isActionable(item: AppModel) = when (item) {
@@ -353,6 +355,7 @@ class AppDrawerAdapter(
         isBangSearch = q.startsWith("!")
         autoLaunch = allowAutoLaunch && !q.startsWith(" ")
 
+        var exactLaunchCandidate: AppModel.App? = null
         val result: MutableList<AppModel> = if (q.isBlank()) {
             ArrayList<AppModel>(folderSections.size + appsList.size).apply {
                 if (folderSections.isNotEmpty()) {
@@ -368,26 +371,42 @@ class AppDrawerAdapter(
         } else {
             // Rank matching names by quality, usage, then name.
             val mode = SearchMode.fromValue(searchModeProvider())
-            val scored = ArrayList<Pair<AppModel, Int>>(appsList.size + searchOnly.size)
+            val scored = ArrayList<SearchResult>(appsList.size + searchOnly.size)
             for (item in appsList) {
                 if (item is AppModel.PrivateSpaceHeader || item is AppModel.FolderHeader) continue
                 val s = FuzzySearch.score(preparedLabels.getValue(item.appLabel), preparedQuery, mode)
-                if (s >= 0) scored.add(item to s)
+                if (s >= 0) scored.add(SearchResult(item, s, usageProvider(item), preparedLabels.getValue(item.appLabel).sortKey))
             }
             for (item in searchOnly) {
                 val s = FuzzySearch.scoreStrict(preparedLabels.getValue(item.appLabel), preparedQuery, mode)
-                if (s >= 0) scored.add(item to s)
+                if (s >= 0) scored.add(SearchResult(item, s, usageProvider(item), preparedLabels.getValue(item.appLabel).sortKey))
             }
 
-            val usageCounts = scored.associate { it.first to usageProvider(it.first) }
-            scored.asSequence()
-                .sortedWith(
-                    compareByDescending<Pair<AppModel, Int>> { it.second }
-                        .thenByDescending { usageCounts.getValue(it.first) }
-                        .thenBy { preparedLabels.getValue(it.first.appLabel).sortKey }
-                )
-                .map { it.first }
-                .toMutableList()
+            // Reuse scores from filtering: an exact name must not interrupt typing
+            // another app's name or word prefix (Fit / Fitdays / Sparky Fitness).
+            if (q.trim().length >= 3) {
+                var prefixMatches = 0
+                for (match in scored) {
+                    val item = match.item
+                    val score = match.score
+                    if (item is AppModel.App && score >= 900) {
+                        prefixMatches++
+                        if (score == 1100) exactLaunchCandidate = item
+                        if (prefixMatches > 1) {
+                            exactLaunchCandidate = null
+                            break
+                        }
+                    }
+                }
+            }
+            // Cache ranking keys once and sort the owned list in place. Avoid a
+            // per-query usage map and repeated model hashing inside the comparator.
+            scored.sortWith(
+                compareByDescending<SearchResult> { it.score }
+                    .thenByDescending { it.usage }
+                    .thenBy { it.sortKey }
+            )
+            scored.mapTo(ArrayList(scored.size)) { it.item }
         }
 
         latestResults = result.toList()
@@ -395,7 +414,7 @@ class AppDrawerAdapter(
             if (filterGeneration != generation) return@submitList
             // Models may be identical across queries; their highlighted presentation is not.
             if (itemCount > 0) notifyItemRangeChanged(0, itemCount, "query")
-            autoLaunch(preparedQuery)
+            autoLaunch(preparedQuery, exactLaunchCandidate)
             if (!firstNonEmptyCommitDone && result.isNotEmpty()) {
                 firstNonEmptyCommitDone = true
                 onFirstNonEmptyCommit?.invoke()
@@ -404,13 +423,9 @@ class AppDrawerAdapter(
         }
     }
 
-    private fun autoLaunch(query: FuzzySearch.PreparedQuery) {
+    private fun autoLaunch(query: FuzzySearch.PreparedQuery, exactMatch: AppModel.App?) {
         try {
-            val exact = currentList.filterIsInstance<AppModel.App>().filter {
-                FuzzySearch.score(preparedLabels.getValue(it.appLabel), query) == 1100
-            }
-            val exactMatch = lastQuery.trim().length >= 3 && exact.size == 1
-            if ((itemCount == 1 || exactMatch)
+            if ((itemCount == 1 || exactMatch != null)
                 && autoLaunch
                 && isBangSearch.not()
                 && flag == Constants.FLAG_LAUNCH_APP
@@ -419,7 +434,7 @@ class AppDrawerAdapter(
                 && currentList[0] is AppModel.App
                 && launchedQueryGeneration != queryGeneration
             ) {
-                val app = if (exactMatch) exact.single() else currentList[0]
+                val app = exactMatch ?: currentList[0]
                 val label = preparedLabels.getValue(app.appLabel)
                 if (FuzzySearch.score(label, query) < 0) return
                 launchedQueryGeneration = queryGeneration

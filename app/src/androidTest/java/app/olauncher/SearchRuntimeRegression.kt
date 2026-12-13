@@ -64,6 +64,63 @@ fun runSearchRuntimeRegression(
         awaitList(drawer, listOf(boo, otherBoo, notebook))
         onMain { check(clicked.isEmpty()) { "Ambiguous exact labels launched: $clicked" } }
     }
+    test("Exact Fit waits for app and word prefixes in both search modes") {
+        val fit = camera.copy(appLabel = "Fit", appPackage = "app.fit")
+        val fitdays = camera.copy(appLabel = "Fitdays", appPackage = "app.fitdays")
+        val sparky = camera.copy(appLabel = "Sparky Fitness", appPackage = "app.sparky")
+        for (mode in listOf(0, 2)) {
+            for (alternative in listOf(fitdays, sparky, sparky.copy(appLabel = "Sparky-Fítness"))) {
+                val clicked = mutableListOf<AppModel>()
+                lateinit var drawer: AppDrawerAdapter
+                onMain {
+                    drawer = AppDrawerAdapter(
+                        Constants.FLAG_LAUNCH_APP, Gravity.START,
+                        appClickListener = { clicked.add(it) }, appInfoListener = {}, appDeleteListener = {},
+                        appHideListener = { _, _ -> }, appRenameListener = { _, _ -> },
+                        searchModeProvider = { mode },
+                    )
+                    drawer.setAppList(mutableListOf(fit, alternative))
+                    drawer.applyFilter("fit")
+                }
+                awaitList(drawer, listOf(fit, alternative))
+                onMain { check(clicked.isEmpty()) { "Fit interrupted a prefix: $alternative / $mode" } }
+                if (alternative == fitdays) {
+                    onMain { drawer.applyFilter("fitd") }
+                    awaitList(drawer, listOf(fitdays))
+                    onMain { check(clicked == listOf(fitdays)) { "Fitdays did not launch: $clicked" } }
+                } else {
+                    onMain { drawer.launchFirstInList() }
+                    onMain { check(clicked == listOf(fit)) { "Manual Fit launch failed: $clicked" } }
+                }
+            }
+        }
+    }
+    test("Search ranks by quality then usage then label and reads usage once per match") {
+        val exact = camera.copy(appLabel = "Fit", appPackage = "rank.exact")
+        val days = camera.copy(appLabel = "Fitdays", appPackage = "rank.days")
+        val bit = camera.copy(appLabel = "Fitbit", appPackage = "rank.bit")
+        val frequentlyUsed = camera.copy(appLabel = "Fitter", appPackage = "rank.frequent")
+        val word = camera.copy(appLabel = "Sparky Fitness", appPackage = "rank.word")
+        val calls = mutableListOf<AppModel>()
+        lateinit var drawer: AppDrawerAdapter
+        onMain {
+            drawer = AppDrawerAdapter(
+                Constants.FLAG_LAUNCH_APP, Gravity.START,
+                appClickListener = { error("Ranking test must not launch") }, appInfoListener = {}, appDeleteListener = {},
+                appHideListener = { _, _ -> }, appRenameListener = { _, _ -> },
+                usageProvider = { calls.add(it); if (it == frequentlyUsed || it == word) 100 else 0 },
+            )
+            drawer.allowAutoLaunch = false
+            drawer.setAppList(mutableListOf(camera, word, days, exact, bit, frequentlyUsed))
+            drawer.applyFilter("fit")
+        }
+        awaitList(drawer, listOf(exact, frequentlyUsed, bit, days, word))
+        onMain {
+            check(calls.size == 5 && calls.toSet() == setOf(exact, days, bit, frequentlyUsed, word)) {
+                "Usage should be fetched once per matching item: $calls"
+            }
+        }
+    }
     test("Locked folder serialization preserves policy and defaults old folders safely") {
         val folder = app.olauncher.data.Folder("private", "Private", mutableListOf("app.boo|user"), true, 0)
         val restored = app.olauncher.data.Folder.listFromJson(app.olauncher.data.Folder.listToJson(listOf(folder))).single()
