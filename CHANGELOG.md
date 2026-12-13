@@ -1,3 +1,9 @@
+## [1.13.2](https://github.com/pierspad/BetterLauncher/compare/v1.13.1...v1.13.2) (2026-12-13)
+
+### Bug Fixes
+
+* reduce launcher idle work and localize remaining UI text ([572bc1b](https://github.com/pierspad/BetterLauncher/commit/572bc1be88a65a3c6b773e6e388dc3ac57037948))
+
 ## [1.13.1](https://github.com/pierspad/BetterLauncher/compare/v1.13.0...v1.13.1) (2026-12-13)
 
 ### Bug Fixes
