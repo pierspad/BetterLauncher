@@ -1,3 +1,14 @@
+## [1.14.0](https://github.com/pierspad/BetterLauncher/compare/v1.13.2...v1.14.0) (2026-12-14)
+
+### Features
+
+* **groups:** hide locked group apps from drawer and search with toggle ([7cdf83a](https://github.com/pierspad/BetterLauncher/commit/7cdf83a8b89ae1dda4292d11d674bfb0a1dd6558))
+
+### Performance Improvements
+
+* cache fonts, icons, search labels and skip redundant reloads ([5cdd117](https://github.com/pierspad/BetterLauncher/commit/5cdd117e2bfb57eea1393271813dfa0c4e15a4a4))
+* **drawer:** remove open stutter and lazy-inflate row actions ([4cc59ea](https://github.com/pierspad/BetterLauncher/commit/4cc59ea10def56407e10822bb4350ed5eaae8c5a))
+
 ## [1.13.2](https://github.com/pierspad/BetterLauncher/compare/v1.13.1...v1.13.2) (2026-12-13)
 
 ### Bug Fixes
