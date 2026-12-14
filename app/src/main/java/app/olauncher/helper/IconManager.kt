@@ -14,6 +14,8 @@ import android.util.Xml
 import android.util.LruCache
 import androidx.lifecycle.MutableLiveData
 import androidx.core.content.ContextCompat
+import androidx.core.graphics.createBitmap
+import androidx.core.graphics.drawable.toDrawable
 import app.olauncher.R
 import app.olauncher.data.AppModel
 import app.olauncher.data.Prefs
@@ -113,6 +115,22 @@ object IconManager {
         context.getSharedPreferences("com.pierspad.betterlauncher", Context.MODE_PRIVATE)
             .getBoolean("USE_COLORFUL_ICONS", false)
 
+    private const val DEFAULT_LAWNICON_SIZE = 192f
+
+    internal fun renderLawniconBitmap(svg: SVG, sizePx: Int): Bitmap {
+        val size = sizePx.coerceAtLeast(1)
+        if (svg.documentViewBox == null) {
+            val docWidth = svg.documentWidth.takeIf { it > 0f } ?: DEFAULT_LAWNICON_SIZE
+            val docHeight = svg.documentHeight.takeIf { it > 0f } ?: DEFAULT_LAWNICON_SIZE
+            svg.setDocumentViewBox(0f, 0f, docWidth, docHeight)
+        }
+        svg.setDocumentWidth(size.toFloat())
+        svg.setDocumentHeight(size.toFloat())
+        val bitmap = createBitmap(size, size)
+        svg.renderToCanvas(Canvas(bitmap))
+        return bitmap
+    }
+
     private fun getLawnicon(context: Context, packageName: String, activityClassName: String? = null): Drawable? {
         val index = appFilterIndex ?: return null
         if (index.drawableFor(packageName, null) == null) return null
@@ -126,10 +144,7 @@ object IconManager {
                 context.assets.open(svgAssetPath).use { inputStream ->
                     val svg = SVG.getFromInputStream(inputStream)
                     val size = (48 * context.resources.displayMetrics.density).toInt()
-                    val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
-                    val canvas = Canvas(bitmap)
-                    svg.renderToCanvas(canvas)
-                    return BitmapDrawable(context.resources, bitmap)
+                    return renderLawniconBitmap(svg, size).toDrawable(context.resources)
                 }
             } catch (e: Exception) {
                 // SVG not found or fails to load/parse

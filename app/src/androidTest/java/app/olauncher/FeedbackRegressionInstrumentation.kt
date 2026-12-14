@@ -90,6 +90,7 @@ class FeedbackRegressionInstrumentation : Instrumentation() {
                 checkCase("package callbacks") { runLauncherRefreshRegression() }
                 checkCase("loading") { runLoadingRuntimeRegression(this, isolated) }
                 checkCase("lawnicon index") { runLawniconIndexRegression() }
+                checkCase("lawnicon svg scaling") { runLawniconRenderingRegression(isolated) }
                 check(failures.isEmpty()) { failures.joinToString("\n") }
             }
             prefs.textSizeScale = 1.5f
