@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/appHideLayout"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginVertical="1dp"
+    android:background="?attr/primaryShadeDarkColor"
+    android:clickable="true"
+    android:focusable="true"
+    android:orientation="vertical"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/appDelete"
+            style="@style/DrawerAppAction"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/delete"
+            app:drawableTopCompat="@drawable/ic_delete"
+            app:drawableTint="?attr/primaryColor" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/appRename"
+            style="@style/DrawerAppAction"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/rename"
+            app:drawableTopCompat="@drawable/ic_rename"
+            app:drawableTint="?attr/primaryColor" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/appAddToHome"
+            style="@style/DrawerAppAction"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/add_to_home"
+            app:drawableTopCompat="@drawable/ic_sc_grid"
+            app:drawableTint="?attr/primaryColor" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/appFolder"
+            style="@style/DrawerAppAction"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/group"
+            app:drawableTopCompat="@drawable/ic_sc_folder"
+            app:drawableTint="?attr/primaryColor" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/appHide"
+            style="@style/DrawerAppAction"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/hide"
+            app:drawableTopCompat="@drawable/ic_hide"
+            app:drawableTint="?attr/primaryColor" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/appInfo"
+            style="@style/DrawerAppAction"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/info"
+            app:drawableTopCompat="@drawable/ic_info"
+            app:drawableTint="?attr/primaryColor" />
+
+        <androidx.appcompat.widget.AppCompatTextView
+            android:id="@+id/appMenuClose"
+            style="@style/DrawerAppAction"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/close"
+            app:drawableTopCompat="@drawable/ic_close"
+            app:drawableTint="?attr/primaryColor" />
+
+    </LinearLayout>
+
+</LinearLayout>

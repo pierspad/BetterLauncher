@@ -34,7 +34,9 @@ import app.olauncher.R
 import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.Folder
+import app.olauncher.databinding.AdapterAppDrawerActionsBinding
 import app.olauncher.databinding.AdapterAppDrawerBinding
+import app.olauncher.databinding.AdapterAppDrawerRenameBinding
 import app.olauncher.databinding.AdapterFolderHeaderBinding
 import app.olauncher.databinding.AdapterGroupsSectionBinding
 import app.olauncher.databinding.AdapterPrivateSpaceHeaderBinding
@@ -146,14 +148,6 @@ class AppDrawerAdapter(
     private var isBangSearch = false
     var allowAutoLaunch = true
 
-    // Invoked once, after the first non-empty list is actually committed. The host uses it
-    // to play the drawer entrance animation against real rows. Driving the animation from
-    // here — instead of a persistent RecyclerView.layoutAnimation that evaluates while
-    // submitList() is still diffing on a background thread — avoids the race that could
-    // leave rows stuck at the animation's start alpha (0), i.e. an all-black drawer.
-    var onFirstNonEmptyCommit: (() -> Unit)? = null
-    private var firstNonEmptyCommitDone = false
-
     // The query is re-applied synchronously every time the underlying data changes,
     // so a query typed before the app list finished loading can never get stuck on an
     // empty result. See [applyFilter].
@@ -186,6 +180,12 @@ class AppDrawerAdapter(
     // currentList: what is currently on screen (sections + apps, or filtered apps).
     private var appsList: List<AppModel> = emptyList()
     private var folderSections: List<AppModel> = emptyList()
+    private var visibleFolderIdsList: List<String> = emptyList()
+    private var visibleFolderIdsSet: Set<String> = emptySet()
+    private var groupedMemberKeys: Map<String, List<String>> = emptyMap()
+    private var adapterPrefs: Prefs? = null
+
+    private fun memberKey(item: AppModel): String = item.appPackage + "|" + item.user.toString()
     private var drawerFolders: List<Folder> = emptyList()
     private var reorderingGroups = false
 
@@ -200,9 +200,10 @@ class AppDrawerAdapter(
     private var searchOnly: List<AppModel> = emptyList()
 
     fun setSearchSources(items: List<AppModel>) {
+        if (searchOnly == items) return
         searchOnly = items.toList()
         refreshSearchIndex()
-        applyFilter(lastQuery)
+        if (lastQuery.isNotBlank()) applyFilter(lastQuery)
     }
 
     fun groupTreeDecoration(context: Context): RecyclerView.ItemDecoration = object : RecyclerView.ItemDecoration() {
@@ -260,6 +261,7 @@ class AppDrawerAdapter(
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): RecyclerView.ViewHolder {
         val inflater = LayoutInflater.from(parent.context)
+        if (adapterPrefs == null) adapterPrefs = Prefs(parent.context.applicationContext)
         return when (viewType) {
             VIEW_TYPE_PRIVATE_HEADER ->
                 PrivateSpaceHeaderViewHolder(AdapterPrivateSpaceHeaderBinding.inflate(inflater, parent, false))
@@ -288,13 +290,12 @@ class AppDrawerAdapter(
                 )
 
                 is FolderHeaderViewHolder -> if (appModel is AppModel.FolderHeader) {
-                    val folderIds = visibleFolderIds().toList()
-                    val index = folderIds.indexOf(appModel.folderId)
+                    val index = visibleFolderIdsList.indexOf(appModel.folderId)
                     holder.bind(
                         appModel, appLabelGravity, folderManageListener, folderEditListener,
-                        startDrag = if (folderIds.size > 1) startFolderDrag else null,
+                        startDrag = if (visibleFolderIdsList.size > 1) startFolderDrag else null,
                         moveUp = if (index > 0) ({ folderMoveListener(appModel.folderId, true) }) else null,
-                        moveDown = if (index in 0 until folderIds.lastIndex) {
+                        moveDown = if (index in 0 until visibleFolderIdsList.lastIndex) {
                             { folderMoveListener(appModel.folderId, false) }
                         } else null,
                     )
@@ -305,13 +306,10 @@ class AppDrawerAdapter(
 
                 is ViewHolder -> {
                     val app = appModel as? AppModel.App
-                    val reorderable = groupedAppOrderEnabled() && app?.drawerGroupId != null
-                    val groupMembers = if (reorderable) currentList.filterIsInstance<AppModel.App>()
-                        .filter { it.drawerGroupId == app?.drawerGroupId }
-                        .map { "${it.appPackage}|${it.user}" }
-                    else emptyList()
-                    val key = app?.let { "${it.appPackage}|${it.user}" }
                     val folderId = app?.drawerGroupId
+                    val reorderable = groupedAppOrderEnabled() && folderId != null
+                    val groupMembers = if (reorderable) groupedMemberKeys[folderId].orEmpty() else emptyList()
+                    val key = app?.let { "${it.appPackage}|${it.user}" }
                     holder.bind(
                         flag,
                         appLabelGravity,
@@ -335,6 +333,7 @@ class AppDrawerAdapter(
                         moveGroupedAppDown = if (key != null && folderId != null && groupMembers.indexOf(key) in 0 until groupMembers.lastIndex) {
                             { groupedAppMoveListener(folderId, key, false) }
                         } else null,
+                        prefs = adapterPrefs!!,
                     )
                 }
             }
@@ -346,9 +345,10 @@ class AppDrawerAdapter(
     /**
      * Filters the app list based on [query] and submits the filtered results.
      */
-    fun applyFilter(query: CharSequence, onCommitted: (() -> Unit)? = null) {
+    fun applyFilter(query: CharSequence, refreshRows: Boolean = false, onCommitted: (() -> Unit)? = null) {
         val q = query.toString()
-        if (q != lastQuery) queryGeneration++
+        val queryChanged = q != lastQuery
+        if (queryChanged) queryGeneration++
         lastQuery = q
         val generation = ++filterGeneration
         val preparedQuery = FuzzySearch.prepareQuery(q)
@@ -413,12 +413,8 @@ class AppDrawerAdapter(
         submitList(latestResults) {
             if (filterGeneration != generation) return@submitList
             // Models may be identical across queries; their highlighted presentation is not.
-            if (itemCount > 0) notifyItemRangeChanged(0, itemCount, "query")
+            if ((queryChanged || refreshRows) && itemCount > 0) notifyItemRangeChanged(0, itemCount, "query")
             autoLaunch(preparedQuery, exactLaunchCandidate)
-            if (!firstNonEmptyCommitDone && result.isNotEmpty()) {
-                firstNonEmptyCommitDone = true
-                onFirstNonEmptyCommit?.invoke()
-            }
             onCommitted?.invoke()
         }
     }
@@ -463,7 +459,9 @@ class AppDrawerAdapter(
 
     // Sets app list and folders for the main launcher drawer
     fun setAppList(appsList: MutableList<AppModel>, folders: List<Folder>) {
-        this.appsList = appsList.toList() + paddingApp()
+        val snapshot = appsList.toList() + paddingApp()
+        if (this.appsList == snapshot && drawerFolders == folders) return
+        this.appsList = snapshot
         refreshSearchIndex()
         updateGroups(folders)
     }
@@ -471,7 +469,18 @@ class AppDrawerAdapter(
     fun updateGroups(folders: List<Folder>, onCommitted: (() -> Unit)? = null) {
         drawerFolders = folders
         folderSections = buildFolderSections(folders, appsList)
-        applyFilter(lastQuery, onCommitted)
+        visibleFolderIdsSet = folderSections.filterIsInstance<AppModel.FolderHeader>()
+            .mapTo(linkedSetOf()) { it.folderId }
+        visibleFolderIdsList = visibleFolderIdsSet.toList()
+        val membersMap = HashMap<String, MutableList<String>>()
+        for (item in folderSections) {
+            if (item is AppModel.App) {
+                val id = item.drawerGroupId ?: continue
+                membersMap.getOrPut(id) { ArrayList() }.add(memberKey(item))
+            }
+        }
+        groupedMemberKeys = membersMap
+        applyFilter(lastQuery, refreshRows = currentList.isNotEmpty(), onCommitted = onCommitted)
     }
 
     fun removeApp(app: AppModel) {
@@ -480,8 +489,7 @@ class AppDrawerAdapter(
         updateGroups(drawerFolders)
     }
 
-    fun visibleFolderIds(): Set<String> = folderSections.filterIsInstance<AppModel.FolderHeader>()
-        .mapTo(linkedSetOf()) { it.folderId }
+    fun visibleFolderIds(): Set<String> = visibleFolderIdsSet
 
     // Groups apps under their respective folder headers
     private fun buildFolderSections(folders: List<Folder>, apps: List<AppModel>): List<AppModel> {
@@ -611,9 +619,18 @@ class AppDrawerAdapter(
     inner class ViewHolder(private val binding: AdapterAppDrawerBinding) :
         RecyclerView.ViewHolder(binding.root) {
         private var renameWatcher: TextWatcher? = null
-        private val prefs = Prefs(binding.root.context)
         private val moveActions = mutableListOf<Int>()
         private val rowBackground = binding.root.background
+        private val indentPx = (24 * binding.root.resources.displayMetrics.density).toInt()
+        private var actionsBinding: AdapterAppDrawerActionsBinding? = null
+        private var renameBinding: AdapterAppDrawerRenameBinding? = null
+        private var currentAppModel: AppModel? = null
+        private var currentPrefs: Prefs? = null
+        private var currentAppDeleteListener: ((AppModel) -> Unit)? = null
+        private var currentAppInfoListener: ((AppModel) -> Unit)? = null
+        private var currentAppHideListener: ((AppModel, Int) -> Unit)? = null
+        private var currentAppRenameListener: ((AppModel, String) -> Unit)? = null
+        private var currentAppFolderListener: ((AppModel) -> Unit)? = null
 
         fun setDragging(dragging: Boolean) {
             if (dragging) binding.root.setBackgroundResource(R.drawable.rounded_dialog_surface)
@@ -623,16 +640,130 @@ class AppDrawerAdapter(
         private var iconJob: Job? = null
         private val iconPlaceholder = Color.TRANSPARENT.toDrawable()
 
-        init {
-            with(binding) {
-                // Use identical icon bounds: source vectors mix 22dp and 24dp sizes.
-                val actionIconSize = (24 * root.resources.displayMetrics.density).toInt()
-                listOf(appDelete, appRename, appAddToHome, appFolder, appHide, appInfo, appMenuClose).forEach { action ->
-                    val top = action.compoundDrawablesRelative[1]
-                    top?.setBounds(0, 0, actionIconSize, actionIconSize)
-                    action.setCompoundDrawablesRelative(null, top, null, null)
+        private fun ensureActionsBinding(): AdapterAppDrawerActionsBinding {
+            actionsBinding?.let { return it }
+            val inflated = AdapterAppDrawerActionsBinding.bind(binding.appHideStub.inflate())
+            // Use identical icon bounds: source vectors mix 22dp and 24dp sizes.
+            val actionIconSize = (24 * binding.root.resources.displayMetrics.density).toInt()
+            listOf(
+                inflated.appDelete, inflated.appRename, inflated.appAddToHome,
+                inflated.appFolder, inflated.appHide, inflated.appInfo, inflated.appMenuClose
+            ).forEach { action ->
+                val top = action.compoundDrawablesRelative[1]
+                top?.setBounds(0, 0, actionIconSize, actionIconSize)
+                action.setCompoundDrawablesRelative(null, top, null, null)
+            }
+            inflated.appAddToHome.setOnClickListener {
+                val model = currentAppModel ?: return@setOnClickListener
+                inflated.appHideLayout.visibility = View.GONE
+                binding.appTitle.visibility = View.VISIBLE
+                val ctx = binding.root.context
+                val currentPrefs = currentPrefs ?: Prefs(ctx.applicationContext)
+                val currentMax = currentPrefs.homeAppsNum.coerceIn(1, 8)
+                val targetSlot = (1..currentMax).firstOrNull { currentPrefs.getAppName(it).isEmpty() && !currentPrefs.getIsFolder(it) }
+                    ?: if (currentPrefs.homeAppsNum < 8) {
+                        currentPrefs.homeAppsNum = currentPrefs.homeAppsNum + 1
+                        currentPrefs.homeAppsNum
+                    } else 0
+
+                if (targetSlot > 0) {
+                    currentPrefs.setAppName(targetSlot, model.appLabel)
+                    currentPrefs.setAppPackage(targetSlot, model.appPackage)
+                    currentPrefs.setAppUser(targetSlot, model.user.toString())
+                    if (model is AppModel.App) {
+                        currentPrefs.setAppActivityClassName(targetSlot, model.activityClassName)
+                    }
+                    ctx.showToast(ctx.getString(R.string.added_to_home, targetSlot))
+                }
+                appAddToHomeListener(model)
+            }
+            inflated.appFolder.setOnClickListener {
+                val model = currentAppModel ?: return@setOnClickListener
+                inflated.appHideLayout.visibility = View.GONE
+                binding.appTitle.visibility = View.VISIBLE
+                currentAppFolderListener?.invoke(model)
+            }
+            inflated.appRename.setOnClickListener {
+                val model = currentAppModel ?: return@setOnClickListener
+                if (model.appPackage.isNotEmpty()) {
+                    val rename = ensureRenameBinding()
+                    rename.etAppRename.hint = getAppName(rename.etAppRename.context, model.appPackage, model.user)
+                    rename.etAppRename.setText(model.appLabel)
+                    rename.etAppRename.setSelectAllOnFocus(true)
+                    rename.renameLayout.visibility = View.VISIBLE
+                    inflated.appHideLayout.visibility = View.GONE
+                    rename.etAppRename.showKeyboard()
+                    rename.etAppRename.imeOptions = EditorInfo.IME_ACTION_DONE
                 }
             }
+            inflated.appInfo.setOnClickListener {
+                currentAppModel?.let { model -> currentAppInfoListener?.invoke(model) }
+            }
+            inflated.appDelete.setOnClickListener {
+                currentAppModel?.let { model -> currentAppDeleteListener?.invoke(model) }
+            }
+            inflated.appMenuClose.setOnClickListener {
+                inflated.appHideLayout.visibility = View.GONE
+                binding.appTitle.visibility = View.VISIBLE
+            }
+            inflated.appHide.setOnClickListener {
+                currentAppModel?.let { model -> currentAppHideListener?.invoke(model, bindingAdapterPosition) }
+            }
+            actionsBinding = inflated
+            return inflated
+        }
+
+        private fun ensureRenameBinding(): AdapterAppDrawerRenameBinding {
+            renameBinding?.let { return it }
+            val inflated = AdapterAppDrawerRenameBinding.bind(binding.renameStub.inflate())
+            inflated.etAppRename.onFocusChangeListener = View.OnFocusChangeListener { _, hasFocus ->
+                binding.appTitle.visibility = if (hasFocus) View.INVISIBLE else View.VISIBLE
+            }
+            renameWatcher?.let(inflated.etAppRename::removeTextChangedListener)
+            renameWatcher = object : TextWatcher {
+                override fun afterTextChanged(s: Editable?) {
+                    inflated.etAppRename.hint = currentAppModel?.appLabel ?: ""
+                }
+
+                override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+
+                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                    inflated.etAppRename.hint = ""
+                }
+            }
+            inflated.etAppRename.addTextChangedListener(renameWatcher)
+            inflated.etAppRename.setOnEditorActionListener { _, actionCode, _ ->
+                val model = currentAppModel ?: return@setOnEditorActionListener false
+                if (actionCode == EditorInfo.IME_ACTION_DONE) {
+                    val renameLabel = inflated.etAppRename.text.toString().trim()
+                    if (renameLabel.isNotBlank() && model.appPackage.isNotBlank()) {
+                        currentAppRenameListener?.invoke(model, renameLabel)
+                        inflated.renameLayout.visibility = View.GONE
+                    }
+                    true
+                } else false
+            }
+            inflated.tvSaveRename.setOnClickListener {
+                val model = currentAppModel ?: return@setOnClickListener
+                inflated.etAppRename.hideKeyboard()
+                val renameLabel = inflated.etAppRename.text.toString().trim()
+                if (renameLabel.isNotBlank() && model.appPackage.isNotBlank()) {
+                    currentAppRenameListener?.invoke(model, renameLabel)
+                    inflated.renameLayout.visibility = View.GONE
+                } else {
+                    currentAppRenameListener?.invoke(
+                        model,
+                        getAppName(inflated.etAppRename.context, model.appPackage, model.user)
+                    )
+                    inflated.renameLayout.visibility = View.GONE
+                }
+            }
+            inflated.appRenameClose.setOnClickListener {
+                inflated.renameLayout.visibility = View.GONE
+                binding.appTitle.visibility = View.VISIBLE
+            }
+            renameBinding = inflated
+            return inflated
         }
 
         fun cancelIconLoad() {
@@ -640,7 +771,7 @@ class AppDrawerAdapter(
             iconJob = null
         }
 
-        private fun bindIcon(appModel: AppModel) {
+        private fun bindIcon(appModel: AppModel, prefs: Prefs) {
             cancelIconLoad()
             val title = binding.appTitle
             fun showIcon(icon: Drawable?) {
@@ -701,9 +832,18 @@ class AppDrawerAdapter(
             startGroupedAppDrag: (ViewHolder) -> Unit,
             moveGroupedAppUp: (() -> Unit)?,
             moveGroupedAppDown: (() -> Unit)?,
+            prefs: Prefs = adapterPrefs ?: Prefs(binding.root.context.applicationContext).also { adapterPrefs = it },
         ) = with(binding) {
-            appHideLayout.visibility = View.GONE
-            renameLayout.visibility = View.GONE
+            currentAppModel = appModel
+            currentPrefs = prefs
+            currentAppDeleteListener = appDeleteListener
+            currentAppInfoListener = appInfoListener
+            currentAppHideListener = appHideListener
+            currentAppRenameListener = appRenameListener
+            currentAppFolderListener = appFolderListener
+
+            actionsBinding?.appHideLayout?.visibility = View.GONE
+            renameBinding?.renameLayout?.visibility = View.GONE
             appTitle.visibility = View.VISIBLE
             val inGroup = (appModel as? AppModel.App)?.drawerGroupId != null
             appOrderDragHandle.isVisible = canReorderGroupedApp
@@ -816,9 +956,8 @@ class AppDrawerAdapter(
                 }
             }
 
-            val indent = (24 * appTitle.context.resources.displayMetrics.density).toInt()
             builder.setSpan(
-                LeadingMarginSpan.Standard(0, indent),
+                LeadingMarginSpan.Standard(0, indentPx),
                 0,
                 builder.length,
                 Spannable.SPAN_EXCLUSIVE_EXCLUSIVE
@@ -827,7 +966,7 @@ class AppDrawerAdapter(
             appTitle.text = builder
             appTitle.gravity = appLabelGravity
 
-            bindIcon(appModel)
+            bindIcon(appModel, prefs)
 
             otherProfileIndicator.isVisible = appModel.user != myUserHandle
 
@@ -838,139 +977,39 @@ class AppDrawerAdapter(
                 if (flag == Constants.FLAG_LOCKED_APPS || flag == Constants.FLAG_LIMITED_APPS)
                     return@setOnLongClickListener true
                 if (appModel.appPackage.isNotEmpty()) {
-                    appDelete.alpha = when (
+                    val actions = ensureActionsBinding()
+                    actions.appDelete.alpha = when (
                         appModel is AppModel.PinnedShortcut || !root.context.isSystemApp(appModel.appPackage, appModel.user)
                     ) {
                         true -> 1.0f
                         false -> 0.5f
                     }
-                    appHide.text = if (flag == Constants.FLAG_HIDDEN_APPS)
+                    actions.appHide.text = if (flag == Constants.FLAG_HIDDEN_APPS)
                         root.context.getString(R.string.adapter_show)
                     else
                         root.context.getString(R.string.adapter_hide)
                     appTitle.visibility = View.INVISIBLE
-                    appHide.alpha = when (appModel is AppModel.PinnedShortcut) {
+                    actions.appHide.alpha = when (appModel is AppModel.PinnedShortcut) {
                         true -> 0.5f
                         false -> 1.0f
                     }
-                    appHideLayout.visibility = View.VISIBLE
+                    actions.appHideLayout.visibility = View.VISIBLE
                     // Only allow renaming non hidden apps
-                    appRename.isVisible = flag != Constants.FLAG_HIDDEN_APPS
+                    actions.appRename.isVisible = flag != Constants.FLAG_HIDDEN_APPS
                     // Grouping and home assignment are only meaningful in the main launch drawer, for real apps.
-                    appFolder.isVisible = flag == Constants.FLAG_LAUNCH_APP && appModel is AppModel.App
-                    appAddToHome.isVisible = flag == Constants.FLAG_LAUNCH_APP && appModel.appPackage.isNotEmpty()
-                    val p = Prefs(root.context)
-                    val maxC = p.homeAppsNum.coerceIn(1, 8)
-                    val freeS = (1..maxC).firstOrNull { p.getAppName(it).isEmpty() && !p.getIsFolder(it) }
-                        ?: if (p.homeAppsNum < 8) p.homeAppsNum + 1 else 0
+                    actions.appFolder.isVisible = flag == Constants.FLAG_LAUNCH_APP && appModel is AppModel.App
+                    actions.appAddToHome.isVisible = flag == Constants.FLAG_LAUNCH_APP && appModel.appPackage.isNotEmpty()
+                    val maxC = prefs.homeAppsNum.coerceIn(1, 8)
+                    val freeS = (1..maxC).firstOrNull { prefs.getAppName(it).isEmpty() && !prefs.getIsFolder(it) }
+                        ?: if (prefs.homeAppsNum < 8) prefs.homeAppsNum + 1 else 0
                     if (freeS > 0) {
-                        appAddToHome.text = root.context.getString(R.string.add_to_home_slot, freeS)
+                        actions.appAddToHome.text = root.context.getString(R.string.add_to_home_slot, freeS)
                     } else {
-                        appAddToHome.text = root.context.getString(R.string.add_to_home)
+                        actions.appAddToHome.text = root.context.getString(R.string.add_to_home)
                     }
                 }
                 true
             }
-
-            appAddToHome.setOnClickListener {
-                appHideLayout.visibility = View.GONE
-                appTitle.visibility = View.VISIBLE
-                val ctx = root.context
-                val currentPrefs = Prefs(ctx)
-                val currentMax = currentPrefs.homeAppsNum.coerceIn(1, 8)
-                val targetSlot = (1..currentMax).firstOrNull { currentPrefs.getAppName(it).isEmpty() && !currentPrefs.getIsFolder(it) }
-                    ?: if (currentPrefs.homeAppsNum < 8) {
-                        currentPrefs.homeAppsNum = currentPrefs.homeAppsNum + 1
-                        currentPrefs.homeAppsNum
-                    } else 0
-
-                if (targetSlot > 0) {
-                    currentPrefs.setAppName(targetSlot, appModel.appLabel)
-                    currentPrefs.setAppPackage(targetSlot, appModel.appPackage)
-                    currentPrefs.setAppUser(targetSlot, appModel.user.toString())
-                    if (appModel is AppModel.App) {
-                        currentPrefs.setAppActivityClassName(targetSlot, appModel.activityClassName)
-                    }
-                    ctx.showToast(ctx.getString(R.string.added_to_home, targetSlot))
-                }
-                appAddToHomeListener(appModel)
-            }
-
-            appFolder.setOnClickListener {
-                appHideLayout.visibility = View.GONE
-                appTitle.visibility = View.VISIBLE
-                appFolderListener(appModel)
-            }
-
-            // Configure rename behavior
-            appRename.setOnClickListener {
-                if (appModel.appPackage.isNotEmpty()) {
-                    etAppRename.hint = getAppName(etAppRename.context, appModel.appPackage, appModel.user)
-                    etAppRename.setText(appModel.appLabel)
-                    etAppRename.setSelectAllOnFocus(true)
-                    renameLayout.visibility = View.VISIBLE
-                    appHideLayout.visibility = View.GONE
-                    etAppRename.showKeyboard()
-                    etAppRename.imeOptions = EditorInfo.IME_ACTION_DONE
-                }
-            }
-            etAppRename.onFocusChangeListener = View.OnFocusChangeListener { _, hasFocus ->
-                appTitle.visibility = if (hasFocus) View.INVISIBLE else View.VISIBLE
-            }
-            renameWatcher?.let(etAppRename::removeTextChangedListener)
-            renameWatcher = object : TextWatcher {
-                override fun afterTextChanged(s: Editable?) {
-                    etAppRename.hint = appModel.appLabel
-                }
-
-                override fun beforeTextChanged(
-                    s: CharSequence?,
-                    start: Int,
-                    count: Int,
-                    after: Int,
-                ) {
-                }
-
-                override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                    etAppRename.hint = ""
-                }
-            }
-            etAppRename.addTextChangedListener(renameWatcher)
-            etAppRename.setOnEditorActionListener { _, actionCode, _ ->
-                if (actionCode == EditorInfo.IME_ACTION_DONE) {
-                    val renameLabel = etAppRename.text.toString().trim()
-                    if (renameLabel.isNotBlank() && appModel.appPackage.isNotBlank()) {
-                        appRenameListener(appModel, renameLabel)
-                        renameLayout.visibility = View.GONE
-                    }
-                    true
-                } else false
-            }
-            tvSaveRename.setOnClickListener {
-                etAppRename.hideKeyboard()
-                val renameLabel = etAppRename.text.toString().trim()
-                if (renameLabel.isNotBlank() && appModel.appPackage.isNotBlank()) {
-                    appRenameListener(appModel, renameLabel)
-                    renameLayout.visibility = View.GONE
-                } else {
-                    appRenameListener(
-                        appModel,
-                        getAppName(etAppRename.context, appModel.appPackage, appModel.user)
-                    )
-                    renameLayout.visibility = View.GONE
-                }
-            }
-            appInfo.setOnClickListener { appInfoListener(appModel) }
-            appDelete.setOnClickListener { appDeleteListener(appModel) }
-            appMenuClose.setOnClickListener {
-                appHideLayout.visibility = View.GONE
-                appTitle.visibility = View.VISIBLE
-            }
-            appRenameClose.setOnClickListener {
-                renameLayout.visibility = View.GONE
-                appTitle.visibility = View.VISIBLE
-            }
-            appHide.setOnClickListener { appHideListener(appModel, bindingAdapterPosition) }
         }
 
         private fun getAppName(context: Context, appPackage: String, user: UserHandle): String {

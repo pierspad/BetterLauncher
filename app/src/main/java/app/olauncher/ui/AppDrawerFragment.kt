@@ -9,7 +9,6 @@ import android.text.Spannable
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.animation.AnimationUtils
 import android.view.inputmethod.BaseInputConnection
 import android.widget.FrameLayout
 import android.widget.TextView
@@ -96,6 +95,7 @@ class AppDrawerFragment : Fragment() {
     private var currentPrivateSpaceApps: List<AppModel>? = null
     private var currentPrivateSpaceLocked: Boolean = true
     private var currentPrivateSpaceAvailable: Boolean = false
+    private var hasResumedOnce: Boolean = false
 
         private val viewModel: MainViewModel by activityViewModels()
     private var searchOptionsPopup: android.widget.PopupWindow? = null
@@ -566,6 +566,7 @@ class AppDrawerFragment : Fragment() {
         }
 
         binding.recyclerView.layoutManager = linearLayoutManager
+        binding.recyclerView.setHasFixedSize(true)
         binding.recyclerView.adapter = adapter
         if (flag == Constants.FLAG_LAUNCH_APP) {
             binding.recyclerView.addItemDecoration(adapter.groupTreeDecoration(requireContext()))
@@ -573,21 +574,8 @@ class AppDrawerFragment : Fragment() {
         }
         binding.recyclerView.addOnScrollListener(getRecyclerViewOnScrollListener())
         binding.recyclerView.itemAnimator = null
-        // Play the entrance animation once, *after* the first real list is committed.
-        // A persistent recyclerView.layoutAnimation is evaluated against the still-empty
-        // list while ListAdapter.submitList() diffs on a background thread, and the rows
-        // could end up stuck at the animation's start alpha (0) → an all-black drawer until
-        // a relayout (lock/unlock or reopen). Triggering it from the commit callback keeps
-        // the animation but guarantees the rows are always visible. E-ink keeps no animation.
-        adapter.onFirstNonEmptyCommit = {
-            if (requireContext().isEinkDisplay().not()) {
-                _binding?.recyclerView?.let { rv ->
-                    rv.layoutAnimation =
-                        AnimationUtils.loadLayoutAnimation(rv.context, R.anim.layout_anim_from_bottom)
-                    rv.scheduleLayoutAnimation()
-                }
-            }
-        }
+        // Rows are ready at the first layout; do not start a second, staggered
+        // animation after the fragment has already begun opening.
     }
 
     private fun attachGroupDragHelper() {
@@ -723,13 +711,12 @@ class AppDrawerFragment : Fragment() {
     }
 
     private fun initObservers() {
-        if (flag == Constants.FLAG_LAUNCH_APP) {
-            app.olauncher.helper.FolderLock.changes.observe(viewLifecycleOwner) {
-                adapter.updateGroups(prefs.folders)
-            }
-        }
+        var iconsWereReady = IconManager.ready.value == true
         IconManager.ready.observe(viewLifecycleOwner) { ready ->
-            if (ready) adapter.notifyItemRangeChanged(0, adapter.itemCount)
+            if (ready && !iconsWereReady) {
+                iconsWereReady = true
+                adapter.notifyItemRangeChanged(0, adapter.itemCount)
+            }
         }
 
         viewModel.firstOpen.observe(viewLifecycleOwner) {
@@ -741,26 +728,42 @@ class AppDrawerFragment : Fragment() {
                 }
             }
         } else {
+            if (flag == Constants.FLAG_LAUNCH_APP) {
+                currentPrivateSpaceAvailable = viewModel.privateSpaceAvailable.value ?: false
+                currentPrivateSpaceLocked = viewModel.privateSpaceLocked.value ?: true
+                currentPrivateSpaceApps = viewModel.privateSpaceApps.value
+            }
             viewModel.appList.observe(viewLifecycleOwner) {
                 currentAppList = it
                 binding.newGroup.isEnabled = it != null
                 updateCombinedAppList()
             }
             if (flag == Constants.FLAG_LAUNCH_APP) {
+                var lockObserverArmed = false
+                app.olauncher.helper.FolderLock.changes.observe(viewLifecycleOwner) {
+                    if (!lockObserverArmed) {
+                        lockObserverArmed = true
+                        return@observe
+                    }
+                    if (currentAppList != null) adapter.updateGroups(prefs.folders)
+                }
                 viewModel.drawerContacts.observe(viewLifecycleOwner) {
                     contactItems = if (prefs.searchContactsEnabled && ContactsHelper.hasPermission(requireContext()))
                         it ?: emptyList() else emptyList()
                     updateSearchSources()
                 }
                 viewModel.privateSpaceAvailable.observe(viewLifecycleOwner) {
+                    if (currentPrivateSpaceAvailable == it) return@observe
                     currentPrivateSpaceAvailable = it
                     updateCombinedAppList()
                 }
                 viewModel.privateSpaceLocked.observe(viewLifecycleOwner) {
+                    if (currentPrivateSpaceLocked == it) return@observe
                     currentPrivateSpaceLocked = it
                     updateCombinedAppList()
                 }
                 viewModel.privateSpaceApps.observe(viewLifecycleOwner) {
+                    if (currentPrivateSpaceApps == it) return@observe
                     currentPrivateSpaceApps = it
                     updateCombinedAppList()
                 }
@@ -1178,7 +1181,11 @@ class AppDrawerFragment : Fragment() {
 
     override fun onResume() {
         super.onResume()
-        adapter.notifyItemRangeChanged(0, adapter.itemCount)
+        if (hasResumedOnce) {
+            adapter.notifyItemRangeChanged(0, adapter.itemCount)
+        } else {
+            hasResumedOnce = true
+        }
     }
 
     override fun onStop() {
@@ -1221,6 +1228,7 @@ class AppDrawerFragment : Fragment() {
     }
 
     override fun onDestroyView() {
+        hasResumedOnce = false
         groupAppsEditor?.dismiss()
         groupAppsEditor = null
         groupDragHelper?.attachToRecyclerView(null)

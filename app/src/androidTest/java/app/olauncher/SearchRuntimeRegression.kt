@@ -230,4 +230,17 @@ fun runSearchRuntimeRegression(
             }
         }
     }
+    test("search sources loaded while query is blank still match subsequent searches") {
+        val clicked = mutableListOf<AppModel>()
+        val setting = AppModel.SettingTile("Wi-Fi", "android.settings.WIFI_SETTINGS")
+        lateinit var drawer: AppDrawerAdapter
+        onMain {
+            drawer = adapter(clicked)
+            drawer.allowAutoLaunch = false
+            drawer.setAppList(mutableListOf(camera))
+            drawer.setSearchSources(listOf(setting))
+            drawer.applyFilter("wi")
+        }
+        awaitList(drawer, listOf(setting))
+    }
 }
