@@ -1,3 +1,9 @@
+## [1.14.1](https://github.com/pierspad/BetterLauncher/compare/v1.14.0...v1.14.1) (2026-12-14)
+
+### Bug Fixes
+
+* **icons:** scale Lawnicon SVGs to target bitmap bounds ([200b511](https://github.com/pierspad/BetterLauncher/commit/200b5113e71bfcb916b686cb58f44377849e575e))
+
 ## [1.14.0](https://github.com/pierspad/BetterLauncher/compare/v1.13.2...v1.14.0) (2026-12-14)
 
 ### Features
