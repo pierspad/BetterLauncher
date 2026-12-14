@@ -407,4 +407,5 @@
     <string name="time_spent_min">%1$s د</string>
     <string name="time_spent_hour">%1$s س %2$s د</string>
     <string name="time_spent_under_minute">أقل من دقيقة</string>
+    <string name="folder_hide_locked_apps">إخفاء التطبيقات عندما تكون المجموعة مقفلة</string>
 </resources>

@@ -6,6 +6,7 @@ import android.graphics.Canvas
 import android.view.Gravity
 import android.widget.FrameLayout
 import androidx.appcompat.widget.AppCompatCheckedTextView
+import androidx.appcompat.widget.SwitchCompat
 import androidx.core.view.ViewCompat
 import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
@@ -28,17 +29,25 @@ fun runFolderProtectionUiRegression(instrumentation: android.app.Instrumentation
     try {
         val folder = Folder("test", "Private", unlockMinutes = 5)
         var confirmed: Int? = null
+        var confirmedHide: Boolean? = null
         main {
             dialog = FolderProtectionUi.createDialog(activity, folder) { confirmed = it }.also { it.show() }
             val options = dialog!!.findViewById<android.widget.LinearLayout>(R.id.durationOptions)!!
+            val hideSwitch = dialog!!.findViewById<SwitchCompat>(R.id.hideAppsWhenLocked)!!
+            check(hideSwitch.isChecked) { "Default folder protection must start with hideAppsWhenLocked enabled" }
+            hideSwitch.performClick()
+            check(!hideSwitch.isChecked)
             check((options.getChildAt(1) as AppCompatCheckedTextView).isChecked)
             options.getChildAt(2).performClick()
             check((options.getChildAt(2) as AppCompatCheckedTextView).isChecked)
             check(!(options.getChildAt(1) as AppCompatCheckedTextView).isChecked)
-            check(folder.unlockMinutes == 5 && confirmed == null)
+            check(folder.unlockMinutes == 5 && folder.hideAppsWhenLocked && confirmed == null)
             dialog!!.findViewById<android.view.View>(R.id.cancelButton)!!.performClick()
-            check(confirmed == null)
-            dialog = FolderProtectionUi.createDialog(activity, folder) { confirmed = it }.also { it.show() }
+            check(confirmed == null && folder.hideAppsWhenLocked)
+            dialog = FolderProtectionUi.createDialog(activity, folder) { minutes, hideApps ->
+                confirmed = minutes
+                confirmedHide = hideApps
+            }.also { it.show() }
         }
         instrumentation.waitForIdleSync()
         main {
@@ -50,9 +59,18 @@ fun runFolderProtectionUiRegression(instrumentation: android.app.Instrumentation
             }
             bitmap.recycle()
             val options = dialog!!.findViewById<android.widget.LinearLayout>(R.id.durationOptions)!!
+            val hideSwitch = dialog!!.findViewById<SwitchCompat>(R.id.hideAppsWhenLocked)!!
+            check(hideSwitch.isChecked)
+            hideSwitch.performClick()
             options.getChildAt(3).performClick()
             dialog!!.findViewById<android.view.View>(R.id.protectButton)!!.performClick()
-            check(confirmed == 0 && !folder.locked && folder.unlockMinutes == 5)
+            check(confirmed == 0 && confirmedHide == false && !folder.locked && folder.unlockMinutes == 5 && folder.hideAppsWhenLocked)
+
+            var toggledHide: Boolean? = null
+            val manageToggle = FolderProtectionUi.createHideAppsSwitch(activity, checked = true) { toggledHide = it }
+            check(manageToggle.isChecked)
+            manageToggle.performClick()
+            check(!manageToggle.isChecked && toggledHide == false)
 
             val adapter = AppDrawerAdapter(Constants.FLAG_LAUNCH_APP, Gravity.START,
                 appClickListener = {}, appInfoListener = {}, appDeleteListener = {},

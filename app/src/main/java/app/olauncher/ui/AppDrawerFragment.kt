@@ -1038,6 +1038,16 @@ class AppDrawerFragment : Fragment() {
                     }
                 } else showFolderLockDuration(folder)
             }
+            if (folder.locked) {
+                val hideToggle = app.olauncher.helper.FolderProtectionUi.createHideAppsSwitch(
+                    list.context, folder.hideAppsWhenLocked
+                ) { hide ->
+                    folder.hideAppsWhenLocked = hide
+                    prefs.upsertFolder(folder)
+                    adapter.updateGroups(prefs.folders)
+                }
+                list.addView(hideToggle, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            }
             action(R.string.edit_group_apps, R.drawable.ic_sc_grid) { editFolderApps(folder) }
             action(R.string.rename_folder, R.drawable.ic_rename) { showRenameFolderDialog(folder) }
             action(R.string.add_to_home, R.drawable.ic_sc_home) { showAddFolderToHomeDialog(folder) }
@@ -1046,11 +1056,12 @@ class AppDrawerFragment : Fragment() {
     }
 
     private fun showFolderLockDuration(folder: Folder) {
-        app.olauncher.helper.FolderProtectionUi.createDialog(requireActivity(), folder) { minutes ->
+        app.olauncher.helper.FolderProtectionUi.createDialog(requireActivity(), folder) { minutes, hideApps ->
             app.olauncher.helper.FolderLock.authenticate(requireActivity(), folder) {
                 if (_binding != null) {
                     folder.locked = true
                     folder.unlockMinutes = minutes
+                    folder.hideAppsWhenLocked = hideApps
                     app.olauncher.helper.FolderLock.relock(folder.id)
                     prefs.upsertFolder(folder)
                     adapter.updateGroups(prefs.folders)

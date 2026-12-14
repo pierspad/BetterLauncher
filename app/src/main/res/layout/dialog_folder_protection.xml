@@ -34,6 +34,13 @@
                 android:textColor="?attr/primaryColor" />
             <LinearLayout android:id="@+id/durationOptions" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:orientation="vertical" />
+            <androidx.appcompat.widget.SwitchCompat android:id="@+id/hideAppsWhenLocked"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:layout_marginTop="12dp" android:minHeight="52dp"
+                android:paddingHorizontal="10dp" android:paddingVertical="8dp"
+                android:switchPadding="12dp" android:text="@string/folder_hide_locked_apps"
+                android:textColor="?attr/primaryColor" android:textSize="16sp"
+                app:thumbTint="@color/switch_thumb" app:trackTint="@color/switch_track" />
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="16dp" android:gravity="end" android:orientation="vertical">
                 <androidx.appcompat.widget.AppCompatButton android:id="@+id/protectButton"

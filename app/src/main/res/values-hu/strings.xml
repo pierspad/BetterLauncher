@@ -411,4 +411,5 @@ Az eltávolításhoz ≤ 2-nek kell lennie</string>
     <string name="time_spent_min">%1$s p</string>
     <string name="time_spent_hour">%1$s ó %2$s p</string>
     <string name="time_spent_under_minute">&lt;1 p</string>
+    <string name="folder_hide_locked_apps">Alkalmazások elrejtése, ha a csoport zárolva van</string>
 </resources><!-- Hungarian -->

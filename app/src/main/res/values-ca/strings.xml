@@ -434,4 +434,5 @@ No es permet amagar dreceres fixades</string>
     <string name="time_spent_min">%1$s min</string>
     <string name="time_spent_hour">%1$s h %2$s min</string>
     <string name="time_spent_under_minute">&lt;1 min</string>
+    <string name="folder_hide_locked_apps">Amaga les aplicacions quan el grup està bloquejat</string>
 </resources>

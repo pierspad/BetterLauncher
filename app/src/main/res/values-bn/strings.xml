@@ -393,4 +393,5 @@
     <string name="time_spent_min">%1$s মি</string>
     <string name="time_spent_hour">%1$s ঘ %2$s মি</string>
     <string name="time_spent_under_minute">১ মিনিটের কম</string>
+    <string name="folder_hide_locked_apps">গ্রুপ লক থাকলে অ্যাপ লুকান</string>
 </resources>

@@ -408,4 +408,5 @@
     <string name="time_spent_min">%1$s分</string>
     <string name="time_spent_hour">%1$s時間%2$s分</string>
     <string name="time_spent_under_minute">1分未満</string>
+    <string name="folder_hide_locked_apps">グループのロック中はアプリを非表示</string>
 </resources> <!-- Japanese -->

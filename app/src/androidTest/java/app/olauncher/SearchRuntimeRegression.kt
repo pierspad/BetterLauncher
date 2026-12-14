@@ -127,12 +127,16 @@ fun runSearchRuntimeRegression(
         check(restored == folder)
         check(!app.olauncher.helper.FolderLock.isUnlocked(restored))
         val legacy = app.olauncher.data.Folder.listFromJson("""[{"id":"old","name":"Old","apps":[]}]""").single()
-        check(!legacy.locked && legacy.unlockMinutes == 5)
+        check(!legacy.locked && legacy.unlockMinutes == 5 && legacy.hideAppsWhenLocked)
+        folder.hideAppsWhenLocked = false
+        check(!app.olauncher.data.Folder.listFromJson(app.olauncher.data.Folder.listToJson(listOf(folder))).single().hideAppsWhenLocked)
     }
-    test("Clearing search restores folders and the full app list; locked members stay concealed") {
+    test("Private folder members follow lock state in search and stay inside their group") {
         val clicked = mutableListOf<AppModel>()
         val folder = app.olauncher.data.Folder("private", "Private",
             mutableListOf(camera.appPackage + "|" + camera.user), locked = true)
+        val padding = AppModel.App("", null, "", "", user = Process.myUserHandle())
+        fun header(unlocked: Boolean = false) = AppModel.FolderHeader(folder.id, folder.name, protected = true, unlocked = unlocked)
         lateinit var drawer: AppDrawerAdapter
         onMain {
             drawer = adapter(clicked)
@@ -140,14 +144,48 @@ fun runSearchRuntimeRegression(
             drawer.setAppList(mutableListOf(camera, chrome), listOf(folder))
             drawer.applyFilter("camera")
         }
-        awaitList(drawer, listOf(camera))
-        onMain { drawer.applyFilter("") }
-        awaitList(drawer, listOf(AppModel.GroupsSection(false), AppModel.FolderHeader(folder.id, folder.name, protected = true),
-            AppModel.GroupsDivider, camera, chrome,
-            AppModel.App("", null, "", "", user = Process.myUserHandle())))
-        onMain {
-            check(drawer.currentList.filterIsInstance<AppModel.App>().none { it.drawerGroupId == folder.id })
-            check(clicked.isEmpty())
+        awaitList(drawer, emptyList())
+        onMain { drawer.launchFirstInList(); drawer.applyFilter("") }
+        awaitList(drawer, listOf(AppModel.GroupsSection(false), header(), AppModel.GroupsDivider, chrome, padding))
+        try {
+            onMain {
+                app.olauncher.helper.FolderLock.grantUnlock(folder.id, 0)
+                drawer.updateGroups(listOf(folder))
+            }
+            awaitList(drawer, listOf(AppModel.GroupsSection(false), header(true), camera.copy(drawerGroupId = folder.id),
+                AppModel.GroupsDivider, chrome, padding))
+            onMain { drawer.applyFilter("camera") }
+            awaitList(drawer, listOf(camera))
+            onMain {
+                app.olauncher.helper.FolderLock.relock(folder.id)
+                drawer.updateGroups(listOf(folder))
+            }
+            awaitList(drawer, emptyList())
+            onMain {
+                folder.hideAppsWhenLocked = false
+                drawer.updateGroups(listOf(folder))
+            }
+            awaitList(drawer, listOf(camera))
+            onMain { drawer.applyFilter("") }
+            awaitList(drawer, listOf(AppModel.GroupsSection(false), header(), AppModel.GroupsDivider, camera, chrome, padding))
+            onMain {
+                folder.hideAppsWhenLocked = true
+                drawer.updateGroups(listOf(folder))
+                drawer.applyFilter("camera")
+                drawer.launchFirstInList()
+                check(clicked.isEmpty())
+            }
+            awaitList(drawer, emptyList())
+            // A second unlocked group must not leak membership from a locked one.
+            onMain {
+                val shared = app.olauncher.data.Folder("shared", "Shared", folder.apps.toMutableList())
+                drawer.updateGroups(listOf(folder, shared))
+                drawer.applyFilter("")
+            }
+            awaitList(drawer, listOf(AppModel.GroupsSection(false), header(),
+                AppModel.FolderHeader("shared", "Shared"), AppModel.GroupsDivider, chrome, padding))
+        } finally {
+            onMain { app.olauncher.helper.FolderLock.relock(folder.id) }
         }
     }
     test("Enter uses computed query results before async diff commits") {

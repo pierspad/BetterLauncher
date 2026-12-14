@@ -395,4 +395,5 @@
     <string name="time_spent_min">%1$s मि</string>
     <string name="time_spent_hour">%1$s घं %2$s मि</string>
     <string name="time_spent_under_minute">1 मिनट से कम</string>
+    <string name="folder_hide_locked_apps">समूह लॉक होने पर ऐप्स छिपाएँ</string>
 </resources>

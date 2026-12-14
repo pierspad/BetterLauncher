@@ -409,4 +409,5 @@ Kaldırmak için ≤ 2 olmalıdır</string>
     <string name="time_spent_min">%1$s dk</string>
     <string name="time_spent_hour">%1$s sa %2$s dk</string>
     <string name="time_spent_under_minute">&lt;1 dk</string>
+    <string name="folder_hide_locked_apps">Grup kilitliyken uygulamaları gizle</string>
 </resources><!-- Turkish -->

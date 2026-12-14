@@ -408,4 +408,5 @@ Om te verwijderen moet dit ≤ 2 zijn</string>
     <string name="time_spent_min">%1$s min</string>
     <string name="time_spent_hour">%1$s u %2$s min</string>
     <string name="time_spent_under_minute">&lt;1 min</string>
+    <string name="folder_hide_locked_apps">Apps verbergen wanneer de groep vergrendeld is</string>
 </resources><!-- Dutch -->

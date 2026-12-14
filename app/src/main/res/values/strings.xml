@@ -474,4 +474,5 @@ Hiding pinned shortcuts is not allowed</string>
     <string name="folder_unlock">Unlock folder</string>
     <string name="time_spent_under_minute">&lt;1m</string>
     <string name="home_app_cooldown" translatable="false">%1$s  ⏳︎ %2$s</string>
+    <string name="folder_hide_locked_apps">Hide apps when the group is locked</string>
 </resources>

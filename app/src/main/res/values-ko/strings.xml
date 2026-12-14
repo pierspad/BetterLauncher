@@ -393,4 +393,5 @@
     <string name="time_spent_min">%1$s분</string>
     <string name="time_spent_hour">%1$s시간 %2$s분</string>
     <string name="time_spent_under_minute">1분 미만</string>
+    <string name="folder_hide_locked_apps">그룹이 잠겨 있을 때 앱 숨기기</string>
 </resources>

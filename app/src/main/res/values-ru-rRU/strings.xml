@@ -410,4 +410,5 @@
     <string name="time_spent_min">%1$s мин</string>
     <string name="time_spent_hour">%1$s ч %2$s мин</string>
     <string name="time_spent_under_minute">&lt;1 мин</string>
+    <string name="folder_hide_locked_apps">Скрывать приложения, когда группа заблокирована</string>
 </resources><!-- Russian -->

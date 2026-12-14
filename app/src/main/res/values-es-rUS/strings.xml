@@ -407,4 +407,5 @@ Para eliminarlo debe ser ≤ 2</string>
     <string name="time_spent_min">%1$s min</string>
     <string name="time_spent_hour">%1$s h %2$s min</string>
     <string name="time_spent_under_minute">&lt;1 min</string>
+    <string name="folder_hide_locked_apps">Ocultar apps cuando el grupo esté bloqueado</string>
 </resources><!-- Spanish -->

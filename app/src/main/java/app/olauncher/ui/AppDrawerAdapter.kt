@@ -180,6 +180,8 @@ class AppDrawerAdapter(
     // currentList: what is currently on screen (sections + apps, or filtered apps).
     private var appsList: List<AppModel> = emptyList()
     private var folderSections: List<AppModel> = emptyList()
+    private var concealedKeys: Set<String> = emptySet()
+    private var privateGroupKeys: Set<String> = emptySet()
     private var visibleFolderIdsList: List<String> = emptyList()
     private var visibleFolderIdsSet: Set<String> = emptySet()
     private var groupedMemberKeys: Map<String, List<String>> = emptyMap()
@@ -366,18 +368,19 @@ class AppDrawerAdapter(
                     }
                     add(AppModel.GroupsDivider)
                 }
-                addAll(appsList)
+                addAll(appsList.filterNot { memberKey(it) in privateGroupKeys })
             }
         } else {
             // Rank matching names by quality, usage, then name.
             val mode = SearchMode.fromValue(searchModeProvider())
             val scored = ArrayList<SearchResult>(appsList.size + searchOnly.size)
             for (item in appsList) {
-                if (item is AppModel.PrivateSpaceHeader || item is AppModel.FolderHeader) continue
+                if (item is AppModel.PrivateSpaceHeader || item is AppModel.FolderHeader || memberKey(item) in concealedKeys) continue
                 val s = FuzzySearch.score(preparedLabels.getValue(item.appLabel), preparedQuery, mode)
                 if (s >= 0) scored.add(SearchResult(item, s, usageProvider(item), preparedLabels.getValue(item.appLabel).sortKey))
             }
             for (item in searchOnly) {
+                if (memberKey(item) in concealedKeys) continue
                 val s = FuzzySearch.scoreStrict(preparedLabels.getValue(item.appLabel), preparedQuery, mode)
                 if (s >= 0) scored.add(SearchResult(item, s, usageProvider(item), preparedLabels.getValue(item.appLabel).sortKey))
             }
@@ -468,6 +471,11 @@ class AppDrawerAdapter(
 
     fun updateGroups(folders: List<Folder>, onCommitted: (() -> Unit)? = null) {
         drawerFolders = folders
+        privateGroupKeys = folders.asSequence().filter { it.locked && it.hideAppsWhenLocked }
+            .flatMap { it.apps.asSequence() }.toSet()
+        concealedKeys = folders.asSequence().filter {
+            it.locked && it.hideAppsWhenLocked && !app.olauncher.helper.FolderLock.isUnlocked(it)
+        }.flatMap { it.apps.asSequence() }.toSet()
         folderSections = buildFolderSections(folders, appsList)
         visibleFolderIdsSet = folderSections.filterIsInstance<AppModel.FolderHeader>()
             .mapTo(linkedSetOf()) { it.folderId }
@@ -506,7 +514,7 @@ class AppDrawerAdapter(
             out.add(AppModel.FolderHeader(folder.id, folder.name, folder.locked,
                 folder.locked && app.olauncher.helper.FolderLock.isUnlocked(folder)))
             if (!folder.locked || app.olauncher.helper.FolderLock.isUnlocked(folder)) {
-                out.addAll(members.map { it.copy(drawerGroupId = folder.id) })
+                out.addAll(members.filterNot { memberKey(it) in concealedKeys }.map { it.copy(drawerGroupId = folder.id) })
             }
         }
         return out

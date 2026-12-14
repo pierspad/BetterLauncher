@@ -18,6 +18,11 @@ observable behavior that must survive future updates:
   nighttime resource configurations, including newly inflated settings rows.
 - Unknown OEM permission states display no completion/pending indicator.
 - Moved settings remain searchable through their translated names and aliases.
+- Protected groups hide member apps from the flat drawer and from search while
+  locked by default. Unlocking reveals members inside the group and in search;
+  relocking removes them again. The group option can retain visible locked apps.
+  Membership in another group must not reveal a concealed app. Visibility policy
+  survives backup/restore, with older protected groups defaulting to hidden.
 - Invalid backups leave the complete configuration and custom font intact.
 
 Run the same local checks as CI:

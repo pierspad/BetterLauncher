@@ -401,4 +401,5 @@
     <string name="time_spent_min">%1$s דק׳</string>
     <string name="time_spent_hour">%1$s ש׳ %2$s דק׳</string>
     <string name="time_spent_under_minute">&lt;1 דק׳</string>
+    <string name="folder_hide_locked_apps">הסתרת אפליקציות כשהקבוצה נעולה</string>
 </resources>

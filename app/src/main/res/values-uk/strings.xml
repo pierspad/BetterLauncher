@@ -409,4 +409,5 @@
     <string name="time_spent_min">%1$s хв</string>
     <string name="time_spent_hour">%1$s год %2$s хв</string>
     <string name="time_spent_under_minute">&lt;1 хв</string>
+    <string name="folder_hide_locked_apps">Приховувати програми, коли групу заблоковано</string>
 </resources><!-- Ukrainian -->

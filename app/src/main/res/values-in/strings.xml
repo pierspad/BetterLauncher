@@ -407,4 +407,5 @@ Untuk menghapus harus ≤ 2</string>
     <string name="time_spent_min">%1$s mnt</string>
     <string name="time_spent_hour">%1$s j %2$s mnt</string>
     <string name="time_spent_under_minute">&lt;1 mnt</string>
+    <string name="folder_hide_locked_apps">Sembunyikan aplikasi saat grup terkunci</string>
 </resources><!-- Indonesian -->

@@ -20,9 +20,11 @@ data class Folder(
     val apps: MutableList<String> = mutableListOf(),
     var locked: Boolean = false,
     var unlockMinutes: Int = 5,
+    var hideAppsWhenLocked: Boolean = true,
 ) {
     private fun toJson(): JSONObject = JSONObject().apply {
         put("locked", locked)
+        put("hideAppsWhenLocked", hideAppsWhenLocked)
         put("unlockMinutes", unlockMinutes)
         put(KEY_ID, id)
         put(KEY_NAME, name)
@@ -48,6 +50,7 @@ data class Folder(
                         id = obj.getString(KEY_ID),
                         name = obj.optString(KEY_NAME),
                         locked = obj.optBoolean("locked", false),
+                        hideAppsWhenLocked = obj.optBoolean("hideAppsWhenLocked", true),
                         unlockMinutes = obj.optInt("unlockMinutes", 5),
                         apps = MutableList(appsArr.length()) { appsArr.getString(it) },
                     )
