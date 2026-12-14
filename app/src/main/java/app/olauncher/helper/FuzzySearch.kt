@@ -92,9 +92,24 @@ object FuzzySearch {
         internal val compact: String,
     )
 
-    fun prepareLabel(label: String): PreparedLabel = PreparedLabel(
-        getWords(label), normalize(label), normalizeWithSpaces(label), label.lowercase(),
-    )
+    // Shared across drawer instances; names are immutable and changed labels get
+    // new entries. Bound memory and clear when locale-dependent casing changes.
+    private val labelCache = object : LinkedHashMap<String, PreparedLabel>(256, 0.75f, true) {
+        override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, PreparedLabel>?) = size > 2048
+    }
+    private var cacheLocale = java.util.Locale.getDefault()
+
+    @Synchronized
+    fun prepareLabel(label: String): PreparedLabel {
+        val locale = java.util.Locale.getDefault()
+        if (locale != cacheLocale) {
+            labelCache.clear()
+            cacheLocale = locale
+        }
+        return labelCache.getOrPut(label) {
+            PreparedLabel(getWords(label), normalize(label), normalizeWithSpaces(label), label.lowercase())
+        }
+    }
 
     fun prepareQuery(query: String): PreparedQuery {
         val trimmed = query.trim()

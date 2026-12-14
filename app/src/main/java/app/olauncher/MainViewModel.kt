@@ -322,9 +322,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun isAppLocked(appModel: AppModel): Boolean =
         (appModel is AppModel.App || appModel is AppModel.PinnedShortcut) && (prefs.isAppLocked(appKey(appModel)) || lockedFolderFor(appModel) != null)
 
-    fun lockedFolderFor(appModel: AppModel): app.olauncher.data.Folder? = prefs.folders.firstOrNull {
-        it.locked && appKey(appModel) in it.apps && !app.olauncher.helper.FolderLock.isUnlocked(it)
-    }
+    fun lockedFolderFor(appModel: AppModel): app.olauncher.data.Folder? =
+        prefs.findLockedFolder(appKey(appModel), app.olauncher.helper.FolderLock::isUnlocked)
 
     // Toggles the locked state of an app and returns the new state (true = locked).
     fun toggleAppLock(appModel: AppModel): Boolean {
@@ -483,12 +482,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private var appListJob: Job? = null
     private var appListGeneration = 0L
+    private var appListLoadedLive = false
+    private var appListIncludesHidden = false
+
+    fun ensureAppListLoaded(includeHiddenApps: Boolean = false) {
+        if (!appListLoadedLive || appListIncludesHidden != includeHiddenApps || appList.value.isNullOrEmpty()) {
+            getAppList(includeHiddenApps)
+        }
+    }
 
     fun getAppList(includeHiddenApps: Boolean = false) {
         val generation = ++appListGeneration
         appListJob?.cancel()
         appListJob = viewModelScope.launch {
             val apps = getAppsList(appContext, prefs, includeRegularApps = true, includeHiddenApps)
+            // Warm the immutable search cache before publishing, so reopening the
+            // drawer only looks up prepared names instead of normalizing them again.
+            withContext(Dispatchers.Default) {
+                apps.forEach { app.olauncher.helper.FuzzySearch.prepareLabel(it.appLabel) }
+            }
             // JSON serialization stays off the UI thread. Publish the list and its
             // snapshot together only after confirming this is still the latest request.
             val snapshot = if (!includeHiddenApps)
@@ -496,8 +508,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             else null
             ensureActive()
             if (generation != appListGeneration) return@launch
+            appListLoadedLive = true
+            appListIncludesHidden = includeHiddenApps
             if (snapshot != null) prefs.appListCache = snapshot // SharedPreferences.apply is asynchronous.
-            appList.value = apps
+            if (appList.value != apps) appList.value = apps
         }
         getPrivateSpaceAppList()
     }
@@ -576,13 +590,16 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun getPrivateSpaceAppList() {
         viewModelScope.launch {
             val handle = getPrivateSpaceUserHandle(appContext)
-            privateSpaceAvailable.value = handle != null
+            val available = handle != null
+            if (privateSpaceAvailable.value != available) privateSpaceAvailable.value = available
             if (handle != null) {
-                privateSpaceLocked.value = isPrivateSpaceLocked(appContext, handle)
-                privateSpaceApps.value = getPrivateSpaceApps(appContext, prefs)
+                val locked = isPrivateSpaceLocked(appContext, handle)
+                val apps = getPrivateSpaceApps(appContext, prefs)
+                if (privateSpaceLocked.value != locked) privateSpaceLocked.value = locked
+                if (privateSpaceApps.value != apps) privateSpaceApps.value = apps
             } else {
-                privateSpaceLocked.value = true
-                privateSpaceApps.value = emptyList()
+                if (privateSpaceLocked.value != true) privateSpaceLocked.value = true
+                if (privateSpaceApps.value != emptyList<AppModel>()) privateSpaceApps.value = emptyList()
             }
         }
     }

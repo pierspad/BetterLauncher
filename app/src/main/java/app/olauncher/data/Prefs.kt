@@ -423,6 +423,16 @@ class Prefs(private val context: Context) {
 
     fun getFolder(id: String): Folder? = folders.firstOrNull { it.id == id }
 
+    fun findLockedFolder(appKey: String, isUnlocked: (Folder) -> Boolean): Folder? = synchronized(folderCacheLock) {
+        val json = prefs.getString("FOLDERS", "")
+        if (json != folderCacheJson) {
+            folderCache = Folder.listFromJson(json)
+            folderCacheJson = json
+        }
+        folderCache.firstOrNull { it.locked && appKey in it.apps && !isUnlocked(it) }
+            ?.let { it.copy(apps = it.apps.toMutableList()) }
+    }
+
     // Inserts the folder or replaces the existing one with the same id.
     fun upsertFolder(folder: Folder) {
         folders = folders.also { list ->

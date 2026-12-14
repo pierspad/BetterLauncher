@@ -12,6 +12,8 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.view.ContextThemeWrapper
 import app.olauncher.R
 import app.olauncher.data.Prefs
+import java.io.File
+import java.util.concurrent.ConcurrentHashMap
 
 /**
  * Applies a user-selected font across the whole UI.
@@ -35,19 +37,42 @@ object FontHelper {
 
     @Volatile
     private var typeface: Typeface? = null
+    private val familyCache = ConcurrentHashMap<String, Typeface>()
+    private val customLock = Any()
+    private var customCacheKey: Triple<String, Long, Long>? = null
+    private var customCacheTypeface: Typeface? = null
+
+    private fun resolveCustomTypeface(path: String): Typeface? {
+        if (path.isBlank()) return null
+        val file = File(path)
+        val key = Triple(path, file.lastModified(), file.length())
+        synchronized(customLock) {
+            if (key == customCacheKey) return customCacheTypeface
+        }
+        val loaded = runCatching { Typeface.createFromFile(file) }.getOrNull()
+        synchronized(customLock) {
+            customCacheKey = key
+            customCacheTypeface = loaded
+        }
+        return loaded
+    }
+
+    private fun resolveFamilyTypeface(family: String, customPath: String): Typeface? = when {
+        family.isBlank() -> null
+        family.startsWith(CUSTOM_PREFIX) -> resolveCustomTypeface(customPath)
+        else -> familyCache.getOrPut(family) {
+            runCatching { Typeface.create(family, Typeface.NORMAL) }.getOrNull() ?: return null
+        }
+    }
 
     /** (Re)reads the selected font from prefs and caches the resolved typeface. */
     fun reload(context: Context): Typeface? {
-        val prefs = Prefs(context)
-        val family = prefs.fontFamily
-        typeface = when {
-            family.isBlank() -> null
-            family.startsWith(CUSTOM_PREFIX) -> runCatching {
-                prefs.customFontPath.takeIf { it.isNotBlank() }?.let { Typeface.createFromFile(it) }
-            }.getOrNull()
-
-            else -> runCatching { Typeface.create(family, Typeface.NORMAL) }.getOrNull()
+        synchronized(customLock) {
+            customCacheKey = null
+            customCacheTypeface = null
         }
+        val prefs = Prefs(context)
+        typeface = resolveFamilyTypeface(prefs.fontFamily, prefs.customFontPath)
         return typeface
     }
 
@@ -57,7 +82,12 @@ object FontHelper {
         view.typeface = Typeface.create(base, view.typeface?.style ?: Typeface.NORMAL)
     }
 
-    private class SurfaceContext(base: Context, val family: String, private val source: LayoutInflater) : ContextWrapper(base) {
+    private class SurfaceContext(
+        base: Context,
+        val family: String,
+        val baseTypeface: Typeface?,
+        private val source: LayoutInflater,
+    ) : ContextWrapper(base) {
         private val inflater by lazy { source.cloneInContext(this) }
         override fun getSystemService(name: String): Any? =
             if (name == Context.LAYOUT_INFLATER_SERVICE) inflater else super.getSystemService(name)
@@ -74,14 +104,16 @@ object FontHelper {
         val configured = ContextThemeWrapper(inflater.context, R.style.AppTheme).apply {
             applyOverrideConfiguration(config)
         }
-        val context = SurfaceContext(configured, prefs.surfaceFontFamily(home), inflater)
+        val family = prefs.surfaceFontFamily(home)
+        val resolvedBase = resolveFamilyTypeface(family, prefs.customFontPath)
+        val context = SurfaceContext(configured, family, resolvedBase, inflater)
         return LayoutInflater.from(context)
     }
 
-    private fun surfaceFamily(context: Context): String? {
+    private fun surfaceContext(context: Context): SurfaceContext? {
         var current = context
         while (current is ContextWrapper) {
-            if (current is SurfaceContext) return current.family
+            if (current is SurfaceContext) return current
             val next = current.baseContext
             if (next === current) break
             current = next
@@ -90,15 +122,10 @@ object FontHelper {
     }
 
     private fun applySurface(view: TextView, context: Context) {
-        val family = surfaceFamily(context)
-        if (family == null) { applyTo(view); return }
-        val base = when {
-            family.isBlank() -> return // Preserve the XML default family and weight.
-            family.startsWith(CUSTOM_PREFIX) -> runCatching {
-                Typeface.createFromFile(Prefs(context).customFontPath)
-            }.getOrNull() ?: return
-            else -> Typeface.create(family, Typeface.NORMAL)
-        }
+        val surface = surfaceContext(context)
+        if (surface == null) { applyTo(view); return }
+        if (surface.family.isBlank()) return // Preserve the XML default family and weight.
+        val base = surface.baseTypeface ?: return
         view.typeface = Typeface.create(base, view.typeface?.style ?: Typeface.NORMAL)
     }
 
@@ -116,7 +143,7 @@ object FontHelper {
                 attrs: AttributeSet,
             ): View? {
                 val view = delegate.createView(parent, name, context, attrs)
-                    ?: if ((typeface != null || surfaceFamily(context) != null) && name != "view") {
+                    ?: if ((typeface != null || surfaceContext(context) != null) && name != "view") {
                         // AppCompat leaves some widgets to the platform inflater when it returns null.
                         // Create them here so explicit AppCompat tags and native TextClocks are styled too.
                         val prefix = if ('.' in name) null else "android.widget."

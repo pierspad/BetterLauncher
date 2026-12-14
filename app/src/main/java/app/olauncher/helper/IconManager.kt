@@ -109,10 +109,15 @@ object IconManager {
         }
     }
 
-    private fun getLawnicon(context: Context, packageName: String): Drawable? {
+    private fun useColorfulIcons(context: Context): Boolean =
+        context.getSharedPreferences("com.pierspad.betterlauncher", Context.MODE_PRIVATE)
+            .getBoolean("USE_COLORFUL_ICONS", false)
+
+    private fun getLawnicon(context: Context, packageName: String, activityClassName: String? = null): Drawable? {
         val index = appFilterIndex ?: return null
         if (index.drawableFor(packageName, null) == null) return null
-        val activityName = context.packageManager.getLaunchIntentForPackage(packageName)?.component?.className
+        val activityName = activityClassName?.takeIf { it.isNotBlank() }
+            ?: context.packageManager.getLaunchIntentForPackage(packageName)?.component?.className
         val drawableName = index.drawableFor(packageName, activityName)
 
         if (drawableName != null) {
@@ -120,7 +125,7 @@ object IconManager {
                 val svgAssetPath = "lawnicons/svgs/$drawableName.svg"
                 context.assets.open(svgAssetPath).use { inputStream ->
                     val svg = SVG.getFromInputStream(inputStream)
-                    val size = (72 * context.resources.displayMetrics.density).toInt()
+                    val size = (48 * context.resources.displayMetrics.density).toInt()
                     val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
                     val canvas = Canvas(bitmap)
                     svg.renderToCanvas(canvas)
@@ -148,15 +153,21 @@ object IconManager {
         }
     }
 
-    fun getAppIcon(context: Context, packageName: String, userHandle: UserHandle, tintColor: Int? = null): Drawable? {
+    fun getAppIcon(
+        context: Context,
+        packageName: String,
+        userHandle: UserHandle,
+        tintColor: Int? = null,
+        activityClassName: String? = null,
+    ): Drawable? {
         init(context)
-        val colorful = Prefs(context).useColorfulIcons
+        val colorful = useColorfulIcons(context)
         val generation = cacheGeneration
         val cacheKey = appCacheKey(packageName, userHandle, tintColor, colorful)
         cached(context, cacheKey)?.let { return it }
 
         if (!colorful) {
-            val lawnicon = getLawnicon(context, packageName)
+            val lawnicon = getLawnicon(context, packageName, activityClassName)
             if (lawnicon != null) {
                 if (tintColor != null) lawnicon.mutate().setTint(tintColor)
                 cache(cacheKey, lawnicon, generation)
@@ -181,7 +192,7 @@ object IconManager {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return null
         val generation = cacheGeneration
         val cacheKey = shortcutCacheKey(packageName, shortcutId, userHandle)
-        val grayscale = !Prefs(context).useColorfulIcons
+        val grayscale = !useColorfulIcons(context)
         cached(context, cacheKey)?.let { return it.withGrayscale(grayscale) }
 
         var drawable: Drawable? = null
@@ -210,7 +221,7 @@ object IconManager {
     fun getModelIcon(context: Context, appModel: AppModel, tintColor: Int): Drawable? {
         return when (appModel) {
             is AppModel.App -> {
-                getAppIcon(context, appModel.appPackage, appModel.user, tintColor)
+                getAppIcon(context, appModel.appPackage, appModel.user, tintColor, appModel.activityClassName)
             }
             is AppModel.PinnedShortcut -> {
                 var icon = getShortcutIcon(context, appModel.appPackage, appModel.shortcutId, appModel.user)
