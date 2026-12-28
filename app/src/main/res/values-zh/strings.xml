@@ -410,5 +410,6 @@
     <string name="time_spent_min">%1$s分钟</string>
     <string name="time_spent_hour">%1$s小时%2$s分钟</string>
     <string name="time_spent_under_minute">不足1分钟</string>
-    <string name="folder_hide_locked_apps">群组锁定时隐藏应用</string>
+    <string name="folder_show_apps_only_in_group">仅在此分组中显示应用</string>
+    <string name="remove">移除</string>
 </resources><!-- Chinese -->

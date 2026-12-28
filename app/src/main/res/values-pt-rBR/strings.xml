@@ -408,5 +408,6 @@ Para remover, deve ser ≤ 2</string>
     <string name="time_spent_min">%1$s min</string>
     <string name="time_spent_hour">%1$s h %2$s min</string>
     <string name="time_spent_under_minute">&lt;1 min</string>
-    <string name="folder_hide_locked_apps">Ocultar apps quando o grupo estiver bloqueado</string>
+    <string name="folder_show_apps_only_in_group">Mostrar aplicativos apenas neste grupo</string>
+    <string name="remove">Remover</string>
 </resources><!-- Portuguese -->

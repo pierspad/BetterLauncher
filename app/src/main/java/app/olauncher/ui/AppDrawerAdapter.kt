@@ -471,10 +471,10 @@ class AppDrawerAdapter(
 
     fun updateGroups(folders: List<Folder>, onCommitted: (() -> Unit)? = null) {
         drawerFolders = folders
-        privateGroupKeys = folders.asSequence().filter { it.locked && it.hideAppsWhenLocked }
+        privateGroupKeys = folders.asSequence().filter { it.locked || it.showAppsOnlyInGroup }
             .flatMap { it.apps.asSequence() }.toSet()
         concealedKeys = folders.asSequence().filter {
-            it.locked && it.hideAppsWhenLocked && !app.olauncher.helper.FolderLock.isUnlocked(it)
+            it.locked && !app.olauncher.helper.FolderLock.isUnlocked(it)
         }.flatMap { it.apps.asSequence() }.toSet()
         folderSections = buildFolderSections(folders, appsList)
         visibleFolderIdsSet = folderSections.filterIsInstance<AppModel.FolderHeader>()
@@ -986,6 +986,7 @@ class AppDrawerAdapter(
                     return@setOnLongClickListener true
                 if (appModel.appPackage.isNotEmpty()) {
                     val actions = ensureActionsBinding()
+                    actions.appDelete.setText(if (appModel is AppModel.PinnedShortcut) R.string.remove else R.string.delete)
                     actions.appDelete.alpha = when (
                         appModel is AppModel.PinnedShortcut || !root.context.isSystemApp(appModel.appPackage, appModel.user)
                     ) {

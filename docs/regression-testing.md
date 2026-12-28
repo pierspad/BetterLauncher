@@ -20,7 +20,8 @@ observable behavior that must survive future updates:
 - Moved settings remain searchable through their translated names and aliases.
 - Protected groups hide member apps from the flat drawer and from search while
   locked by default. Unlocking reveals members inside the group and in search;
-  relocking removes them again. The group option can retain visible locked apps.
+  relocking removes them again. Unprotected groups can independently show apps
+  only inside their group, while keeping them searchable.
   Membership in another group must not reveal a concealed app. Visibility policy
   survives backup/restore, with older protected groups defaulting to hidden.
 - Invalid backups leave the complete configuration and custom font intact.

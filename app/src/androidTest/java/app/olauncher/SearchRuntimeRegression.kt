@@ -127,9 +127,33 @@ fun runSearchRuntimeRegression(
         check(restored == folder)
         check(!app.olauncher.helper.FolderLock.isUnlocked(restored))
         val legacy = app.olauncher.data.Folder.listFromJson("""[{"id":"old","name":"Old","apps":[]}]""").single()
-        check(!legacy.locked && legacy.unlockMinutes == 5 && legacy.hideAppsWhenLocked)
-        folder.hideAppsWhenLocked = false
-        check(!app.olauncher.data.Folder.listFromJson(app.olauncher.data.Folder.listToJson(listOf(folder))).single().hideAppsWhenLocked)
+        check(!legacy.locked && legacy.unlockMinutes == 5 && !legacy.showAppsOnlyInGroup)
+        val oldPolicy = app.olauncher.data.Folder.listFromJson(
+            """[{"id":"old","name":"Old","locked":true,"hideAppsWhenLocked":false}]""").single()
+        check(oldPolicy.locked && !oldPolicy.showAppsOnlyInGroup)
+
+        folder.showAppsOnlyInGroup = true
+        check(app.olauncher.data.Folder.listFromJson(app.olauncher.data.Folder.listToJson(listOf(folder))).single().showAppsOnlyInGroup)
+    }
+    test("Unprotected groups can hide flat drawer duplicates without hiding search results") {
+        val folder = app.olauncher.data.Folder("category", "Category",
+            mutableListOf(camera.appPackage + "|" + camera.user))
+        val padding = AppModel.App("", null, "", "", user = Process.myUserHandle())
+        val grouped = listOf(AppModel.GroupsSection(false), AppModel.FolderHeader(folder.id, folder.name),
+            camera.copy(drawerGroupId = folder.id), AppModel.GroupsDivider)
+        lateinit var drawer: AppDrawerAdapter
+        onMain {
+            drawer = adapter(mutableListOf())
+            drawer.allowAutoLaunch = false
+            drawer.setAppList(mutableListOf(camera, chrome), listOf(folder))
+        }
+        awaitList(drawer, grouped + listOf(camera, chrome, padding))
+        onMain { folder.showAppsOnlyInGroup = true; drawer.updateGroups(listOf(folder)) }
+        awaitList(drawer, grouped + listOf(chrome, padding))
+        onMain { drawer.applyFilter("camera") }
+        awaitList(drawer, listOf(camera))
+        onMain { drawer.applyFilter(""); drawer.updateGroups(emptyList()) }
+        awaitList(drawer, listOf(camera, chrome, padding))
     }
     test("Private folder members follow lock state in search and stay inside their group") {
         val clicked = mutableListOf<AppModel>()
@@ -159,21 +183,6 @@ fun runSearchRuntimeRegression(
             onMain {
                 app.olauncher.helper.FolderLock.relock(folder.id)
                 drawer.updateGroups(listOf(folder))
-            }
-            awaitList(drawer, emptyList())
-            onMain {
-                folder.hideAppsWhenLocked = false
-                drawer.updateGroups(listOf(folder))
-            }
-            awaitList(drawer, listOf(camera))
-            onMain { drawer.applyFilter("") }
-            awaitList(drawer, listOf(AppModel.GroupsSection(false), header(), AppModel.GroupsDivider, camera, chrome, padding))
-            onMain {
-                folder.hideAppsWhenLocked = true
-                drawer.updateGroups(listOf(folder))
-                drawer.applyFilter("camera")
-                drawer.launchFirstInList()
-                check(clicked.isEmpty())
             }
             awaitList(drawer, emptyList())
             // A second unlocked group must not leak membership from a locked one.

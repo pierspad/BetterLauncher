@@ -25,7 +25,7 @@ object FolderProtectionUi {
         checked: Boolean,
         onChanged: (Boolean) -> Unit,
     ): SwitchCompat = SwitchCompat(context).apply {
-        text = context.getString(R.string.folder_hide_locked_apps)
+        text = context.getString(R.string.folder_show_apps_only_in_group)
         textSize = 16f
         FontHelper.applyTo(this)
         val color = context.getColorFromAttr(R.attr.primaryColor)
@@ -49,13 +49,10 @@ object FolderProtectionUi {
         setOnCheckedChangeListener { _, isChecked -> onChanged(isChecked) }
     }
 
-    fun createDialog(activity: FragmentActivity, folder: Folder, onConfirm: (Int) -> Unit): AlertDialog =
-        createDialog(activity, folder) { minutes, _ -> onConfirm(minutes) }
-
-    fun createDialog(activity: FragmentActivity, folder: Folder, onConfirm: (Int, Boolean) -> Unit): AlertDialog {
+    fun createDialog(activity: FragmentActivity, folder: Folder, onConfirm: (Int) -> Unit): AlertDialog {
         val content = DialogFolderProtectionBinding.inflate(activity.layoutInflater)
         content.folderName.text = folder.name
-        listOf(content.protectionTitle, content.folderName, content.hideAppsWhenLocked, content.protectButton, content.cancelButton)
+        listOf(content.protectionTitle, content.folderName, content.protectButton, content.cancelButton)
             .forEach { FontHelper.applyTo(it) }
         ViewCompat.setAccessibilityHeading(content.protectionTitle, true)
         val dialog = AlertDialog.Builder(activity).setView(content.root).create()
@@ -65,9 +62,6 @@ object FolderProtectionUi {
         val labels = listOf(R.string.folder_one_minute, R.string.folder_five_minutes,
             R.string.folder_fifteen_minutes, R.string.folder_until_screen_off)
         var selected = folder.unlockMinutes.takeIf { it in values } ?: 5
-        var hideApps = folder.hideAppsWhenLocked
-        content.hideAppsWhenLocked.isChecked = hideApps
-        content.hideAppsWhenLocked.setOnCheckedChangeListener { _, isChecked -> hideApps = isChecked }
         val rows = mutableListOf<AppCompatCheckedTextView>()
         labels.forEachIndexed { index, label ->
             val row = AppCompatCheckedTextView(activity).apply {
@@ -99,7 +93,7 @@ object FolderProtectionUi {
         content.cancelButton.setOnClickListener { dialog.dismiss() }
         content.protectButton.setOnClickListener {
             dialog.dismiss()
-            onConfirm(selected, hideApps)
+            onConfirm(selected)
         }
         return dialog
     }

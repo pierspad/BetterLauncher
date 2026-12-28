@@ -444,7 +444,7 @@ class AppDrawerFragment : Fragment() {
                     if (flag == Constants.FLAG_LAUNCH_APP || flag == Constants.FLAG_HIDDEN_APPS)
                         findNavController().popBackStack(R.id.mainFragment, false)
                     else
-                        findNavController().popBackStack()
+                        closeDrawer()
                 }
             },
             appInfoListener = {
@@ -500,7 +500,7 @@ class AppDrawerFragment : Fragment() {
 
                 prefs.hiddenApps = newSet
                 if (newSet.isEmpty())
-                    findNavController().popBackStack()
+                    closeDrawer()
                 if (prefs.firstHide) {
                     binding.search.hideKeyboard()
                     prefs.firstHide = false
@@ -854,7 +854,7 @@ class AppDrawerFragment : Fragment() {
             // FLAG_SET_HOME_APP_n == n, i.e. the flag *is* the home-slot location.
             if (flag in Constants.FLAG_SET_HOME_APP_1..Constants.FLAG_SET_HOME_APP_8)
                 prefs.setAppName(flag, name)
-            findNavController().popBackStack()
+            closeDrawer()
         }
     }
 
@@ -1038,16 +1038,14 @@ class AppDrawerFragment : Fragment() {
                     }
                 } else showFolderLockDuration(folder)
             }
-            if (folder.locked) {
-                val hideToggle = app.olauncher.helper.FolderProtectionUi.createHideAppsSwitch(
-                    list.context, folder.hideAppsWhenLocked
-                ) { hide ->
-                    folder.hideAppsWhenLocked = hide
-                    prefs.upsertFolder(folder)
-                    adapter.updateGroups(prefs.folders)
-                }
-                list.addView(hideToggle, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            val hideToggle = app.olauncher.helper.FolderProtectionUi.createHideAppsSwitch(
+                list.context, folder.showAppsOnlyInGroup
+            ) { hide ->
+                folder.showAppsOnlyInGroup = hide
+                prefs.upsertFolder(folder)
+                adapter.updateGroups(prefs.folders)
             }
+            list.addView(hideToggle, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
             action(R.string.edit_group_apps, R.drawable.ic_sc_grid) { editFolderApps(folder) }
             action(R.string.rename_folder, R.drawable.ic_rename) { showRenameFolderDialog(folder) }
             action(R.string.add_to_home, R.drawable.ic_sc_home) { showAddFolderToHomeDialog(folder) }
@@ -1056,12 +1054,11 @@ class AppDrawerFragment : Fragment() {
     }
 
     private fun showFolderLockDuration(folder: Folder) {
-        app.olauncher.helper.FolderProtectionUi.createDialog(requireActivity(), folder) { minutes, hideApps ->
+        app.olauncher.helper.FolderProtectionUi.createDialog(requireActivity(), folder) { minutes ->
             app.olauncher.helper.FolderLock.authenticate(requireActivity(), folder) {
                 if (_binding != null) {
                     folder.locked = true
                     folder.unlockMinutes = minutes
-                    folder.hideAppsWhenLocked = hideApps
                     app.olauncher.helper.FolderLock.relock(folder.id)
                     prefs.upsertFolder(folder)
                     adapter.updateGroups(prefs.folders)
@@ -1179,8 +1176,10 @@ class AppDrawerFragment : Fragment() {
         }
     }
 
+    private fun closeDrawer() = findNavController().popBackStack(R.id.appListFragment, true)
+
     private fun checkMessageAndExit() {
-        findNavController().popBackStack()
+        if (!closeDrawer()) return
         if (flag == Constants.FLAG_LAUNCH_APP)
             viewModel.checkForMessages.call()
     }

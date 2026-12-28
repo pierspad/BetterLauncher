@@ -60,6 +60,22 @@ fun runDrawerActionLayoutRegression(context: Context) {
                 }
             }
         }
+        if (language == "en" && scale == 1f) {
+            for (item in listOf(
+                AppModel.PinnedShortcut("Shortcut", null, context.packageName, "fixture", user = Process.myUserHandle()),
+                AppModel.App("App", null, context.packageName, "Main", user = Process.myUserHandle()),
+            )) {
+                holder.bind(Constants.FLAG_LAUNCH_APP, Gravity.START, Process.myUserHandle(), item,
+                    { false }, { false }, { 0 }, { 0L }, {}, {}, {}, { _, _ -> }, { _, _ -> }, {},
+                    canReorderGroupedApp = false, startGroupedAppDrag = {},
+                    moveGroupedAppUp = null, moveGroupedAppDown = null)
+                root.findViewById<View>(R.id.appTitle).performLongClick()
+                val expected = if (item is AppModel.PinnedShortcut) R.string.remove else R.string.delete
+                check(root.findViewById<TextView>(R.id.appDelete).text == themed.getString(expected)) {
+                    "A recycled row must distinguish removing shortcuts from uninstalling apps"
+                }
+            }
+        }
         if (language in listOf("it", "de", "ar") && scale == 1f) {
             val image = Bitmap.createBitmap(width, root.height, Bitmap.Config.ARGB_8888)
             root.draw(Canvas(image))

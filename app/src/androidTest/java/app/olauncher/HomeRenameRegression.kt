@@ -100,6 +100,20 @@ fun runHomeRenameUiRegression(instrumentation: Instrumentation) {
             check(prefs.getAppPackage(1) == app.appPackage && prefs.getAppActivityClassName(1) == app.activityClassName)
             check(Prefs(context).getHomeAppDisplayName(1) == label)
         }
+        main {
+            host.navController.navigate(R.id.action_mainFragment_to_appListFragment,
+                bundleOf(Constants.Key.FLAG to Constants.FLAG_LAUNCH_APP))
+        }
+        instrumentation.waitForIdleSync()
+        main {
+            val drawer = host.childFragmentManager.primaryNavigationFragment as AppDrawerFragment
+            val exit = AppDrawerFragment::class.java.getDeclaredMethod("checkMessageAndExit")
+                .apply { isAccessible = true }
+            exit.invoke(drawer)
+            check(host.navController.currentDestination?.id == R.id.mainFragment)
+            exit.invoke(drawer) // A late overscroll callback must not pop Home as well.
+            check(host.navController.currentDestination?.id == R.id.mainFragment)
+        }
     } finally {
         main {
             activity?.finish()
