@@ -13,6 +13,8 @@ internal class EdgeSwipeTracker(private val edge: Int) {
     private var settledAt = 0L
     var armed = false
         private set
+    var everArmed = false
+        private set
     var cancelled = false
         private set
     var fired = false
@@ -23,7 +25,7 @@ internal class EdgeSwipeTracker(private val edge: Int) {
     fun start(x: Float, y: Float, time: Long) {
         startX = x; startY = y; started = time
         anchorX = x; anchorY = y; settledAt = time
-        armed = false; cancelled = false; fired = false; maxMotion = 0f
+        armed = false; everArmed = false; cancelled = false; fired = false; maxMotion = 0f
     }
 
     fun move(x: Float, y: Float, time: Long) {
@@ -34,9 +36,16 @@ internal class EdgeSwipeTracker(private val edge: Int) {
         val distance = when (edge) { 0 -> dx; 1 -> -dx; else -> -dy }
         val sideways = if (edge == 2) abs(dx) else abs(dy)
         val threshold = if (edge == 2) 32f else 24f
+        if (edge != 2 && everArmed) {
+            // Hysteresis lets a side swipe cancel at the edge and arm again.
+            if (distance <= 16f) armed = false
+            else if (distance >= threshold) armed = true
+            return
+        }
         if (!armed) {
             if (time - started <= 1500 && distance >= threshold && sideways <= distance * 0.8f) {
                 armed = true
+                everArmed = true
                 anchorX = x; anchorY = y; settledAt = time
             }
         } else if (distance < threshold / 2 || sideways > distance * 1.2f) {

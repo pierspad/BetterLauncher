@@ -139,32 +139,46 @@ suspend fun getAppsList(
             for (profile in userManager.userProfiles) {
                 ensureActive()
                 if (isPrivateSpaceProfile(context, profile)) continue
-                for (app in launcherApps.getActivityList(null, profile)) {
-                    ensureActive()
-                    val appLabelShown = prefs.getAppRenameLabel(app.applicationInfo.packageName)
-                        .ifBlank { app.label.toString() }
-                    val appModel = AppModel.App(
-                        appLabel = appLabelShown,
-                        key = collator.getCollationKey(app.label.toString()),
-                        appPackage = app.applicationInfo.packageName,
-                        activityClassName = app.componentName.className,
-                        isNew = (System.currentTimeMillis() - app.firstInstallTime) < Constants.ONE_HOUR_IN_MILLIS,
-                        user = profile
-                    )
+                val activities = try {
+                    launcherApps.getActivityList(null, profile)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    e.printStackTrace()
+                    continue
+                }
+                for (app in activities) {
+                    try {
+                        ensureActive()
+                        val appLabelShown = prefs.getAppRenameLabel(app.applicationInfo.packageName)
+                            .ifBlank { app.label.toString() }
+                        val appModel = AppModel.App(
+                            appLabel = appLabelShown,
+                            key = collator.getCollationKey(app.label.toString()),
+                            appPackage = app.applicationInfo.packageName,
+                            activityClassName = app.componentName.className,
+                            isNew = (System.currentTimeMillis() - app.firstInstallTime) < Constants.ONE_HOUR_IN_MILLIS,
+                            user = profile
+                        )
 
-                    // if the current app is not OLauncher
-                    if (app.applicationInfo.packageName != BuildConfig.APPLICATION_ID) {
-                        // is this a hidden app?
-                        if (hiddenApps.contains(app.applicationInfo.packageName + "|" + profile.toString())) {
-                            if (includeHiddenApps) {
-                                appList.add(appModel)
-                            }
-                        } else {
-                            // this is a regular app
-                            if (includeRegularApps) {
-                                appList.add(appModel)
+                        // if the current app is not OLauncher
+                        if (app.applicationInfo.packageName != BuildConfig.APPLICATION_ID) {
+                            // is this a hidden app?
+                            if (hiddenApps.contains(app.applicationInfo.packageName + "|" + profile.toString())) {
+                                if (includeHiddenApps) {
+                                    appList.add(appModel)
+                                }
+                            } else {
+                                // this is a regular app
+                                if (includeRegularApps) {
+                                    appList.add(appModel)
+                                }
                             }
                         }
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        e.printStackTrace()
                     }
                 }
             }

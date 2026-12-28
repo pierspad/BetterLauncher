@@ -30,6 +30,24 @@ fun runGestureRecognitionRegression() {
     bottom.cancel()
     check(!bottom.takeHold(6800)) { "Cancelled or multi-touch streams must not open Recents" }
 
+    for (edge in 0..1) {
+        val side = EdgeSwipeTracker(edge)
+        val direction = if (edge == 0) 1f else -1f
+        side.start(0f, 0f, 0)
+        side.move(direction * 30f, 0f, 100)
+        check(side.armed && side.everArmed)
+        side.move(direction * 15f, 0f, 200)
+        check(!side.armed && side.everArmed && !side.cancelled) {
+            "Returning to the edge cancels Back without replaying a tap"
+        }
+        side.move(direction * 20f, 0f, 300)
+        check(!side.armed) { "Hysteresis must prevent jitter from rearming Back" }
+        side.move(direction * 30f, 100f, 2000)
+        check(side.armed) { "A recognized side gesture can rearm after a slow return" }
+        side.move(0f, 0f, 2100)
+        check(!side.armed && side.everArmed)
+    }
+
     val guard = GameNavigationGuard()
     guard.foreground("ordinary.app", false)
     check(guard.allow(2, 0))

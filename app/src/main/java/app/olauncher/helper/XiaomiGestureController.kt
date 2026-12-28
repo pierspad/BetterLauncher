@@ -236,14 +236,14 @@ internal class XiaomiGestureController(private val service: AccessibilityService
                     handler.removeCallbacks(hold)
                     if (tracker.armed && !tracker.cancelled && !tracker.fired && allowed()) {
                         navigate(if (edge == 2) GLOBAL_ACTION_HOME else GLOBAL_ACTION_BACK)
-                    } else if (!tracker.armed && !tracker.cancelled && !tracker.fired) {
+                    } else if (!tracker.everArmed && !tracker.cancelled && !tracker.fired) {
                         path.lineTo(event.rawX + 0.1f, event.rawY + 0.1f)
                         replaying = true
                         val generation = ++replayGeneration
                         val elapsed = (event.eventTime - time).coerceAtLeast(0L)
                         val tapSlop = android.view.ViewConfiguration.get(this@XiaomiGestureController).scaledTouchSlop / density
                         val click = tracker.maxMotion <= tapSlop && elapsed < android.view.ViewConfiguration.getLongPressTimeout()
-                        val duration = if (click) 60L else elapsed.coerceIn(50L, 3000L)
+                        val duration = if (click) 60L else elapsed.coerceIn(50L, 600L)
                         val gesture = GestureDescription.Builder()
                             .addStroke(GestureDescription.StrokeDescription(path, 0, duration)).build()
                         fun finish() {

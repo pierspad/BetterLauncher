@@ -30,6 +30,7 @@ class UnmatchedCloseEventGuardian(private val usageStatsManager: UsageStatsManag
 
         // Track whether the package is currently in foreground or background
         var open = false // Not open until opened
+        var resumedClass: String? = null
 
         while (events.hasNextEvent()) {
             events.getNextEvent(e)
@@ -45,6 +46,13 @@ class UnmatchedCloseEventGuardian(private val usageStatsManager: UsageStatsManag
                     // see EventLogWrapper
                     UsageEvents.Event.ACTIVITY_RESUMED, 4 -> {
                         open = true
+                        resumedClass = e.className
+                    }
+                    // Stopping an older activity must not close its resumed successor.
+                    UsageEvents.Event.ACTIVITY_STOPPED -> {
+                        if (e.timeStamp != event.timeStamp && e.className == resumedClass) {
+                            open = false
+                        }
                     }
                     UsageEvents.Event.ACTIVITY_PAUSED, 3 -> {
                         if (e.timeStamp != event.timeStamp) {
