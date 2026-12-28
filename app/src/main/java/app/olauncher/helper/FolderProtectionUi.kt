@@ -2,13 +2,14 @@ package app.olauncher.helper
 
 import android.content.Context
 import android.view.Gravity
+import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AlertDialog
-import androidx.appcompat.widget.AppCompatCheckedTextView
+import androidx.appcompat.widget.AppCompatRadioButton
 import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.ViewCompat
-import androidx.fragment.app.FragmentActivity
 import app.olauncher.R
 import app.olauncher.data.Folder
 import app.olauncher.databinding.DialogFolderProtectionBinding
@@ -49,46 +50,40 @@ object FolderProtectionUi {
         setOnCheckedChangeListener { _, isChecked -> onChanged(isChecked) }
     }
 
-    fun createDialog(activity: FragmentActivity, folder: Folder, onConfirm: (Int) -> Unit): AlertDialog {
-        val content = DialogFolderProtectionBinding.inflate(activity.layoutInflater)
+    fun createDialog(context: Context, folder: Folder, onConfirm: (Int) -> Unit): AlertDialog {
+        val content = DialogFolderProtectionBinding.inflate(LayoutInflater.from(context))
         content.folderName.text = folder.name
         listOf(content.protectionTitle, content.folderName, content.protectButton, content.cancelButton)
             .forEach { FontHelper.applyTo(it) }
         ViewCompat.setAccessibilityHeading(content.protectionTitle, true)
-        val dialog = AlertDialog.Builder(activity).setView(content.root).create()
+        val dialog = AlertDialog.Builder(context).setView(content.root).create()
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
         content.protectionScroll.clipToOutline = true
         val values = listOf(1, 5, 15, 0)
         val labels = listOf(R.string.folder_one_minute, R.string.folder_five_minutes,
             R.string.folder_fifteen_minutes, R.string.folder_until_screen_off)
         var selected = folder.unlockMinutes.takeIf { it in values } ?: 5
-        val rows = mutableListOf<AppCompatCheckedTextView>()
+        val durations = mutableMapOf<Int, Int>()
         labels.forEachIndexed { index, label ->
-            val row = AppCompatCheckedTextView(activity).apply {
+            val row = AppCompatRadioButton(context).apply {
+                id = View.generateViewId()
                 setText(label)
                 textSize = 16f
                 FontHelper.applyTo(this)
-                gravity = Gravity.CENTER_VERTICAL
-                setTextColor(context.getColorFromAttr(R.attr.primaryColor))
+                gravity = Gravity.START or Gravity.CENTER_VERTICAL
+                val color = context.getColorFromAttr(R.attr.primaryColor)
+                setTextColor(color)
+                buttonTintList = android.content.res.ColorStateList.valueOf(color)
                 minHeight = 52.dpToPx()
-                setPaddingRelative(10.dpToPx(), 12.dpToPx(), 10.dpToPx(), 12.dpToPx())
-                val background = android.util.TypedValue()
-                context.theme.resolveAttribute(android.R.attr.selectableItemBackground, background, true)
-                setBackgroundResource(background.resourceId)
-                isFocusable = true
-                isClickable = true
-                setOnClickListener {
-                    selected = values[index]
-                    rows.forEachIndexed { rowIndex, item ->
-                        item.isChecked = rowIndex == index
-                        item.checkMarkDrawable = if (item.isChecked) ContextCompat.getDrawable(activity, R.drawable.ic_check) else null
-                    }
-                }
-                isChecked = values[index] == selected
-                checkMarkDrawable = if (isChecked) ContextCompat.getDrawable(activity, R.drawable.ic_check) else null
+                setPaddingRelative(8.dpToPx(), 12.dpToPx(), 8.dpToPx(), 12.dpToPx())
+                compoundDrawablePadding = 12.dpToPx()
             }
-            rows.add(row)
+            durations[row.id] = values[index]
             content.durationOptions.addView(row, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            if (values[index] == selected) content.durationOptions.check(row.id)
+        }
+        content.durationOptions.setOnCheckedChangeListener { _, checkedId ->
+            durations[checkedId]?.let { selected = it }
         }
         content.cancelButton.setOnClickListener { dialog.dismiss() }
         content.protectButton.setOnClickListener {

@@ -37,11 +37,11 @@
     <string name="disable">إيقاف</string>
     <string name="not_working">لا يعمل؟</string>
     <string name="info">معلومات</string>
-    <string name="delete">يمسح</string>
+    <string name="delete">إلغاء التثبيت</string>
     <string name="text_size">حجم الخط</string>
     <string name="enabled">ممكّن</string>
     <string name="disabled">مُطفأ</string>
-    <string name="please_turn_on_double_tap_to_unlock">يرجى تشغيل النقر المزدوج لفتح القفل</string>
+    <string name="please_turn_on_double_tap_to_unlock">يرجى تفعيل النقر المزدوج لقفل الشاشة</string>
     <string name="launcher_failed_to_lock_device">فشل BetterLauncher في قفل الجهاز. يرجى التحقق من إعدادات التطبيق الخاص بك.</string>
     <string name="long_press_to_select_app">اضغط مطوّلًا لاختيار التطبيق</string>
     <string name="unable_to_open_app">تعذر فتح التطبيق</string>
@@ -52,10 +52,10 @@
     <string name="adapter_hide">يخفي</string>
     <string name="app_text_color">لون الخط</string>
     <string name="double_tap_to_lock_screen">انقر مرتين لقفل الشاشة</string>
-    <string name="admin_permission_message">يعد BetterLauncher باستخدام إذن قفل الشاشة بشكل مسؤول. لا يقوم BetterLauncher بجمع أو مشاركة أي بيانات.</string>
+    <string name="admin_permission_message">يتعهد BetterLauncher باستخدام إذن إمكانية الوصول بمسؤولية. لا يجمع BetterLauncher أي بيانات ولا يشاركها.</string>
     <string name="about">حول</string>
-    <string name="off">ﻻ</string>
-    <string name="on">نعم</string>
+    <string name="off">إيقاف</string>
+    <string name="on">تشغيل</string>
     <string name="black">أسود</string>
     <string name="white">أبيض</string>
     <string name="change_default_launcher">تغيير المشغل الافتراضي</string>
@@ -86,8 +86,7 @@
     <string name="welcome_to_olauncher_settings">مرحبًا بك في الإعدادات!\n\nتذكر، إذا كان لديك أي سؤال، فإن صفحة "حول" لدينا تحتوي على الإجابة.</string>
     <string name="rate_us_message">مرحبًا ، لن ترى هذه الرسالة مرة أخرى.
         \n\nإذا كنت تحب BetterLauncher ، فهل يمكنك أن تعطينا تصنيف 5 نجوم؟ يساعدنا ذلك على تحسين تصنيفنا ويجعلنا سعداء. شكرًا لك!</string>
-    <string name="share_message">مرحبا، نحن بحاجة لمساعدتكم! في العام الماضي تجاوزنا مليون عملية تنزيل. نريد هذا العام أن نصل إلى مليون آخرين ولكن لا يمكننا القيام بذلك بمفردنا.
-        \n\nهل تتفضل بمشاركة BetterLauncher مع أصدقائك، من فضلك؟ شكرا لك، ويوم رائع!</string>
+    <string name="share_message">نحتاج إلى مساعدتك! نؤمن بأن على الجميع معرفة BetterLauncher وفوائده، لكننا لا نستطيع فعل ذلك وحدنا.\n\nهل يمكنك مشاركة BetterLauncher مع أصدقائك وعائلتك ومتابعيك؟ شكرًا لدعمك! ❤</string>
     <string name="keyboard_message">مرحبًا ، لوحة المفاتيح هي أسرع طريقة للعثور على التطبيقات وتشغيلها في BetterLauncher. هل يمكننا أن نطلب منك الاحتفاظ بهذا الأمر لبضعة أيام أخرى ثم اتخاذ القرار؟ الاختيار دائما لك.</string>
     <string name="digital_wellbeing_message">إذا كنت تريد تعيين حدود زمنية لتطبيقات معينة، فيمكن أن تساعدك ميزة الرفاهية الرقمية في Android على القيام بذلك.
         \n\nيرجى البحث عن الرفاهية الرقمية في إعدادات هاتفك وتمكينها.</string>
@@ -100,7 +99,7 @@
     <string name="support_olauncher_for_free">ادعم BetterLauncher مجانًا باستخدام رابط الشراكة التابع لشركة Amazon.</string>
     <string name="support_olauncher_message">في كل مرة تشتري شيئًا باستخدام الرابط الخاص بنا ، نحصل على عمولة صغيرة. يرجى حفظ الرابط واستخدامه في أي وقت تتسوق فيه عبر الإنترنت. شكرًا لك!</string>
     <string name="open">افتح الرابط</string>
-    <string name="copy">ينسخ</string>
+    <string name="copy">نسخ</string>
     <string name="close">يغلق</string>
     <string name="not_now">ليس الآن</string>
     <string name="public_roadmap">خارطة طريق BetterLauncher العامة</string>
@@ -117,7 +116,7 @@
     <string name="swipe_left_app_enabled">التمرير لليسار مفعّل</string>
     <string name="swipe_right_app_enabled">التمرير لليمين مفعّل</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">هل تستخدم هاتفك أم أن هاتفك يستخدمك؟</string>
-    <string name="learn_more">تعلم أكثر</string>
+    <string name="learn_more">معرفة المزيد</string>
     <string name="did_you_know">هل كنت تعلم؟</string>
     <string name="leave_a_review">أخبرنا رأيك</string>
     <string name="review_message">BetterLauncher هو وسيظل دائمًا مجانيًا تمامًا. ليس لديها إعلانات. لا يجمع أي بيانات. والأهم من ذلك أنه يساعدك على تقليل وقت الشاشة والعيش حياة رقمية أكثر صحة.
@@ -221,12 +220,12 @@
     <string name="setting_airplane">وضع الطائرة</string>
     <string name="setting_data">الشبكة والانترنت</string>
     <string name="setting_nfc">نفك</string>
-    <string name="setting_display">عرض</string>
+    <string name="setting_display">الشاشة</string>
     <string name="setting_sound">صوت</string>
     <string name="setting_battery">بطارية</string>
     <string name="setting_apps">تطبيقات</string>
-    <string name="setting_storage">تخزين</string>
-    <string name="setting_location">موقع</string>
+    <string name="setting_storage">مساحة التخزين</string>
+    <string name="setting_location">الموقع</string>
     <string name="setting_security">حماية</string>
     <string name="setting_privacy">خصوصية</string>
     <string name="setting_accessibility">إمكانية الوصول</string>
@@ -393,17 +392,17 @@
     <string name="move_group_app_up">نقل التطبيق إلى أعلى المجموعة</string>
     <string name="move_group_app_down">نقل التطبيق إلى أسفل المجموعة</string>
     <string name="select_app">اختر تطبيقًا</string>
-    <string name="folder_lock">حماية المجلد</string>
+    <string name="folder_lock">حماية المجموعة</string>
     <string name="folder_remove_lock">إزالة الحماية</string>
-    <string name="folder_unlock_duration">إبقاء المجلد مفتوحًا لمدة</string>
+    <string name="folder_unlock_duration">إبقاء المجموعة مفتوحة لمدة</string>
     <string name="folder_one_minute">دقيقة واحدة</string>
     <string name="folder_five_minutes">5 دقائق</string>
     <string name="folder_fifteen_minutes">15 دقيقة</string>
     <string name="folder_until_screen_off">حتى إطفاء الشاشة</string>
-    <string name="folder_protection_description">افتح المجلد ببصمة إصبعك أو رمز PIN للجهاز. يُقفل المجلد مجددًا عند إطفاء الشاشة.</string>
-    <string name="folder_state_locked">مقفل</string>
-    <string name="folder_state_unlocked">مفتوح مؤقتًا</string>
-    <string name="folder_unlock">فتح المجلد</string>
+    <string name="folder_protection_description">افتح المجموعة ببصمة إصبعك أو رمز PIN للجهاز. اختر مدة بقائها مفتوحة. إطفاء الشاشة يقفلها مجددًا دائمًا.</string>
+    <string name="folder_state_locked">مقفلة</string>
+    <string name="folder_state_unlocked">مفتوحة مؤقتًا</string>
+    <string name="folder_unlock">فتح المجموعة</string>
     <string name="time_spent_min">%1$s د</string>
     <string name="time_spent_hour">%1$s س %2$s د</string>
     <string name="time_spent_under_minute">أقل من دقيقة</string>

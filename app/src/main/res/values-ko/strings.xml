@@ -51,8 +51,8 @@
     <string name="added_to_home">홈에 추가됨(슬롯 %d)</string>
     <string name="icons_alignment">아이콘 가로 정렬</string>
     <string name="down">다운</string>
-    <string name="swipe_left_app">왼쪽으로 넘길 앱</string>
-    <string name="swipe_right_app">오른쪽으로 넘길 앱</string>
+    <string name="swipe_left_app">왼쪽으로 스와이프할 때 열 앱</string>
+    <string name="swipe_right_app">오른쪽으로 스와이프할 때 열 앱</string>
     <string name="_0">0</string>
     <string name="_1">1</string>
     <string name="_2">2</string>
@@ -107,7 +107,7 @@
     <string name="disable">비활성화</string>
     <string name="not_working"><u>작동하지 않나요?</u></string>
     <string name="info">정보</string>
-    <string name="delete">제거</string>
+    <string name="delete">설치 제거</string>
     <string name="text_size">텍스트 크기</string>
     <string name="enabled">활성</string>
     <string name="disabled">비활성</string>
@@ -194,7 +194,7 @@
     <string name="app_limit_cooldown_title_new">%1$s - 천천히</string>
     <string name="app_limit_cooldown_message_new">쿨타임이 진행되는 동안에는 이 앱을 열 수 없습니다</string>
     <string name="app_limit_cooldown_reason_severe">심각한 처벌!\n차단 중에 앱을 열었습니다:\n+%1$d분 타이머에 추가</string>
-    <string name="app_limit_cooldown_reason_compulsiveness">강박 패널티!\n오프닝 No. 오늘 %1$d:\n%2$d분의 쿨다운</string>
+    <string name="app_limit_cooldown_reason_compulsiveness">반복 실행에 따른 추가 대기!\n오늘 %1$d번째 실행:\n대기 시간 %2$d분</string>
     <string name="change_language">언어 변경</string>
     <string name="language_automatic">자동(시스템 기본값)</string>
     <string name="preview_app_phone">전화</string>
@@ -225,7 +225,7 @@
     <string name="add_custom_font">글꼴 추가</string>
     <string name="remove_font">글꼴 제거</string>
     <string name="background_opacity">배경 불투명도</string>
-    <string name="home_contrast_protection">적응형 홈 대비</string>
+    <string name="home_contrast_protection">홈 화면 대비 자동 조절</string>
     <string name="opacity_home">홈 불투명도</string>
     <string name="opacity_drawer">앱 서랍 불투명도</string>
     <string name="search_drawer_title">서랍 검색</string>
@@ -234,7 +234,7 @@
     <string name="search_contacts_permission_needed">연락처 권한이 필요합니다</string>
     <string name="search_mode_title">검색 모드</string>
     <string name="search_mode_smart">정밀함</string>
-    <string name="search_mode_smart_desc">별도의 단어로 된 연속 조각, 순서: edd → Reddit; 톤 아일 → 양성자 메일</string>
+    <string name="search_mode_smart_desc">서로 다른 단어에서 연속된 글자 조각을 순서대로 찾습니다: edd → Reddit; ton ail → Proton Mail</string>
     <string name="search_mode_loose">유연성</string>
     <string name="search_mode_loose_desc">앱 라벨의 모든 문자와 일치합니다.</string>
     <string name="settings">설정</string>
@@ -247,7 +247,7 @@
     <string name="setting_sound">소리</string>
     <string name="setting_battery">배터리</string>
     <string name="setting_apps">앱</string>
-    <string name="setting_storage">저장</string>
+    <string name="setting_storage">저장공간</string>
     <string name="setting_location">위치</string>
     <string name="setting_security">보안</string>
     <string name="setting_privacy">프라이버시</string>
@@ -284,9 +284,9 @@
     <string name="settings_home_only_icons">홈 화면에 앱 이름을 표시하지 마세요</string>
     <string name="settings_use_colorful_icons">다채로운 아이콘을 사용하세요</string>
     <string name="settings_icons_title">아이콘</string>
-    <string name="accessibility_service_description">BetterLauncher는 선택적인 두 번 탭 화면 잠금 및 사용자가 구성하는 앱 제한에 Android AccessibilityService API를 사용합니다. \n\n그것은 포그라운드 앱 패키지 이름과 창 변경 이벤트에 액세스하여 제한된 앱이 열리거나 닫힐 때를 감지하고, 보기 정보(보기 유형 및 접근성 레이블)를 클릭하여 화면 잠금 동작을 인식합니다. 선택한 앱이 쿨다운 상태이면 홈 화면으로 돌아가 남은 쿨타임을 표시합니다. 앱 제한 설정 및 쿨다운 타임스탬프는 귀하의 기기에만 저장됩니다.\n\n접근성 데이터는 귀하의 기기에서 처리되며 서버로 전송되거나 제3자와 공유되지 않습니다. 이러한 기능 없이 런처 사용을 거부하고 계속하거나 Android 접근성 설정에서 언제든지 서비스를 비활성화할 수 있습니다.\nZ\n선택적 Xiaomi 제스처는 이와 동일한 서비스를 사용하여 가장자리 스와이프를 감지하고 뒤로, 홈 및 최근 항목을 수행합니다. 사용되지 않은 가장자리 터치는 로컬에서 재생됩니다. 추가적인 접근성 서비스는 필요하지 않습니다.</string>
+    <string name="accessibility_service_description">BetterLauncher는 선택 사항인 두 번 탭하여 화면 잠그기 기능과 사용자가 설정한 앱 사용 제한에 Android AccessibilityService API를 사용합니다.\n\n사용이 제한된 앱이 열리거나 닫히는 것을 감지하기 위해 현재 사용 중인 앱의 패키지 이름과 창 변경 이벤트에 접근합니다. 화면 잠금 동작을 인식하기 위해 탭한 뷰의 정보(뷰 유형 및 접근성 라벨)에도 접근합니다. 선택한 앱이 대기 시간 중이면 홈 화면으로 돌아가 남은 시간을 표시합니다. 앱 제한 설정과 대기 시간의 종료 시각은 기기에만 저장됩니다.\n\n접근성 데이터는 기기 내에서 처리되며 서버로 전송되거나 제3자와 공유되지 않습니다. 동의하지 않고도 이 기능들을 제외한 런처 기능을 계속 사용할 수 있으며, 언제든지 Android 접근성 설정에서 서비스를 끌 수 있습니다.\n\n선택 사항인 Xiaomi 제스처도 같은 서비스를 사용하여 가장자리 스와이프를 감지하고 뒤로, 홈, 최근 앱 동작을 수행합니다. 제스처로 사용되지 않은 가장자리 터치는 기기 내에서 다시 전달됩니다. 추가 접근성 서비스는 필요하지 않습니다.</string>
     <string name="accessibility_disclosure_title">접근성 서비스</string>
-    <string name="accessibility_disclosure_message">BetterLauncher는 선택적인 두 번 탭 화면 잠금 및 사용자가 구성하는 앱 제한에 Android AccessibilityService API를 사용합니다. \n\n그것은 포그라운드 앱 패키지 이름과 창 변경 이벤트에 액세스하여 제한된 앱이 열리거나 닫힐 때를 감지하고, 보기 정보(보기 유형 및 접근성 레이블)를 클릭하여 화면 잠금 동작을 인식합니다. 선택한 앱이 쿨다운 상태이면 홈 화면으로 돌아가 남은 쿨타임을 표시합니다. 앱 제한 설정 및 쿨다운 타임스탬프는 귀하의 기기에만 저장됩니다.\n\n접근성 데이터는 귀하의 기기에서 처리되며 서버로 전송되거나 제3자와 공유되지 않습니다. 이러한 기능 없이 런처 사용을 거부하고 계속하거나 Android 접근성 설정에서 언제든지 서비스를 비활성화할 수 있습니다.\nZ\n선택적 Xiaomi 제스처는 이와 동일한 서비스를 사용하여 가장자리 스와이프를 감지하고 뒤로, 홈 및 최근 항목을 수행합니다. 사용되지 않은 가장자리 터치는 로컬에서 재생됩니다. 추가적인 접근성 서비스는 필요하지 않습니다.</string>
+    <string name="accessibility_disclosure_message">BetterLauncher는 선택 사항인 두 번 탭하여 화면 잠그기 기능과 사용자가 설정한 앱 사용 제한에 Android AccessibilityService API를 사용합니다.\n\n사용이 제한된 앱이 열리거나 닫히는 것을 감지하기 위해 현재 사용 중인 앱의 패키지 이름과 창 변경 이벤트에 접근합니다. 화면 잠금 동작을 인식하기 위해 탭한 뷰의 정보(뷰 유형 및 접근성 라벨)에도 접근합니다. 선택한 앱이 대기 시간 중이면 홈 화면으로 돌아가 남은 시간을 표시합니다. 앱 제한 설정과 대기 시간의 종료 시각은 기기에만 저장됩니다.\n\n접근성 데이터는 기기 내에서 처리되며 서버로 전송되거나 제3자와 공유되지 않습니다. 동의하지 않고도 이 기능들을 제외한 런처 기능을 계속 사용할 수 있으며, 언제든지 Android 접근성 설정에서 서비스를 끌 수 있습니다.\n\n선택 사항인 Xiaomi 제스처도 같은 서비스를 사용하여 가장자리 스와이프를 감지하고 뒤로, 홈, 최근 앱 동작을 수행합니다. 제스처로 사용되지 않은 가장자리 터치는 기기 내에서 다시 전달됩니다. 추가 접근성 서비스는 필요하지 않습니다.</string>
     <string name="accessibility_disclosure_accept">동의합니다 — 설정 열기</string>
     <string name="accessibility_disclosure_decline">아니요</string>
     <string name="gestures_accessibility_message">두 번 탭하여 잠그면 Android의 접근성 서비스를 사용합니다. 또한 서비스를 활성화하면 BetterLauncher가 선택한 앱 쿨다운을 적용할 수 있습니다.\n\n두 기능은 모두 선택 사항입니다. 활성화하지 않고도 런처를 계속 사용할 수 있습니다. 활성화하기 전에 BetterLauncher는 서비스가 액세스하는 내용을 설명하고 귀하의 동의를 요청합니다.</string>
@@ -302,7 +302,7 @@
     <string name="navigation_settings">Xiaomi 네비게이션</string>
     <string name="background_access_message">두 번 탭 잠금, 앱 제한 및 선택한 Xiaomi 제스처를 사용하려면 Android 접근성에서 BetterLauncher 서비스만 켜세요. 이미 허용한 권한은 다시 사용됩니다. Android가 활성화를 차단하면 제한된 설정 허용을 사용하세요.\n\n기능이 작동하지 않으면 배터리 설정에서 제한 없음을, Xiaomi에서 자동 시작을 확인하세요. 상태 표시는 기기가 신뢰할 수 있는 자동 감지를 지원할 때만 나타납니다. 표시가 없다면 Android 또는 제조업체 설정에서 직접 확인하세요. 이 옵션은 런처의 기본 기능에 필요하지 않습니다.</string>
     <string name="xiaomi_gestures">제스처 지원 (Xiaomi)</string>
-    <string name="xiaomi_gestures_message">뒤로로 이동하려면 양쪽에서 안쪽으로 스와이프하고, 홈으로 이동하려면 아래에서 위로 스와이프하고, 최근 항목으로 이동하려면 위로 스와이프하고 잠시 기다립니다. 세 가지 동작을 모두 테스트할 때까지 세 개의 탐색 버튼을 유지하세요. \n\n 동작은 BetterLauncher의 기존 접근성 서비스를 사용하며 BetterLauncher가 기본 실행 프로그램이고 화면이 잠금 해제된 경우에만 작동합니다. 엣지 터치는 로컬에서 처리되며 일부 앱을 방해할 수 있습니다. 여기 또는 접근성에서 동작을 끌 수 있습니다.</string>
+    <string name="xiaomi_gestures_message">뒤로 가려면 양쪽 가장자리 중 한쪽에서 안쪽으로 스와이프하세요. 홈으로 가려면 아래에서 위로 스와이프하세요. 최근 앱을 열려면 위로 스와이프한 뒤 손가락을 잠시 멈추세요. 세 가지 제스처를 모두 시험할 때까지 3버튼 탐색을 유지하세요.\n\n제스처는 BetterLauncher의 기존 접근성 서비스를 사용하며, BetterLauncher가 기본 런처이고 화면 잠금이 해제되어 있을 때만 작동합니다. 가장자리 터치는 기기 내에서 처리되며 일부 앱의 동작에 영향을 줄 수 있습니다. 여기 또는 접근성 설정에서 제스처를 끌 수 있습니다.</string>
     <string name="background_access_short">접근성 가이드</string>
     <string name="accessibility_features">접근성 서비스</string>
     <string name="restricted_settings">제한된 설정 허용</string>
@@ -332,7 +332,7 @@
     <string name="widget_not_enough_space">홈 화면의 공간이 부족합니다</string>
     <string name="widget_size_scaled">%1$s · 맞춤 크기 조정</string>
     <string name="clock_appearance">홈 시계 및 날짜</string>
-    <string name="clock_hidden">히든</string>
+    <string name="clock_hidden">숨김</string>
     <string name="clock_visibility">보여주기</string>
     <string name="clock_date_and_time">날짜와 시간</string>
     <string name="clock_arrangement">레이아웃</string>
@@ -379,17 +379,17 @@
     <string name="move_group_app_up">그룹에서 앱 위로 이동</string>
     <string name="move_group_app_down">그룹에서 앱 아래로 이동</string>
     <string name="select_app">앱 선택</string>
-    <string name="folder_lock">폴더 보호</string>
+    <string name="folder_lock">그룹 보호</string>
     <string name="folder_remove_lock">보호 해제</string>
-    <string name="folder_unlock_duration">폴더 잠금 해제 유지 시간</string>
+    <string name="folder_unlock_duration">그룹 잠금 해제 유지 시간</string>
     <string name="folder_one_minute">1분</string>
     <string name="folder_five_minutes">5분</string>
     <string name="folder_fifteen_minutes">15분</string>
     <string name="folder_until_screen_off">화면이 꺼질 때까지</string>
-    <string name="folder_protection_description">지문 또는 기기 PIN으로 잠금을 해제합니다. 화면이 꺼지면 폴더가 다시 잠깁니다.</string>
+    <string name="folder_protection_description">지문 또는 기기 PIN으로 그룹 잠금을 해제합니다. 잠금 해제를 유지할 시간을 선택하세요. 화면이 꺼지면 그룹이 항상 다시 잠깁니다.</string>
     <string name="folder_state_locked">잠김</string>
     <string name="folder_state_unlocked">일시적으로 잠금 해제됨</string>
-    <string name="folder_unlock">폴더 잠금 해제</string>
+    <string name="folder_unlock">그룹 잠금 해제</string>
     <string name="time_spent_min">%1$s분</string>
     <string name="time_spent_hour">%1$s시간 %2$s분</string>
     <string name="time_spent_under_minute">1분 미만</string>

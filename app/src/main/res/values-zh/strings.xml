@@ -21,20 +21,20 @@
     <string name="accessibility_disclosure">请在您设备的设置中打开 BetterLauncher 的辅助服务，以启用双击锁屏或主页键显示最近应用手势。
         \n\n请注意，此服务仅用于这些手势。我们的辅助服务不会收集或共享任何数据。</string>
     <string name="accept">接受</string>
-    <string name="permission">允许</string>
+    <string name="permission">权限</string>
     <string name="double_tap_lock">双击即可锁定</string>
     <string name="enable">启用</string>
     <string name="disable">禁用</string>
     <string name="not_working"><u>不工作？</u></string>
     <string name="info">信息</string>
-    <string name="delete">删除</string>
+    <string name="delete">卸载</string>
     <string name="text_size">字体大小</string>
     <string name="enabled">启用</string>
     <string name="disabled">禁用</string>
     <string name="please_turn_on_double_tap_to_unlock">请打开双击以锁定</string>
     <string name="launcher_failed_to_lock_device">BetterLauncher 无法锁定设备。 请检查您的应用程序设置。</string>
     <string name="long_press_to_select_app">长按选择应用程序</string>
-    <string name="unable_to_open_app">无法打开应用程序信息</string>
+    <string name="unable_to_open_app">无法打开应用</string>
     <string name="copied">已复制</string>
     <string name="system_app_cannot_delete">系统应用，无法删除</string>
     <string name="type_a_new_app_name_first">首先输入新的应用程序名称</string>
@@ -42,10 +42,10 @@
     <string name="adapter_hide">隐藏</string>
     <string name="app_text_color">文字颜色</string>
     <string name="double_tap_to_lock_screen">双击即可锁定</string>
-    <string name="admin_permission_message">BetterLauncher 承诺负责任地使用锁屏权限。 BetterLauncher 不收集或共享任何数据。</string>
+    <string name="admin_permission_message">BetterLauncher 承诺负责任地使用无障碍权限，不收集或分享任何数据。</string>
     <string name="about">关于</string>
-    <string name="off">否</string>
-    <string name="on">是</string>
+    <string name="off">关闭</string>
+    <string name="on">开启</string>
     <string name="black">黑色</string>
     <string name="white">白色</string>
     <string name="change_default_launcher">更改默认启动器</string>
@@ -53,7 +53,7 @@
     <string name="share">分享</string>
     <string name="share_now">分享</string>
     <string name="rate">评分</string>
-    <string name="rate_now">评分</string>
+    <string name="rate_now">立即评分</string>
     <string name="follow">关注</string>
     <string name="email">电子邮件</string>
 
@@ -65,8 +65,8 @@
     <string name="right">右对齐</string>
     <string name="center">居中</string>
     <string name="home_layout_alignment">应用对齐方式</string>
-    <string name="swipe_left_app">向左滑动应用程序</string>
-    <string name="swipe_right_app">向右滑动应用程序</string>
+    <string name="swipe_left_app">向左滑动时打开的应用</string>
+    <string name="swipe_right_app">向右滑动时打开的应用</string>
     <string name="_0">0</string>
     <string name="_1">1</string>
     <string name="_2">2</string>
@@ -87,8 +87,7 @@
         \n\n请记住，如果您有任何问题，我们的“关于”页面有答案。</string>
     <string name="rate_us_message">您好，您不会再看到此消息。
         \n\n如果您喜欢 BetterLauncher，能给我们一个 5 星评价吗？ 它帮助我们提高排名并使我们高兴。 谢谢你！</string>
-    <string name="share_message">你好，我们需要你的帮助！去年我们的下载量突破了一百万次。今年我们希望再增加一百万，但我们无法单独做到这一点。
-        \n\n您能与您的朋友分享 BetterLauncher 吗？谢谢您，祝您有美好的一天！</string>
+    <string name="share_message">我们需要您的帮助！我们希望让每个人都了解 BetterLauncher 及其优点，但仅靠我们自己还不够。\n\n您愿意向朋友、家人和关注者分享 BetterLauncher 吗？感谢您的支持！❤</string>
     <string name="keyboard_message">您好，键盘是在 BetterLauncher 中查找和启动应用程序的最快方式。我们可以要求您再保留几天?
         \n\n然后再决定吗？选择权永远在你手中。</string>
     <string name="digital_wellbeing_message">如果您想为某些应用程序设置时间限制，Android 的数字健康功能可以帮助您做到这一点。
@@ -116,10 +115,10 @@
     <string name="app_not_found">找不到应用程序</string>
     <string name="unable_to_launch_app">无法启动应用程序</string>
     <string name="search_for_Launcher_or_home_app">搜索启动器或家庭应用程序</string>
-    <string name="swipe_left_app_enabled">向左滑动应用程序启用</string>
-    <string name="swipe_right_app_enabled">向右滑动应用程序启用</string>
-    <string name="swipe_left_app_disabled">向左滑动应用程序已禁用</string>
-    <string name="swipe_right_app_disabled">向右滑动应用程序已禁用</string>
+    <string name="swipe_left_app_enabled">已启用向左滑动打开应用</string>
+    <string name="swipe_right_app_enabled">已启用向右滑动打开应用</string>
+    <string name="swipe_left_app_disabled">已停用向左滑动打开应用</string>
+    <string name="swipe_right_app_disabled">已停用向右滑动打开应用</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">是你在用手机，还是手机在用你？</string>
     <string name="learn_more">了解更多</string>
     <string name="screen_time">屏幕时间</string>
@@ -163,19 +162,19 @@
     <string name="widget_bind_failed">无法添加小部件</string>
     <string name="widget_requires_default_launcher">将 BetterLauncher 设置为默认启动器以添加小部件</string>
     <string name="home_icons_count">最喜欢的应用程序图标</string>
-    <string name="group">团体</string>
+    <string name="group">分组</string>
     <string name="drawer_groups">分组</string>
-    <string name="add_to_group">添加到群组</string>
+    <string name="add_to_group">添加到分组</string>
     <string name="new_folder">新组…</string>
-    <string name="folder_name">团体名称</string>
+    <string name="folder_name">分组名称</string>
     <string name="create">创造</string>
-    <string name="rename_folder">重命名组</string>
-    <string name="delete_folder">删除群组</string>
+    <string name="rename_folder">重命名分组</string>
+    <string name="delete_folder">删除分组</string>
     <string name="add_to_home">添加到主屏幕</string>
     <string name="choose_home_position">选择起始位置</string>
-    <string name="folder_deleted">群组已删除</string>
-    <string name="folder_is_empty">该组是空的</string>
-    <string name="manage_group">管理群组</string>
+    <string name="folder_deleted">分组已删除</string>
+    <string name="folder_is_empty">此分组为空</string>
+    <string name="manage_group">管理分组</string>
     <string name="move_group_up">上移分组</string>
     <string name="move_group_down">下移分组</string>
     <string name="set_up_screen_lock_for_app_lock">请在您的设备设置中设置屏幕锁定（PIN、图案或密码）以锁定应用程序。</string>
@@ -224,12 +223,12 @@
     <string name="setting_airplane">飞行模式</string>
     <string name="setting_data">网络与互联网</string>
     <string name="setting_nfc">近场通信</string>
-    <string name="setting_display">展示</string>
+    <string name="setting_display">显示</string>
     <string name="setting_sound">声音</string>
     <string name="setting_battery">电池</string>
     <string name="setting_apps">应用程序</string>
-    <string name="setting_storage">贮存</string>
-    <string name="setting_location">地点</string>
+    <string name="setting_storage">存储</string>
+    <string name="setting_location">位置信息</string>
     <string name="setting_security">安全</string>
     <string name="setting_privacy">隐私</string>
     <string name="setting_accessibility">无障碍</string>
@@ -396,17 +395,17 @@
     <string name="move_group_app_up">在分组中上移应用</string>
     <string name="move_group_app_down">在分组中下移应用</string>
     <string name="select_app">选择应用</string>
-    <string name="folder_lock">保护文件夹</string>
+    <string name="folder_lock">保护分组</string>
     <string name="folder_remove_lock">移除保护</string>
-    <string name="folder_unlock_duration">保持文件夹解锁时长</string>
+    <string name="folder_unlock_duration">保持分组解锁时长</string>
     <string name="folder_one_minute">1 分钟</string>
     <string name="folder_five_minutes">5 分钟</string>
     <string name="folder_fifteen_minutes">15 分钟</string>
     <string name="folder_until_screen_off">直到屏幕关闭</string>
-    <string name="folder_protection_description">使用指纹或设备 PIN 码解锁。屏幕关闭时，文件夹会重新锁定。</string>
+    <string name="folder_protection_description">使用指纹或设备 PIN 码解锁分组。请选择保持解锁的时长。屏幕关闭时，分组始终会重新锁定。</string>
     <string name="folder_state_locked">已锁定</string>
     <string name="folder_state_unlocked">已暂时解锁</string>
-    <string name="folder_unlock">解锁文件夹</string>
+    <string name="folder_unlock">解锁分组</string>
     <string name="time_spent_min">%1$s分钟</string>
     <string name="time_spent_hour">%1$s小时%2$s分钟</string>
     <string name="time_spent_under_minute">不足1分钟</string>

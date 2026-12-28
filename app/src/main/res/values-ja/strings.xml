@@ -32,18 +32,18 @@
     <string name="accept">受け入れる</string>
     <string name="permission">許可</string>
     <string name="double_tap_lock">ダブルタップしてロックします</string>
-    <string name="enable">有効</string>
+    <string name="enable">有効にする</string>
     <string name="disable">無効にする</string>
     <string name="not_working"><u>機能しない場合</u></string>
     <string name="info">情報</string>
-    <string name="delete">消去</string>
+    <string name="delete">アンインストール</string>
     <string name="text_size">文字サイズ</string>
     <string name="enabled">有効</string>
     <string name="disabled">無効</string>
     <string name="please_turn_on_double_tap_to_unlock">ダブルタップしてロックをオンにしてください</string>
     <string name="launcher_failed_to_lock_device">BetterLauncher がデバイスをロックできませんでした。 アプリの設定を確認してください。</string>
     <string name="long_press_to_select_app">長押ししてアプリを選択します</string>
-    <string name="unable_to_open_app">アプリ情報を開けません</string>
+    <string name="unable_to_open_app">アプリを開けません</string>
     <string name="copied">コピーされました</string>
     <string name="system_app_cannot_delete">システムアプリ、削除できません</string>
     <string name="type_a_new_app_name_first">最初に新しいアプリ名を入力します</string>
@@ -51,7 +51,7 @@
     <string name="adapter_hide">隠れる</string>
     <string name="app_text_color">テキストの色</string>
     <string name="double_tap_to_lock_screen">ダブルタップしてロックします</string>
-    <string name="admin_permission_message">BetterLauncher は、ロック画面のアクセス許可を責任を持って使用することを約束します。 BetterLauncher はデータを収集または共有しません。</string>
+    <string name="admin_permission_message">BetterLauncher はユーザー補助の権限を責任を持って使用します。データの収集や共有は行いません。</string>
     <string name="about">アバウト</string>
     <string name="off">オフ</string>
     <string name="on">オン</string>
@@ -61,8 +61,8 @@
     <string name="privacy">プライバシー</string>
     <string name="share">共有</string>
     <string name="share_now">共有</string>
-    <string name="rate">レート</string>
-    <string name="rate_now">レート</string>
+    <string name="rate">評価する</string>
+    <string name="rate_now">今すぐ評価</string>
     <string name="follow">従う</string>
     <string name="email">Eメール</string>
 
@@ -74,8 +74,8 @@
     <string name="right">右</string>
     <string name="center">中心</string>
     <string name="home_layout_alignment">アプリの調整</string>
-    <string name="swipe_left_app">アプリを左にスワイプ</string>
-    <string name="swipe_right_app">アプリを右にスワイプ</string>
+    <string name="swipe_left_app">左スワイプで開くアプリ</string>
+    <string name="swipe_right_app">右スワイプで開くアプリ</string>
     <string name="auto_show_keyboard">キーボードの自動表示</string>
     <string name="hide">隠れる</string>
     <string name="status_bar">ステータスバーを表示する</string>
@@ -86,8 +86,7 @@
     <string name="welcome_to_olauncher_settings">設定へようこそ！
         \n\n質問がある場合は、私たちの「About」ページに答えがありますので、覚えておいてください。</string>
     <string name="rate_us_message">ねえ、BetterLauncher は役に立つと思いますか? 「はい」の場合、5 つ星の評価が私たちをサポートする最善の方法です。\n\nありがとう、もうこれを見ることはないだろう。</string>
-    <string name="share_message">こんにちは、あなたの助けが必要です!昨年、ダウンロード数が 100 万件を突破しました。今年はさらに 100 万人を達成したいと考えていますが、私たちだけでは達成できません。
-        \n\nBetterLauncher をお友達と共有していただけますか?ありがとう、そして素晴らしい一日をお過ごしください!</string>
+    <string name="share_message">ご協力をお願いします！BetterLauncher とその魅力を多くの方に知っていただきたいのですが、私たちだけでは実現できません。\n\n友人や家族、フォロワーに BetterLauncher を紹介していただけませんか？ご支援ありがとうございます！❤</string>
     <string name="keyboard_message">こんにちは、キーボードは BetterLauncher でアプリを見つけて起動する最も速い方法です。もう数日間これをオンにしてから判断していただくようお願いできますか?選択は常にあなた次第です。</string>
     <string name="digital_wellbeing_message">特定のアプリに時間制限を設定したい場合は、Android の Digital Wellbeing 機能を使用すると便利です。
         \n\n携帯電話の設定で Digital Wellbeing を検索し、有効にしてください。</string>
@@ -114,11 +113,11 @@
     <string name="app_not_found">アプリが見つかりません</string>
     <string name="unable_to_launch_app">アプリを起動できません</string>
     <string name="search_for_Launcher_or_home_app">ランチャーまたはホームアプリを検索する</string>
-    <string name="swipe_left_app_enabled">アプリを左にスワイプ有効化</string>
-    <string name="swipe_right_app_enabled">アプリを右にスワイプ有効</string>
-    <string name="swipe_left_app_disabled">左にスワイプするとアプリが無効になります</string>
+    <string name="swipe_left_app_enabled">左スワイプでアプリを開く機能が有効です</string>
+    <string name="swipe_right_app_enabled">右スワイプでアプリを開く機能が有効です</string>
+    <string name="swipe_left_app_disabled">左スワイプでアプリを開く機能が無効です</string>
     <string name="screen_time">スクリーンタイム</string>
-    <string name="swipe_right_app_disabled">アプリを右にスワイプすると無効になります</string>
+    <string name="swipe_right_app_disabled">右スワイプでアプリを開く機能が無効です</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">あなたは電話を使っていますか、それともあなたの電話があなたを使っていますか？</string>
     <string name="learn_more">もっと詳しく知る</string>
     <string name="did_you_know">知っていましたか？</string>
@@ -394,17 +393,17 @@
     <string name="move_group_app_up">グループ内でアプリを上へ移動</string>
     <string name="move_group_app_down">グループ内でアプリを下へ移動</string>
     <string name="select_app">アプリを選択</string>
-    <string name="folder_lock">フォルダを保護</string>
+    <string name="folder_lock">グループを保護</string>
     <string name="folder_remove_lock">保護を解除</string>
-    <string name="folder_unlock_duration">ロック解除の有効期間</string>
+    <string name="folder_unlock_duration">グループのロック解除の有効期間</string>
     <string name="folder_one_minute">1分</string>
     <string name="folder_five_minutes">5分</string>
     <string name="folder_fifteen_minutes">15分</string>
     <string name="folder_until_screen_off">画面がオフになるまで</string>
-    <string name="folder_protection_description">指紋または端末のPINでロックを解除します。画面がオフになると、フォルダは再びロックされます。</string>
+    <string name="folder_protection_description">指紋または端末のPINでグループのロックを解除します。ロック解除を維持する時間を選んでください。画面がオフになると、グループは必ず再びロックされます。</string>
     <string name="folder_state_locked">ロック中</string>
     <string name="folder_state_unlocked">一時的にロック解除中</string>
-    <string name="folder_unlock">フォルダのロックを解除</string>
+    <string name="folder_unlock">グループのロックを解除</string>
     <string name="time_spent_min">%1$s分</string>
     <string name="time_spent_hour">%1$s時間%2$s分</string>
     <string name="time_spent_under_minute">1分未満</string>

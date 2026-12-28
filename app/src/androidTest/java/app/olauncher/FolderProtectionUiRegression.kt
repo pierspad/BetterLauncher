@@ -1,11 +1,15 @@
 package app.olauncher
 
 import android.content.Intent
+import android.content.res.Configuration
+import android.view.ContextThemeWrapper
+import android.view.View
+import java.util.Locale
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.view.Gravity
 import android.widget.FrameLayout
-import androidx.appcompat.widget.AppCompatCheckedTextView
+import androidx.appcompat.widget.AppCompatRadioButton
 import androidx.core.view.ViewCompat
 import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
@@ -30,11 +34,24 @@ fun runFolderProtectionUiRegression(instrumentation: android.app.Instrumentation
         var confirmed: Int? = null
         main {
             dialog = FolderProtectionUi.createDialog(activity, folder) { confirmed = it }.also { it.show() }
-            val options = dialog!!.findViewById<android.widget.LinearLayout>(R.id.durationOptions)!!
-            check((options.getChildAt(1) as AppCompatCheckedTextView).isChecked)
+            val options = dialog!!.findViewById<android.widget.RadioGroup>(R.id.durationOptions)!!
+            check(options.childCount == 4)
+            check((0 until options.childCount).all {
+                val radio = options.getChildAt(it) as AppCompatRadioButton
+                radio.buttonDrawable != null && radio.id != android.view.View.NO_ID
+            })
+            check((options.getChildAt(1) as AppCompatRadioButton).isChecked)
             options.getChildAt(2).performClick()
-            check((options.getChildAt(2) as AppCompatCheckedTextView).isChecked)
-            check(!(options.getChildAt(1) as AppCompatCheckedTextView).isChecked)
+            check((options.getChildAt(2) as AppCompatRadioButton).isChecked)
+            check(!(options.getChildAt(1) as AppCompatRadioButton).isChecked)
+            for (index in 0 until options.childCount) {
+                options.getChildAt(index).performClick()
+                check((0 until options.childCount).count {
+                    (options.getChildAt(it) as AppCompatRadioButton).isChecked
+                } == 1) { "Unlock duration must be a single exclusive choice" }
+                check(options.checkedRadioButtonId == options.getChildAt(index).id)
+            }
+
             check(folder.unlockMinutes == 5 && confirmed == null)
             dialog!!.findViewById<android.view.View>(R.id.cancelButton)!!.performClick()
             check(confirmed == null)
@@ -51,7 +68,7 @@ fun runFolderProtectionUiRegression(instrumentation: android.app.Instrumentation
                 bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
             }
             bitmap.recycle()
-            val options = dialog!!.findViewById<android.widget.LinearLayout>(R.id.durationOptions)!!
+            val options = dialog!!.findViewById<android.widget.RadioGroup>(R.id.durationOptions)!!
             options.getChildAt(3).performClick()
             dialog!!.findViewById<android.view.View>(R.id.protectButton)!!.performClick()
             check(confirmed == 0 && !folder.locked && folder.unlockMinutes == 5)
@@ -61,6 +78,49 @@ fun runFolderProtectionUiRegression(instrumentation: android.app.Instrumentation
             check(manageToggle.isChecked)
             manageToggle.performClick()
             check(!manageToggle.isChecked && toggledHide == false)
+
+            val languages = listOf("en", "ar", "bn", "ca", "de", "es-ES", "es-US", "fr", "he", "hi", "hr", "hu",
+                "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "sv", "tr", "uk", "zh")
+            val durationLabels = listOf(R.string.folder_one_minute, R.string.folder_five_minutes,
+                R.string.folder_fifteen_minutes, R.string.folder_until_screen_off)
+            for (language in languages) for (scale in listOf(1f, 2f)) {
+                val config = Configuration(activity.resources.configuration).apply {
+                    setLocale(Locale.forLanguageTag(language))
+                    fontScale = scale
+                }
+                val localized = ContextThemeWrapper(activity.createConfigurationContext(config), R.style.AppTheme)
+                val variant = FolderProtectionUi.createDialog(localized, folder) {}.apply { create() }
+                try {
+                    val root = variant.window!!.decorView
+                    root.layoutDirection = config.layoutDirection
+                    val width = (320 * localized.resources.displayMetrics.density).toInt()
+                    val height = (640 * localized.resources.displayMetrics.density).toInt()
+                    root.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
+                        View.MeasureSpec.makeMeasureSpec(height, View.MeasureSpec.EXACTLY))
+                    root.layout(0, 0, width, height)
+                    val options = variant.findViewById<android.widget.RadioGroup>(R.id.durationOptions)!!
+                    for (index in durationLabels.indices) {
+                        val radio = options.getChildAt(index) as AppCompatRadioButton
+                        check(radio.text == localized.getString(durationLabels[index]))
+                        check(radio.compoundPaddingStart > radio.paddingStart) {
+                            "Radio indicator must precede the label, including RTL: $language"
+                        }
+                        val layout = checkNotNull(radio.layout)
+                        check((0 until layout.lineCount).none { layout.getEllipsisCount(it) > 0 })
+                        check(layout.height <= radio.height - radio.compoundPaddingTop - radio.compoundPaddingBottom) {
+                            "Clipped duration: $language at $scale"
+                        }
+                    }
+                    if (language in listOf("it", "ar", "de") && scale == 1f) {
+                        val image = Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888)
+                        root.draw(Canvas(image))
+                        java.io.File(activity.cacheDir, "group-duration-$language.png").outputStream().use {
+                            image.compress(Bitmap.CompressFormat.PNG, 100, it)
+                        }
+                        image.recycle()
+                    }
+                } finally { variant.dismiss() }
+            }
 
             val adapter = AppDrawerAdapter(Constants.FLAG_LAUNCH_APP, Gravity.START,
                 appClickListener = {}, appInfoListener = {}, appDeleteListener = {},

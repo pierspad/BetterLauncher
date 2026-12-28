@@ -35,14 +35,14 @@
     <string name="disable">Wyłącz</string>
     <string name="not_working"><u>Nie działa?</u></string>
     <string name="info">Informacje</string>
-    <string name="delete">Usuń</string>
+    <string name="delete">Odinstaluj</string>
     <string name="text_size">Rozmiar czcionki</string>
     <string name="enabled">Włączony</string>
     <string name="disabled">Wyłączony</string>
     <string name="please_turn_on_double_tap_to_unlock">Włącz podwójne dotknięcie, aby zablokować</string>
     <string name="launcher_failed_to_lock_device">BetterLauncherowi nie udało się zablokować urządzenia. Sprawdź ustawienia aplikacji.</string>
     <string name="long_press_to_select_app">Naciśnij długo, aby wybrać aplikację</string>
-    <string name="unable_to_open_app">Nie można otworzyć informacji o aplikacji</string>
+    <string name="unable_to_open_app">Nie można otworzyć aplikacji</string>
     <string name="copied">Skopiowane</string>
     <string name="system_app_cannot_delete">Aplikacja systemowa, nie można usunąć</string>
     <string name="type_a_new_app_name_first">Najpierw wpisz nową nazwę aplikacji</string>
@@ -50,10 +50,10 @@
     <string name="adapter_hide">Ukryj</string>
     <string name="app_text_color">Kolor tekstu</string>
     <string name="double_tap_to_lock_screen">Kliknij dwukrotnie, aby zablokować</string>
-    <string name="admin_permission_message">BetterLauncher obiecuje odpowiedzialnie korzystać z uprawnień blokady ekranu. BetterLauncher nie gromadzi ani nie udostępnia żadnych danych.</string>
+    <string name="admin_permission_message">BetterLauncher zobowiązuje się odpowiedzialnie korzystać z uprawnień ułatwień dostępu. BetterLauncher nie gromadzi ani nie udostępnia danych.</string>
     <string name="about">Informacje</string>
-    <string name="off">Nie</string>
-    <string name="on">Tak</string>
+    <string name="off">Wyłączone</string>
+    <string name="on">Włączone</string>
     <string name="black">Czarny</string>
     <string name="white">Biały</string>
     <string name="change_default_launcher">Zmień domyślny program uruchamiający</string>
@@ -61,7 +61,7 @@
     <string name="share">Udostępnij</string>
     <string name="share_now">Udostępnij</string>
     <string name="rate">Oceń</string>
-    <string name="rate_now">Oceń</string>
+    <string name="rate_now">Oceń teraz</string>
     <string name="follow">Śledź</string>
     <string name="email">E-mail</string>
 
@@ -73,8 +73,8 @@
     <string name="right">Prawo</string>
     <string name="center">Środek</string>
     <string name="home_layout_alignment">Wyrównanie aplikacji</string>
-    <string name="swipe_left_app">Przesuń w lewo aplikację</string>
-    <string name="swipe_right_app">Przesuń w prawo aplikację</string>
+    <string name="swipe_left_app">Aplikacja otwierana gestem w lewo</string>
+    <string name="swipe_right_app">Aplikacja otwierana gestem w prawo</string>
     <string name="auto_show_keyboard">Automatyczne wyświetlanie klawiatury</string>
     <string name="hide">Ukryj</string>
     <string name="status_bar">Pokaż pasek stanu</string>
@@ -85,8 +85,7 @@
     <string name="welcome_to_olauncher_settings">Witamy w ustawieniach!
         \n\nPamiętaj, jeśli masz jakiekolwiek pytania, nasza strona „O nas” ma odpowiedź.</string>
     <string name="rate_us_message">Hej, czy uważasz, że BetterLauncher jest przydatny? Jeśli tak, ocena 5 gwiazdek to najlepszy sposób, aby nas wesprzeć.\n\nDziękuję i więcej tego nie zobaczysz.</string>
-    <string name="share_message">Cześć, potrzebujemy Twojej pomocy! W zeszłym roku przekroczyliśmy milion pobrań. W tym roku chcemy dotrzeć do kolejnego miliona, ale sami nie możemy tego zrobić.
-        \n\nCzy byłbyś tak miły i udostępnił BetterLauncher swoim znajomym? Dziękuję i życzę cudownego dnia!</string>
+    <string name="share_message">Potrzebujemy Twojej pomocy! Chcemy, aby każdy poznał BetterLauncher i jego zalety, ale sami tego nie osiągniemy.\n\nCzy możesz udostępnić BetterLauncher znajomym, rodzinie i obserwującym? Dziękujemy za wsparcie! ❤</string>
     <string name="keyboard_message">Cześć, klawiatura to najszybszy sposób znajdowania i uruchamiania aplikacji w BetterLauncher. Czy możemy poprosić o pozostawienie tego włączonego jeszcze przez kilka dni, a następnie podjęcie decyzji?\n\nWybór zawsze należy do Ciebie.</string>
     <string name="digital_wellbeing_message">Jeśli chcesz ustawić limity czasowe dla niektórych aplikacji, funkcja Cyfrowa równowaga w systemie Android może Ci w tym pomóc.
         \n\nWyszukaj opcję Cyfrowa równowaga w ustawieniach telefonu i włącz ją.</string>
@@ -119,9 +118,9 @@
     <string name="swipe_right_app_disabled">Gest Przesuń w prawo jest wyłączony</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">Czy używasz telefonu, czy telefon używa ciebie?</string>
     <string name="screen_time">Czas ekranowy</string>
-    <string name="learn_more">Ucz się więcej</string>
+    <string name="learn_more">Dowiedz się więcej</string>
     <string name="did_you_know">Czy wiedziałeś?</string>
-    <string name="leave_a_review">Ucz się więcej</string>
+    <string name="leave_a_review">Napisz opinię</string>
     <string name="review_message">BetterLauncher jest i zawsze będzie całkowicie darmowy. Nie zawiera reklam. Nie zbiera żadnych danych. Co najważniejsze, pomaga skrócić czas spędzany przed ekranem i prowadzić zdrowsze cyfrowe życie.
         \n\nWierzymy, że przejście na minimalny program uruchamiający to doskonała decyzja. Chociaż jesteśmy oczywiście stronniczy, mamy nadzieję, że spodoba ci się to doświadczenie. Podziel się z nami swoimi przemyśleniami!</string>
     <string name="alignment_changed">Wyrównanie zmienione ✅</string>
@@ -180,7 +179,7 @@
     <string name="lock_apps">Chroń aplikacje</string>
     <string name="app_locked_toast">Aplikacja zablokowana</string>
     <string name="app_unlocked_toast">Aplikacja odblokowana</string>
-    <string name="limit_apps">Używaj mniej (odnawianie)</string>
+    <string name="limit_apps">Używaj mniej (czas oczekiwania)</string>
     <string name="app_limited_toast">Włączono czas odnowienia</string>
     <string name="app_unlimited_toast">Usunięto czas odnowienia</string>
     <string name="app_limit_cooldown_over">Możesz go teraz otworzyć.</string>
@@ -225,7 +224,7 @@
     <string name="setting_sound">Dźwięk</string>
     <string name="setting_battery">Bateria</string>
     <string name="setting_apps">Aplikacje</string>
-    <string name="setting_storage">Składowanie</string>
+    <string name="setting_storage">Pamięć</string>
     <string name="setting_location">Lokalizacja</string>
     <string name="setting_security">Bezpieczeństwo</string>
     <string name="setting_privacy">Prywatność</string>
@@ -393,17 +392,17 @@ Aby go usunąć, musi wynosić ≤ 2</string>
     <string name="move_group_app_up">Przenieś aplikację wyżej w grupie</string>
     <string name="move_group_app_down">Przenieś aplikację niżej w grupie</string>
     <string name="select_app">Wybierz aplikację</string>
-    <string name="folder_lock">Chroń folder</string>
+    <string name="folder_lock">Chroń grupę</string>
     <string name="folder_remove_lock">Usuń ochronę</string>
-    <string name="folder_unlock_duration">Pozostaw folder odblokowany przez</string>
+    <string name="folder_unlock_duration">Pozostaw grupę odblokowaną przez</string>
     <string name="folder_one_minute">1 minutę</string>
     <string name="folder_five_minutes">5 minut</string>
     <string name="folder_fifteen_minutes">15 minut</string>
     <string name="folder_until_screen_off">Do wyłączenia ekranu</string>
-    <string name="folder_protection_description">Odblokuj odciskiem palca lub kodem PIN urządzenia. Folder zablokuje się ponownie po wyłączeniu ekranu.</string>
-    <string name="folder_state_locked">Zablokowany</string>
-    <string name="folder_state_unlocked">Tymczasowo odblokowany</string>
-    <string name="folder_unlock">Odblokuj folder</string>
+    <string name="folder_protection_description">Odblokuj grupę odciskiem palca lub kodem PIN urządzenia. Wybierz, jak długo pozostanie odblokowana. Po wyłączeniu ekranu grupa zawsze blokuje się ponownie.</string>
+    <string name="folder_state_locked">Zablokowana</string>
+    <string name="folder_state_unlocked">Tymczasowo odblokowana</string>
+    <string name="folder_unlock">Odblokuj grupę</string>
     <string name="time_spent_min">%1$s min</string>
     <string name="time_spent_hour">%1$s godz. %2$s min</string>
     <string name="time_spent_under_minute">&lt;1 min</string>

@@ -6,10 +6,10 @@
     <string name="set_as_default_launcher_first">Primero pongalo como lanzador principal</string>
     <string name="app_text_color">Color del texto</string>
     <string name="double_tap_to_lock_screen">Tocar dos veces para bloquear</string>
-    <string name="admin_permission_message">BetterLauncher promete usar el permiso de la pantalla de bloqueo de manera responsable. BetterLauncher no recopila ni comparte ningún dato.</string>
+    <string name="admin_permission_message">BetterLauncher se compromete a usar el permiso de accesibilidad de forma responsable. BetterLauncher no recopila ni comparte datos.</string>
     <string name="about">Acerca de</string>
-    <string name="off">No</string>
-    <string name="on">Sí</string>
+    <string name="off">Desactivado</string>
+    <string name="on">Activado</string>
     <string name="black">Negro</string>
     <string name="white">Blanco</string>
     <string name="change_default_launcher">Cambiar lanzador principal</string>
@@ -42,7 +42,7 @@
     <string name="_8">8</string>
     <string name="app_drawer_tips">Sugerencia: Comienze a escribir el nombre de una aplicación para abrirla automáticamente</string>
     <string name="okay">Bueno</string>
-    <string name="cool">¡Fresco!</string>
+    <string name="cool">¡Genial!</string>
     <string name="auto_show_keyboard">Mostrar teclado automáticamente</string>
     <string name="hide">Ocultar</string>
     <string name="status_bar">Mostrar barra de estado</string>
@@ -54,8 +54,7 @@
         \n\nRecuerda, si tienes alguna pregunta, nuestra página Acerca de tiene la respuesta.</string>
     <string name="rate_us_message">Hola, no volverá a ver este mensaje.
         \n\nSi le gusta BetterLauncher, ¿puede darnos una calificación de 5 estrellas? Nos ayuda a mejorar nuestra clasificación y nos hace felices. ¡Gracias!</string>
-    <string name="share_message">Hola, necesitamos su ayuda! El año pasado superamos el millón de descargas. Este año queremos llegar a un millón más pero no podemos hacerlo solos.
-        \n\n¿Sería tan amable de compartir BetterLauncher con sus amigos, por favor? ¡Gracias, y tenga un maravilloso día!</string>
+    <string name="share_message">¡Necesitamos tu ayuda! Creemos que todo el mundo debería conocer BetterLauncher y sus ventajas, pero no podemos conseguirlo solos.\n\n¿Puedes compartir BetterLauncher con tus amigos, familiares y seguidores? ¡Gracias por tu apoyo! ❤</string>
     <string name="keyboard_message">Hola, el teclado es la forma más rápida de encontrar y abrir aplicaciones en BetterLauncher. ¿Podemos pedirle que mantenga esto activado por unos días más y luego decidir? La decisión siempre es suya.</string>
     <string name="digital_wellbeing_message">Si desea establecer límites de tiempo para determinadas aplicaciones, la función Bienestar Digital de Android puede ayudarle a hacerlo.
         \n\nBusque Bienestar Digital en la configuración de su teléfono y habilítelo.</string>
@@ -89,17 +88,17 @@
     <string name="permission">Permiso</string>
     <string name="double_tap_lock">Tocar dos veces para bloquear</string>
     <string name="enable">Habilitar</string>
-    <string name="disable">Inutilizar</string>
+    <string name="disable">Desactivar</string>
     <string name="not_working"><u>¿No funciona?</u></string>
     <string name="info">Información</string>
-    <string name="delete">Borrar</string>
+    <string name="delete">Desinstalar</string>
     <string name="text_size">Tamaño del texto</string>
     <string name="enabled">Activado</string>
     <string name="disabled">Desactivado</string>
     <string name="please_turn_on_double_tap_to_unlock">Active el doble toque para bloquear</string>
     <string name="launcher_failed_to_lock_device">BetterLauncher no pudo bloquear el dispositivo. Comprueba la configuración de la aplicación.</string>
     <string name="long_press_to_select_app">Mantenga presionado para seleccionar la aplicación</string>
-    <string name="unable_to_open_app">No se puede abrir la información de la aplicación</string>
+    <string name="unable_to_open_app">No se puede abrir la aplicación</string>
     <string name="copied">Copiado</string>
     <string name="system_app_cannot_delete">Aplicación del sistema, no se puede eliminar</string>
     <string name="type_a_new_app_name_first">Escriba un nombre nuevo para la aplicación</string>
@@ -118,7 +117,7 @@
     <string name="adapter_show">Mostrar</string>
     <string name="adapter_hide">Ocultar</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">¿Está usando su teléfono, o el teléfono lo usa a usted?</string>
-    <string name="learn_more">Aprenda más</string>
+    <string name="learn_more">Más información</string>
     <string name="screen_time">Tiempo de pantalla</string>
     <string name="did_you_know">¿Sabía qué?</string>
     <string name="leave_a_review">Dejar un comentario</string>
@@ -221,7 +220,7 @@
     <string name="setting_airplane">Modo avión</string>
     <string name="setting_data">Red e internet</string>
     <string name="setting_nfc">NFC</string>
-    <string name="setting_display">Mostrar</string>
+    <string name="setting_display">Pantalla</string>
     <string name="setting_sound">Sonido</string>
     <string name="setting_battery">Batería</string>
     <string name="setting_apps">Aplicaciones</string>
@@ -393,17 +392,17 @@ Para eliminarlo debe ser ≤ 2</string>
     <string name="move_group_app_up">Subir la app dentro del grupo</string>
     <string name="move_group_app_down">Bajar la app dentro del grupo</string>
     <string name="select_app">Selecciona una aplicación</string>
-    <string name="folder_lock">Proteger carpeta</string>
+    <string name="folder_lock">Proteger grupo</string>
     <string name="folder_remove_lock">Quitar protección</string>
-    <string name="folder_unlock_duration">Mantener la carpeta desbloqueada durante</string>
+    <string name="folder_unlock_duration">Mantener el grupo desbloqueado durante</string>
     <string name="folder_one_minute">1 minuto</string>
     <string name="folder_five_minutes">5 minutos</string>
     <string name="folder_fifteen_minutes">15 minutos</string>
     <string name="folder_until_screen_off">Hasta que se apague la pantalla</string>
-    <string name="folder_protection_description">Desbloquea con tu huella digital o el PIN del dispositivo. La carpeta vuelve a bloquearse cuando se apaga la pantalla.</string>
-    <string name="folder_state_locked">Bloqueada</string>
-    <string name="folder_state_unlocked">Desbloqueada temporalmente</string>
-    <string name="folder_unlock">Desbloquear carpeta</string>
+    <string name="folder_protection_description">Desbloquea el grupo con tu huella digital o el PIN del dispositivo. Elige cuánto tiempo permanece desbloqueado. Al apagarse la pantalla, el grupo siempre vuelve a bloquearse.</string>
+    <string name="folder_state_locked">Bloqueado</string>
+    <string name="folder_state_unlocked">Desbloqueado temporalmente</string>
+    <string name="folder_unlock">Desbloquear grupo</string>
     <string name="time_spent_min">%1$s min</string>
     <string name="time_spent_hour">%1$s h %2$s min</string>
     <string name="time_spent_under_minute">&lt;1 min</string>

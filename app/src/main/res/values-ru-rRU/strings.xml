@@ -6,7 +6,7 @@
     <string name="set_as_default_launcher_first">Сделать лаунчером по умолчанию</string>
     <string name="app_text_color">Цвет текста</string>
     <string name="double_tap_to_lock_screen">Блокировка двойным тапом</string>
-    <string name="admin_permission_message">BetterLauncher обещает ответственно использовать разрешение экрана блокировки. BetterLauncher не собирает и не передает какие-либо данные.</string>
+    <string name="admin_permission_message">BetterLauncher обязуется ответственно использовать разрешение на специальные возможности. BetterLauncher не собирает и не передаёт данные.</string>
     <string name="about">О нас</string>
     <string name="off">Выкл</string>
     <string name="on">Вкл</string>
@@ -17,7 +17,7 @@
     <string name="share">Поделиться</string>
     <string name="share_now">Поделиться</string>
     <string name="rate">Оценить</string>
-    <string name="rate_now">Оценить</string>
+    <string name="rate_now">Оценить сейчас</string>
     <string name="follow">Перейти</string>
     <string name="email">Электронная почта</string>
 
@@ -29,8 +29,8 @@
     <string name="right">Справа</string>
     <string name="center">Центр</string>
     <string name="home_layout_alignment">Расположение приложений</string>
-    <string name="swipe_left_app">Свайп влево</string>
-    <string name="swipe_right_app">Свайп вправо</string>
+    <string name="swipe_left_app">Приложение при свайпе влево</string>
+    <string name="swipe_right_app">Приложение при свайпе вправо</string>
     <string name="_0">0</string>
     <string name="_1">1</string>
     <string name="_2">2</string>
@@ -54,8 +54,7 @@
         \n\nПомните, если у вас есть вопросы, на нашей странице «О нас» есть ответ.</string>
     <string name="rate_us_message">Здравствуйте, вы больше не увидите это сообщение.
         \n\nЕсли вам нравится BetterLauncher, не могли бы вы поставить нам 5 звезд? Это поможет улучшить наш рейтинг и сделает нас счастливыми. Спасибо!</string>
-    <string name="share_message">Привет, нам нужна ваша помощь! В прошлом году мы преодолели миллион загрузок. В этом году мы хотим достичь еще миллиона, но мы не можем сделать это в одиночку.
-        \n\nНе могли бы вы поделиться BetterLauncher со своими друзьями, пожалуйста? Спасибо, хорошего дня!</string>
+    <string name="share_message">Нам нужна ваша помощь! Мы хотим, чтобы все узнали о BetterLauncher и его преимуществах, но в одиночку нам не справиться.\n\nПоделитесь BetterLauncher с друзьями, семьёй и подписчиками. Спасибо за поддержку! ❤</string>
     <string name="keyboard_message">Привет, клавиатура — это самый быстрый способ найти и запустить приложения в BetterLauncher. Могли бы вы продолжить использовать Автопоказ клавиатуры еще несколько дней, прежде чем принять окончательное решение?
         \n\nВыбор всегда за вами.</string>
     <string name="digital_wellbeing_message">Если вы хотите установить ограничения по времени для определенных приложений, функция «Цифровое благополучие» Android может помочь вам в этом.
@@ -94,7 +93,7 @@
     <string name="disable">Выключить</string>
     <string name="not_working"><u>Не работает?</u></string>
     <string name="info">Информация</string>
-    <string name="delete">Удалить</string>
+    <string name="delete">Удалить приложение</string>
     <string name="text_size">Размер текста</string>
     <string name="enabled">Включено</string>
     <string name="disabled">Выключено</string>
@@ -183,7 +182,7 @@
     <string name="lock_apps">Защита приложений</string>
     <string name="app_locked_toast">Приложение заблокировано</string>
     <string name="app_unlocked_toast">Приложение разблокировано</string>
-    <string name="limit_apps">Используйте меньше (перезарядка)</string>
+    <string name="limit_apps">Использовать меньше (период ожидания)</string>
     <string name="app_limited_toast">Время восстановления включено</string>
     <string name="app_unlimited_toast">Время восстановления удалено.</string>
     <string name="app_limit_cooldown_over">Вы можете открыть его сейчас.</string>
@@ -224,12 +223,12 @@
     <string name="setting_airplane">Режим полета</string>
     <string name="setting_data">Сеть и Интернет</string>
     <string name="setting_nfc">НФК</string>
-    <string name="setting_display">Отображать</string>
+    <string name="setting_display">Экран</string>
     <string name="setting_sound">Звук</string>
     <string name="setting_battery">Батарея</string>
     <string name="setting_apps">Приложения</string>
     <string name="setting_storage">Хранилище</string>
-    <string name="setting_location">Расположение</string>
+    <string name="setting_location">Местоположение</string>
     <string name="setting_security">Безопасность</string>
     <string name="setting_privacy">Конфиденциальность</string>
     <string name="setting_accessibility">Доступность</string>
@@ -392,21 +391,21 @@
     <string name="photo_widget_unavailable">Не удалось загрузить фото из этого источника</string>
     <string name="photo_widget_fit">Фото целиком</string>
     <string name="group_apps_order_hint">Выбранные приложения отображаются первыми. Чтобы изменить порядок, нажмите и удерживайте выбранное приложение, затем перетащите его.</string>
-    <string name="reorder_group_app">Изменить порядок приложения в группе</string>
+    <string name="reorder_group_app">Изменить положение приложения в группе</string>
     <string name="move_group_app_up">Переместить приложение выше в группе</string>
     <string name="move_group_app_down">Переместить приложение ниже в группе</string>
     <string name="select_app">Выберите приложение</string>
-    <string name="folder_lock">Защитить папку</string>
+    <string name="folder_lock">Защитить группу</string>
     <string name="folder_remove_lock">Снять защиту</string>
-    <string name="folder_unlock_duration">Оставить папку разблокированной на</string>
+    <string name="folder_unlock_duration">Оставить группу разблокированной на</string>
     <string name="folder_one_minute">1 минуту</string>
     <string name="folder_five_minutes">5 минут</string>
     <string name="folder_fifteen_minutes">15 минут</string>
     <string name="folder_until_screen_off">До выключения экрана</string>
-    <string name="folder_protection_description">Разблокируйте отпечатком пальца или PIN-кодом устройства. Папка снова заблокируется при выключении экрана.</string>
+    <string name="folder_protection_description">Разблокируйте группу отпечатком пальца или PIN-кодом устройства. Выберите, как долго она останется разблокированной. При выключении экрана группа всегда блокируется снова.</string>
     <string name="folder_state_locked">Заблокирована</string>
     <string name="folder_state_unlocked">Временно разблокирована</string>
-    <string name="folder_unlock">Разблокировать папку</string>
+    <string name="folder_unlock">Разблокировать группу</string>
     <string name="time_spent_min">%1$s мин</string>
     <string name="time_spent_hour">%1$s ч %2$s мин</string>
     <string name="time_spent_under_minute">&lt;1 мин</string>

@@ -6,7 +6,7 @@
     <string name="set_as_default_launcher_first">Définir comme lanceur par défaut</string>
     <string name="app_text_color">Couleur du texte</string>
     <string name="double_tap_to_lock_screen">Double appui pour verrouiller</string>
-    <string name="admin_permission_message">BetterLauncher promet d\'utiliser l\'autorisation d\'écran de verrouillage de manière responsable. BetterLauncher ne collecte ni ne partage aucune donnée.</string>
+    <string name="admin_permission_message">BetterLauncher s’engage à utiliser l’autorisation d’accessibilité de manière responsable. BetterLauncher ne collecte ni ne partage de données.</string>
     <string name="about">À propos</string>
     <string name="off">Désactivé</string>
     <string name="on">Activé</string>
@@ -17,7 +17,7 @@
     <string name="share">Partager</string>
     <string name="share_now">Partager</string>
     <string name="rate">Évaluer</string>
-    <string name="rate_now">Évaluer</string>
+    <string name="rate_now">Évaluer maintenant</string>
     <string name="follow">Suivre</string>
     <string name="email">E-mail</string>
 
@@ -54,8 +54,7 @@
         \n\nN\'oubliez pas, si vous avez des questions, notre page À propos a la réponse.</string>
     <string name="rate_us_message">Hé, trouvez-vous BetterLauncher utile? Si oui, une note de 5 étoiles est le meilleur moyen de nous soutenir.
         \n\nMerci, vous ne verrez plus ce message.</string>
-    <string name="share_message">Bonjour, nous avons besoin de votre aide ! L\'année dernière, nous avons franchi le million de téléchargements. Cette année, nous voulons atteindre un million de plus, mais nous ne pouvons pas le faire seuls.
-        \n\nAuriez-vous la gentillesse de partager BetterLauncher avec vos amis, s\'il vous plaît ? Merci et passez une merveilleuse journée!</string>
+    <string name="share_message">Nous avons besoin de votre aide ! Nous aimerions faire connaître BetterLauncher et ses avantages à tout le monde, mais nous ne pouvons pas y arriver seuls.\n\nPourriez-vous partager BetterLauncher avec vos amis, votre famille et vos abonnés ? Merci pour votre soutien ! ❤</string>
     <string name="keyboard_message">Bonjour, le clavier est le moyen le plus rapide de trouver et de lancer des applications dans BetterLauncher. Pouvons-nous vous demander de garder cela activé pendant quelques jours de plus, puis de décider? Le choix vous appartient toujours.</string>
     <string name="digital_wellbeing_message">Si vous souhaitez définir des limites de temps pour certaines applications, la fonctionnalité Digital Wellbeing d\'Android peut vous aider à le faire.
         \n\nVeuillez rechercher Digital Wellbeing dans les paramètres de votre téléphone et l\'activer.</string>
@@ -92,15 +91,15 @@
     <string name="disable">Désactiver</string>
     <string name="not_working"><u>Ne fonctionne pas?</u></string>
     <string name="info">Info</string>
-    <string name="delete">Supprimer</string>
+    <string name="delete">Désinstaller</string>
     <string name="text_size">Taille du texte</string>
     <string name="enabled">Activé</string>
     <string name="disabled">Désactivé</string>
-    <string name="please_turn_on_double_tap_to_unlock">Veuillez appuyer deux fois pour verrouiller.</string>
+    <string name="please_turn_on_double_tap_to_unlock">Veuillez activer le verrouillage par double appui</string>
     <string name="launcher_failed_to_lock_device">BetterLauncher n\'a pas réussi à verrouiller le téléphone.
         Veuillez vérifier les paramètres de votre application.</string>
     <string name="long_press_to_select_app">Appuyez longuement pour sélectionner une application.</string>
-    <string name="unable_to_open_app">Impossible d\'ouvrir les informations sur l\'application</string>
+    <string name="unable_to_open_app">Impossible d’ouvrir l’application</string>
     <string name="copied">Copié</string>
     <string name="system_app_cannot_delete">Application système, impossible de supprimer</string>
     <string name="type_a_new_app_name_first">Tapez d\'abord un nouveau nom d\'application.</string>
@@ -108,19 +107,19 @@
     <string name="unable_to_launch_app">Impossible de lancer l\'application</string>
     <string name="search_for_Launcher_or_home_app">Rechercher l\'application Launcher ou Home</string>
     <string name="swipe_left_app_enabled">Balayage vers la gauche activé</string>
-    <string name="swipe_right_app_enabled">Balayage vers la droite activée</string>
+    <string name="swipe_right_app_enabled">Balayage vers la droite activé</string>
     <string name="swipe_left_app_disabled">Balayage vers la gauche désactivé</string>
     <string name="swipe_right_app_disabled">Balayage vers la droite désactivé</string>
     <string name="your_wallpaper_will_update_shortly">Votre fond d\'écran sera bientôt mis à jour.</string>
     <string name="olauncher_is_not_default_launcher">BetterLauncher n\'est pas le lanceur par défaut.
         La mise à jour quotidienne du fond d\'écran peut échouer.</string>
     <string name="long_press_to_enable">Appuyez longuement pour activer.</string>
-    <string name="no_hidden_apps">Aucune application cachées</string>
+    <string name="no_hidden_apps">Aucune application masquée</string>
     <string name="hidden_apps">Applications cachées</string>
     <string name="adapter_show">Afficher</string>
     <string name="adapter_hide">Masquer</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">Utilisez-vous votre téléphone, ou votre téléphone vous utilise-t-il?</string>
-    <string name="learn_more">Apprendre encore plus</string>
+    <string name="learn_more">En savoir plus</string>
     <string name="screen_time">Temps d\'écran</string>
     <string name="did_you_know">Saviez-vous?</string>
     <string name="leave_a_review">Laisser un commentaire</string>
@@ -223,12 +222,12 @@
     <string name="setting_airplane">Mode avion</string>
     <string name="setting_data">Réseau &amp; internet</string>
     <string name="setting_nfc">NFC</string>
-    <string name="setting_display">Afficher</string>
+    <string name="setting_display">Écran</string>
     <string name="setting_sound">Son</string>
     <string name="setting_battery">Batterie</string>
     <string name="setting_apps">Applications</string>
     <string name="setting_storage">Stockage</string>
-    <string name="setting_location">Emplacement</string>
+    <string name="setting_location">Localisation</string>
     <string name="setting_security">Sécurité</string>
     <string name="setting_privacy">Confidentialité</string>
     <string name="setting_accessibility">Accessibilité</string>
@@ -395,17 +394,17 @@ Pour la supprimer, il doit être ≤ 2</string>
     <string name="move_group_app_up">Monter l’application dans le groupe</string>
     <string name="move_group_app_down">Descendre l’application dans le groupe</string>
     <string name="select_app">Sélectionner une application</string>
-    <string name="folder_lock">Protéger le dossier</string>
+    <string name="folder_lock">Protéger le groupe</string>
     <string name="folder_remove_lock">Retirer la protection</string>
-    <string name="folder_unlock_duration">Garder le dossier déverrouillé pendant</string>
+    <string name="folder_unlock_duration">Garder le groupe déverrouillé pendant</string>
     <string name="folder_one_minute">1 minute</string>
     <string name="folder_five_minutes">5 minutes</string>
     <string name="folder_fifteen_minutes">15 minutes</string>
     <string name="folder_until_screen_off">Jusqu’à l’extinction de l’écran</string>
-    <string name="folder_protection_description">Déverrouillez avec votre empreinte digitale ou le code PIN de l’appareil. Le dossier se verrouille à nouveau à l’extinction de l’écran.</string>
+    <string name="folder_protection_description">Déverrouillez le groupe avec votre empreinte digitale ou le code PIN de l’appareil. Choisissez combien de temps il reste déverrouillé. Il se verrouille toujours à nouveau lorsque l’écran s’éteint.</string>
     <string name="folder_state_locked">Verrouillé</string>
     <string name="folder_state_unlocked">Déverrouillé temporairement</string>
-    <string name="folder_unlock">Déverrouiller le dossier</string>
+    <string name="folder_unlock">Déverrouiller le groupe</string>
     <string name="time_spent_min">%1$s min</string>
     <string name="time_spent_hour">%1$s h %2$s min</string>
     <string name="time_spent_under_minute">&lt;1 min</string>

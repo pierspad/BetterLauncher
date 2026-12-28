@@ -6,7 +6,7 @@
     <string name="set_as_default_launcher_first">Tetapkan sebagai peluncur default</string>
     <string name="app_text_color">Warna teks</string>
     <string name="double_tap_to_lock_screen">Ketuk dua kali untuk mengunci</string>
-    <string name="admin_permission_message">BetterLauncher berjanji untuk menggunakan izin layar kunci secara bertanggung jawab. BetterLauncher tidak mengumpulkan atau membagikan data apa pun.</string>
+    <string name="admin_permission_message">BetterLauncher berkomitmen menggunakan izin aksesibilitas secara bertanggung jawab. BetterLauncher tidak mengumpulkan atau membagikan data apa pun.</string>
     <string name="about">Tentang</string>
     <string name="off">Mati</string>
     <string name="on">Nyala</string>
@@ -16,7 +16,7 @@
     <string name="privacy">Privasi</string>
     <string name="share">Bagikan</string>
     <string name="share_now">Bagikan sekarang</string>
-    <string name="rate">Peringkat</string>
+    <string name="rate">Beri rating</string>
     <string name="rate_now">Berikan peringkat sekarang</string>
     <string name="follow">Ikuti</string>
     <string name="email">Surel</string>
@@ -29,8 +29,8 @@
     <string name="right">kanan</string>
     <string name="center">Tengah</string>
     <string name="home_layout_alignment">Penyelarasan aplikasi</string>
-    <string name="swipe_left_app">Geser aplikasi ke kiri</string>
-    <string name="swipe_right_app">Geser aplikasi ke kanan</string>
+    <string name="swipe_left_app">Aplikasi saat menggeser ke kiri</string>
+    <string name="swipe_right_app">Aplikasi saat menggeser ke kanan</string>
     <string name="_0">0</string>
     <string name="_1">1</string>
     <string name="_2">2</string>
@@ -54,8 +54,7 @@
         \n\nIngat, jika Anda memiliki pertanyaan, halaman Tentang kami memiliki jawabannya.</string>
     <string name="rate_us_message">Hai, Anda tidak akan melihat pesan ini lagi.
         \n\nJika Anda menyukai BetterLauncher, bisakah Anda memberi kami peringkat bintang 5? Ini membantu kami meningkatkan peringkat kami dan membuat kami bahagia. Terima kasih!</string>
-    <string name="share_message">Hai, kami membutuhkan bantuan Anda! Tahun lalu kami melampaui satu juta unduhan. Tahun ini kami ingin menjangkau satu juta orang lagi tetapi kami tidak dapat melakukannya sendiri.
-        \n\nMaukah Anda berbaik hati membagikan BetterLauncher kepada teman-teman Anda? Terima kasih dan semoga harimu menyenangkan!</string>
+    <string name="share_message">Kami membutuhkan bantuan Anda! Kami ingin semua orang mengenal BetterLauncher dan manfaatnya, tetapi kami tidak bisa melakukannya sendiri.\n\nBisakah Anda membagikan BetterLauncher kepada teman, keluarga, dan pengikut Anda? Terima kasih atas dukungannya! ❤</string>
     <string name="keyboard_message">Hai, keyboard adalah cara tercepat untuk menemukan dan meluncurkan aplikasi di BetterLauncher. Bisakah kami meminta Anda untuk mengaktifkannya selama beberapa hari lagi dan kemudian memutuskan?           Pilihan selalu menjadi milik Anda.</string>
     <string name="digital_wellbeing_message">Jika Anda ingin menetapkan batas waktu untuk aplikasi tertentu, fitur Digital Wellbeing Android dapat membantu Anda melakukannya.
         \n\nSilakan cari Digital Wellbeing di pengaturan ponsel Anda dan aktifkan.</string>
@@ -92,14 +91,14 @@
     <string name="disable">Nonaktifkan</string>
     <string name="not_working"><u>Tidak bekerja?</u></string>
     <string name="info">Info</string>
-    <string name="delete">Hapus</string>
+    <string name="delete">Uninstal</string>
     <string name="text_size">Ukuran teks</string>
     <string name="enabled">Diaktifkan</string>
     <string name="disabled">Dinonaktifkan</string>
     <string name="please_turn_on_double_tap_to_unlock">Harap aktifkan ketuk dua kali untuk mengunci</string>
     <string name="launcher_failed_to_lock_device">BetterLauncher gagal mengunci perangkat.\nSilakan periksa pengaturan aplikasi Anda.</string>
     <string name="long_press_to_select_app">Tekan lama untuk memilih aplikasi</string>
-    <string name="unable_to_open_app">Tidak dapat membuka info aplikasi</string>
+    <string name="unable_to_open_app">Tidak dapat membuka aplikasi</string>
     <string name="copied">Disalin</string>
     <string name="system_app_cannot_delete">Aplikasi sistem, tidak dapat dihapus</string>
     <string name="type_a_new_app_name_first">Ketikkan nama aplikasi baru terlebih dahulu</string>
@@ -160,8 +159,8 @@
     <string name="widget_bind_failed">Tidak dapat menambahkan widget</string>
     <string name="widget_requires_default_launcher">Tetapkan BetterLauncher sebagai peluncur default Anda untuk menambahkan widget</string>
     <string name="home_icons_count">Ikon aplikasi favorit</string>
-    <string name="group">Kelompok</string>
-    <string name="drawer_groups">Kelompok</string>
+    <string name="group">Grup</string>
+    <string name="drawer_groups">Grup</string>
     <string name="add_to_group">Tambahkan ke grup</string>
     <string name="new_folder">Grup baru…</string>
     <string name="folder_name">Nama grup</string>
@@ -221,7 +220,7 @@
     <string name="setting_airplane">Mode pesawat</string>
     <string name="setting_data">Jaringan &amp; internet</string>
     <string name="setting_nfc">NFC</string>
-    <string name="setting_display">Menampilkan</string>
+    <string name="setting_display">Layar</string>
     <string name="setting_sound">Suara</string>
     <string name="setting_battery">Baterai</string>
     <string name="setting_apps">Aplikasi</string>
@@ -304,7 +303,7 @@ Untuk menghapus harus ≤ 2</string>
     <string name="done">Selesai</string>
     <string name="clock_app_setting">Aplikasi jam</string>
     <string name="calendar_app_setting">Aplikasi tanggal / kalender</string>
-    <string name="default_app_setting">Default</string>
+    <string name="default_app_setting">Bawaan</string>
     <string name="default_clock_app_option">Default (Jam / Alarm Sistem)</string>
     <string name="default_calendar_app_option">Default (Kalender Sistem)</string>
     <string name="default_screentime_app_option">Default (Kesehatan Digital)</string>
@@ -393,17 +392,17 @@ Untuk menghapus harus ≤ 2</string>
     <string name="move_group_app_up">Pindahkan aplikasi ke atas dalam grup</string>
     <string name="move_group_app_down">Pindahkan aplikasi ke bawah dalam grup</string>
     <string name="select_app">Pilih aplikasi</string>
-    <string name="folder_lock">Lindungi folder</string>
+    <string name="folder_lock">Lindungi grup</string>
     <string name="folder_remove_lock">Hapus perlindungan</string>
-    <string name="folder_unlock_duration">Biarkan folder terbuka selama</string>
+    <string name="folder_unlock_duration">Biarkan grup terbuka selama</string>
     <string name="folder_one_minute">1 menit</string>
     <string name="folder_five_minutes">5 menit</string>
     <string name="folder_fifteen_minutes">15 menit</string>
     <string name="folder_until_screen_off">Hingga layar mati</string>
-    <string name="folder_protection_description">Buka dengan sidik jari atau PIN perangkat. Folder akan terkunci kembali saat layar mati.</string>
+    <string name="folder_protection_description">Buka kunci grup dengan sidik jari atau PIN perangkat. Pilih berapa lama grup tetap terbuka. Saat layar mati, grup selalu terkunci kembali.</string>
     <string name="folder_state_locked">Terkunci</string>
     <string name="folder_state_unlocked">Terbuka sementara</string>
-    <string name="folder_unlock">Buka kunci folder</string>
+    <string name="folder_unlock">Buka kunci grup</string>
     <string name="time_spent_min">%1$s mnt</string>
     <string name="time_spent_hour">%1$s j %2$s mnt</string>
     <string name="time_spent_under_minute">&lt;1 mnt</string>

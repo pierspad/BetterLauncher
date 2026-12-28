@@ -32,7 +32,7 @@
                 android:layout_height="wrap_content" android:layout_marginTop="22dp"
                 android:layout_marginBottom="8dp" android:text="@string/folder_unlock_duration"
                 android:textColor="?attr/primaryColor" />
-            <LinearLayout android:id="@+id/durationOptions" android:layout_width="match_parent"
+            <RadioGroup android:id="@+id/durationOptions" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:orientation="vertical" />
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:layout_marginTop="16dp" android:gravity="end" android:orientation="vertical">

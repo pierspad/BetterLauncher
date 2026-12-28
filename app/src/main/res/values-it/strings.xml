@@ -12,33 +12,33 @@
     <string name="set_as_default_launcher">Imposta come launcher predefinito</string>
     <string name="set_as_default_launcher_u"><u>Imposta come launcher predefinito</u></string>
     <string name="set_as_default_launcher_first">Imposta come launcher predefinito</string>
-    <string name="app_text_color"> Colore del testo</string>
+    <string name="app_text_color">Colore del testo</string>
     <string name="double_tap_to_lock_screen">Tocca due volte per bloccare</string>
-    <string name="admin_permission_message">BetterLauncher userà l’autorizzazione della schermata di blocco in modo responsabile. BetterLauncher non raccoglie né condivide alcun dato.</string>
+    <string name="admin_permission_message">BetterLauncher si impegna a usare l’autorizzazione di accessibilità in modo responsabile. BetterLauncher non raccoglie né condivide dati.</string>
     <string name="about">Info</string>
-    <string name="off">Off</string>
-    <string name="on">On</string>
+    <string name="off">Disattivato</string>
+    <string name="on">Attivato</string>
     <string name="black">Scuro</string>
     <string name="white">Chiaro</string>
-    <string name="change_default_launcher">Cambia il launcher  predefinito</string>
+    <string name="change_default_launcher">Cambia launcher predefinito</string>
     <string name="privacy">Privacy</string>
-    <string name="privacy_policy">Privacy Policy</string>
+    <string name="privacy_policy">Informativa sulla privacy</string>
     <string name="share">Condividi</string>
     <string name="share_now">Condividi</string>
     <string name="rate">Valuta</string>
-    <string name="rate_now">Valuta</string>
+    <string name="rate_now">Valuta ora</string>
     <string name="follow">Segui</string>
     <string name="email">E-mail</string>
 
-    <string name="donate">Donazioni</string>
+    <string name="donate">Dona</string>
     <string name="swipe_up_for_apps">1. Scorri verso l\'alto per tutte le app\n2. Premi a lungo in qualsiasi punto per le impostazioni</string>
     <string name="apps_on_home_screen">App sulla schermata iniziale</string>
-    <string name="daily_wallpaper_update">Sfondo cangiante</string>
+    <string name="daily_wallpaper_update">Rotazione degli sfondi</string>
     <string name="left">Sinistra</string>
     <string name="right">Destra</string>
     <string name="center">Centrato</string>
     <string name="home_layout_alignment">Allinea orizzontalmente le app</string>
-    <string name="clock_alignment">Allinea orizzontalmente orario</string>
+    <string name="clock_alignment">Allineamento orizzontale dell’orologio</string>
     <string name="clock_app_setting">App Orologio</string>
     <string name="calendar_app_setting">App Data / Calendario</string>
     <string name="default_app_setting">Predefinita</string>
@@ -48,12 +48,12 @@
     <string name="default_swipe_left_option">Predefinita (Fotocamera)</string>
     <string name="default_swipe_right_option">Predefinita (App Drawer)</string>
     <string name="default_app_restored">Ripristinata app predefinita</string>
-    <string name="add_to_home_slot">Home (posto %d)</string>
-    <string name="added_to_home">Aggiunta a Home (Slot %d)</string>
+    <string name="add_to_home_slot">Home (posizione %d)</string>
+    <string name="added_to_home">Aggiunta alla Home (posizione %d)</string>
     <string name="icons_alignment">Allinea orizzontalmente le icone</string>
     <string name="down">Giù</string>
-    <string name="swipe_left_app">Scorri verso sinistra</string>
-    <string name="swipe_right_app">Scorri verso destra l\'app</string>
+    <string name="swipe_left_app">App da aprire scorrendo a sinistra</string>
+    <string name="swipe_right_app">App da aprire scorrendo a destra</string>
     <string name="_0">0</string>
     <string name="_1">1</string>
     <string name="_2">2</string>
@@ -65,7 +65,7 @@
     <string name="_8">8</string>
     <string name="app_drawer_tips">Suggerimento: inizia a digitare il nome di un\'app per avviarla automaticamente</string>
     <string name="okay">OK</string>
-    <string name="cool">Freddo</string>
+    <string name="cool">Ottimo!</string>
     <string name="auto_show_keyboard">Mostra tastiera nel drawer</string>
     <string name="hide">Nascondi</string>
     <string name="status_bar">Mostra la barra di stato</string>
@@ -77,8 +77,7 @@
         \n\nRicorda, se hai domande, la nostra pagina Informazioni ha la risposta.</string>
     <string name="rate_us_message">Ehi, trovi utile BetterLauncher? Se sì, una valutazione a 5 stelle è il modo migliore per sostenerci.
         \n\nGrazie e non lo vedrai più.</string>
-    <string name="share_message">Ciao, abbiamo bisogno del tuo aiuto! L\'anno scorso abbiamo superato il milione di download. Quest’anno vogliamo raggiungere un milione in più ma non possiamo farcela da soli.
-        \n\nSaresti così gentile da condividere BetterLauncher con i tuoi amici, per favore? Grazie e buona giornata!</string>
+    <string name="share_message">Abbiamo bisogno del tuo aiuto! Vorremmo far conoscere BetterLauncher e i suoi vantaggi a tutti, ma non possiamo farcela da soli.\n\nPuoi condividere BetterLauncher con amici, familiari e persone che ti seguono? Grazie per il tuo sostegno! ❤</string>
     <string name="keyboard_message">Ciao, la tastiera è il modo più veloce per trovare e avviare le app in BetterLauncher. Possiamo chiederti di metterlo alla prova ancora per qualche giorno e poi decidere?
         \n\nSei sempre tu a scegliere.</string>
     <string name="digital_wellbeing_message">Se desideri impostare limiti di tempo per determinate app, la funzionalità Benessere digitale di Android può aiutarti a farlo.
@@ -91,8 +90,8 @@
         \n\nVuoi provarlo?</string>
     <string name="support_olauncher_for_free">Supporta BetterLauncher gratuitamente utilizzando il nostro link di affiliazione su Amazon.</string>
     <string name="support_olauncher_message">Ogni volta che acquisti qualcosa utilizzando il nostro link, riceviamo una piccola commissione. Salva il link e usalo ogni volta che fai acquisti online.\n Grazie!</string>
-    <string name="open">Link aperto</string>
-    <string name="copy">copia</string>
+    <string name="open">Apri link</string>
+    <string name="copy">Copia</string>
     <string name="close">Chiudi</string>
     <string name="not_now">Non ora</string>
     <string name="public_roadmap">Roadmap pubblica di BetterLauncher</string>
@@ -111,32 +110,31 @@
     <string name="notifications">Notifiche</string>
     <string name="accessibility_disclosure">Attiva il servizio di accessibilità di BetterLauncher nelle impostazioni del tuo dispositivo per abilitare i gesti Doppio tocco per bloccare o Tasto Home per le app recenti.\n\nTieni presente che questo servizio viene utilizzato solo per questi gesti. Il nostro servizio di accessibilità non raccoglie né condivide alcun dato.</string>
     <string name="accept">Accetta</string>
-    <string name="permission">Autorizza</string>
+    <string name="permission">Autorizzazione</string>
     <string name="double_tap_lock">Tocca due volte per bloccare</string>
     <string name="enable">Abilita</string>
-    <string name="disable">disattiva</string>
+    <string name="disable">Disabilita</string>
     <string name="not_working"><u>Problemi?</u></string>
     <string name="info" formatted="false">Informazioni</string>
-    <string name="delete">Elimina</string>
+    <string name="delete">Disinstalla</string>
     <string name="text_size">Dimensione del testo</string>
     <string name="enabled">Abilitato</string>
     <string name="disabled">Disabilitato</string>
-    <string name="please_turn_on_double_tap_to_unlock">Attiva il doppio tocco per sbloccare</string>
+    <string name="please_turn_on_double_tap_to_unlock">Attiva il doppio tocco per bloccare</string>
     <string name="launcher_failed_to_lock_device">BetterLauncher non è riuscito a bloccare il dispositivo.\nControlla le impostazioni dell\'app.</string>
     <string name="long_press_to_select_app">Premere a lungo per selezionare l\'app</string>
     <string name="unable_to_open_app">Impossibile aprire l\'app</string>
     <string name="copied">Copiato</string>
-    <string name="system_app_cannot_delete">App di sistema!
-Impossibile eliminarla</string>
+    <string name="system_app_cannot_delete">App di sistema!\nImpossibile disinstallarla</string>
     <string name="type_a_new_app_name_first">Nome mancante!
 Inserisci prima un nuovo nome per l\'app</string>
     <string name="app_not_found">App non trovata</string>
     <string name="unable_to_launch_app">Impossibile avviare l\'app</string>
     <string name="search_for_Launcher_or_home_app">Cerca Launcher o l\'app Home</string>
-    <string name="swipe_left_app_enabled">Scorri verso sinistra per abilitare app </string>
-    <string name="swipe_right_app_enabled">Scorri verso destra per abilitare app</string>
-    <string name="swipe_left_app_disabled">Scorri verso sinistra per disabilitare l’app</string>
-    <string name="swipe_right_app_disabled">Scorri verso destra per disabilitare app </string>
+    <string name="swipe_left_app_enabled">Apertura app con scorrimento a sinistra attivata</string>
+    <string name="swipe_right_app_enabled">Apertura app con scorrimento a destra attivata</string>
+    <string name="swipe_left_app_disabled">Apertura app con scorrimento a sinistra disattivata</string>
+    <string name="swipe_right_app_disabled">Apertura app con scorrimento a destra disattivata</string>
     <string name="your_wallpaper_will_update_shortly">Lo sfondo verrà aggiornato a breve</string>
     <string name="olauncher_is_not_default_launcher">BetterLauncher non è il programma di avvio predefinito.\nL\'aggiornamento giornaliero dello sfondo potrebbe non riuscire.</string>
     <string name="long_press_to_enable">Premere a lungo per abilitare</string>
@@ -145,7 +143,7 @@ Inserisci prima un nuovo nome per l\'app</string>
     <string name="adapter_show">Mostra</string>
     <string name="adapter_hide">Nascondi</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">Stai usando il tuo telefono, o è il tuo telefono che sta usando te?</string>
-    <string name="learn_more">Saperne di più</string>
+    <string name="learn_more">Scopri di più</string>
     <string name="screen_time">Tempo di schermo</string>
     <string name="did_you_know">Lo sapevate?</string>
     <string name="leave_a_review">Lascia una recensione</string>
@@ -210,15 +208,13 @@ Inserisci prima un nuovo nome per l\'app</string>
     <string name="app_unlimited_toast">Cooldown rimosso</string>
     <string name="cannot_remove_limit_banned">Impossibile rimuovere il limite!
 L\'app è attualmente in cooldown/bloccata!</string>
-    <string name="cannot_remove_limit_compulsiveness">Impossibile rimuovere il limite!
-hai una compulsività di livello %1$d
-per rimuovere serve che sia ≤ 2</string>
+    <string name="cannot_remove_limit_compulsiveness">Impossibile rimuovere il limite!\nIl tuo livello di compulsività è %1$d.\nPer rimuoverlo, il livello deve essere ≤ 2.</string>
     <string name="app_limit_cooldown_over">Ora puoi aprirla.</string>
-    <string name="screen_time_alignment">Allinea orizzontalmente tempo di schermo</string>
+    <string name="screen_time_alignment">Allineamento orizzontale del tempo di utilizzo</string>
     <string name="app_limit_cooldown_title_new">%1$s - rallenta</string>
     <string name="app_limit_cooldown_message_new">Non è possibile aprire l\'app durante il cooldown</string>
-    <string name="app_limit_cooldown_reason_severe">Pena grave!\nHai aperto l\'app durante un ban:\n+%1$d minuti aggiunti al timer</string>
-    <string name="app_limit_cooldown_reason_compulsiveness">Pena di compulsività!\nApertura n. %1$d di oggi:\ncooldown di %2$d minuti</string>
+    <string name="app_limit_cooldown_reason_severe">Penalità aggiuntiva!\nHai aperto l’app durante un blocco:\n+%1$d minuti aggiunti al timer</string>
+    <string name="app_limit_cooldown_reason_compulsiveness">Penalità per aperture ripetute!\nApertura n. %1$d di oggi:\nattesa di %2$d minuti</string>
 
     <!-- Language picker & opacity preview -->
     <string name="change_language">Cambia lingua</string>
@@ -300,15 +296,14 @@ per rimuovere serve che sia ≤ 2</string>
     <string name="widgets_not_supported">I widget non sono supportati</string>
     <string name="unknown_action_not_supported">Azione sconosciuta non supportata</string>
     <string name="invalid_shortcut_info">Informazioni scorciatoia non valide</string>
-    <string name="hiding_pinned_shortcuts_not_supported">Operazione non supportata!
-Non è possibile nascondere le scorciatoie bloccate</string>
+    <string name="hiding_pinned_shortcuts_not_supported">Operazione non supportata!\nNon è possibile nascondere le scorciatoie fissate</string>
     <string name="shortcut_pinned_successfully">Scorciatoia aggiunta con successo</string>
     <string name="failed_to_pin_shortcut">Impossibile aggiungere la scorciatoia</string>
     <string name="copy_text">Copia testo</string>
     <string name="clear_text">Cancella testo</string>
     <string name="import_file">Importa file</string>
     <string name="save_file">Salva file</string>
-    <string name="apply_changes">Applica cambiamenti</string>
+    <string name="apply_changes">Applica modifiche</string>
     <string name="discard_changes_title">Scartare le modifiche?</string>
     <string name="discard_changes_message">Hai delle modifiche non salvate. Vuoi scartarle?</string>
     <string name="discard">Scarta modifiche</string>
@@ -321,7 +316,7 @@ Non è possibile nascondere le scorciatoie bloccate</string>
     <string name="dialog_back">Indietro</string>
     <string name="settings_drawer_icons">Mostra icone nel drawer</string>
     <string name="settings_home_icons">Mostra icone nella home</string>
-    <string name="settings_home_only_icons">Non mostrare il testo delle app nella home</string>
+    <string name="settings_home_only_icons">Nascondi i nomi delle app nella Home</string>
         <string name="settings_use_colorful_icons">Usa le icone colorate</string>
     <string name="settings_icons_title">Icone</string>
     <string name="accessibility_service_description">BetterLauncher usa l’API AccessibilityService di Android per il blocco schermo con doppio tocco e i limiti delle app configurati da te, entrambi facoltativi.\n\nAccede ai nomi dei pacchetti delle app in primo piano e agli eventi di cambio finestra per rilevare apertura e chiusura delle app limitate, e alle informazioni sulle viste toccate (tipo ed etichetta di accessibilità) per riconoscere il gesto di blocco schermo. Quando un’app scelta è in pausa, torna alla schermata Home e mostra il tempo rimanente. Impostazioni e scadenze dei limiti sono salvate solo sul dispositivo.\n\nI dati di accessibilità sono elaborati sul dispositivo, senza inviarli a server o condividerli con terze parti. Puoi rifiutare e usare il launcher senza queste funzioni, oppure disattivare il servizio nelle impostazioni di Accessibilità di Android.\n\nLe gesture Xiaomi facoltative usano questo stesso servizio per rilevare gli scorrimenti ai bordi ed eseguire Indietro, Home e Recenti. I tocchi ai bordi non usati vengono reinviati localmente. Non serve un secondo servizio di accessibilità.</string>
@@ -376,7 +371,7 @@ Non è possibile nascondere le scorciatoie bloccate</string>
     <string name="widget_not_enough_space">Spazio insufficiente sulla schermata Home</string>
     <string name="widget_size_scaled">%1$s · Ridotto per entrare</string>
     <string name="clock_appearance">Orologio e data sulla Home</string>
-    <string name="clock_hidden">Nascondi</string>
+    <string name="clock_hidden">Nascosto</string>
     <string name="clock_visibility">Mostra</string>
     <string name="clock_date_and_time">Data e ora</string>
     <string name="clock_arrangement">Disposizione</string>
@@ -424,17 +419,17 @@ Non è possibile nascondere le scorciatoie bloccate</string>
     <string name="move_group_app_up">Sposta l’app in alto nel gruppo</string>
     <string name="move_group_app_down">Sposta l’app in basso nel gruppo</string>
     <string name="select_app">Seleziona un’app</string>
-    <string name="folder_lock">Proteggi cartella</string>
+    <string name="folder_lock">Proteggi gruppo</string>
     <string name="folder_remove_lock">Rimuovi protezione</string>
-    <string name="folder_unlock_duration">Mantieni la cartella sbloccata per</string>
+    <string name="folder_unlock_duration">Mantieni il gruppo sbloccato per</string>
     <string name="folder_one_minute">1 minuto</string>
     <string name="folder_five_minutes">5 minuti</string>
     <string name="folder_fifteen_minutes">15 minuti</string>
     <string name="folder_until_screen_off">Fino allo spegnimento dello schermo</string>
-    <string name="folder_protection_description">Sblocca con l’impronta digitale o il PIN del telefono. La cartella si blocca di nuovo quando lo schermo si spegne.</string>
-    <string name="folder_state_locked">Bloccata</string>
-    <string name="folder_state_unlocked">Temporaneamente sbloccata</string>
-    <string name="folder_unlock">Sblocca cartella</string>
+    <string name="folder_protection_description">Sblocca il gruppo con l’impronta digitale o il PIN del dispositivo. Scegli per quanto tempo rimane sbloccato. Spegnendo lo schermo, il gruppo si blocca sempre di nuovo.</string>
+    <string name="folder_state_locked">Bloccato</string>
+    <string name="folder_state_unlocked">Temporaneamente sbloccato</string>
+    <string name="folder_unlock">Sblocca gruppo</string>
     <string name="time_spent_min">%1$s min</string>
     <string name="time_spent_hour">%1$s h %2$s min</string>
     <string name="time_spent_under_minute">&lt;1 min</string>

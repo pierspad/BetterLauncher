@@ -35,7 +35,7 @@
     <string name="disable">Devre dışı bırak</string>
     <string name="not_working"><u>Çalışmıyor mu?</u></string>
     <string name="info">Bilgi</string>
-    <string name="delete">Sil</string>
+    <string name="delete">Uygulamayı kaldır</string>
     <string name="text_size">Yazı Boyutu</string>
     <string name="enabled">Etkin</string>
     <string name="disabled">Devre Dışı</string>
@@ -50,7 +50,7 @@
     <string name="adapter_hide">Gizle</string>
     <string name="app_text_color">Metin rengi</string>
     <string name="double_tap_to_lock_screen">Kilitlemek için çift dokunun</string>
-    <string name="admin_permission_message">BetterLauncher, kilit ekranı iznini sorumlu bir şekilde kullanacaktır. BetterLauncher herhangi bir veri toplamaz veya paylaşmaz.</string>
+    <string name="admin_permission_message">BetterLauncher, erişilebilirlik iznini sorumlu bir şekilde kullanır. BetterLauncher veri toplamaz veya paylaşmaz.</string>
     <string name="about">Hakkında</string>
     <string name="off">Kapalı</string>
     <string name="on">Açık</string>
@@ -86,8 +86,7 @@
         \n\nUnutmayın, herhangi bir sorunuz olursa "Hakkında" sayfamıza danışabilirsiniz.</string>
     <string name="rate_us_message">Merhaba, bu mesajı bir daha görmeyeceksiniz.
         \n\nBetterLauncher\'ı beğendiyseniz bize tam puan verir misiniz? Sıralamamızı yükseltmemize yardımcı oluyor ve bizi neşelendiriyor. Teşekkür ederiz!</string>
-    <string name="share_message">Merhaba, yardımınıza ihtiyacımız var! Geçen yıl bir milyon indirmeyi geçtik. Bu yıl bir milyona daha ulaşmak istiyoruz ama bunu tek başımıza yapamayız.
-        \n\nBetterLauncher\'ı arkadaşlarınızla paylaşma nezaketini gösterir misiniz lütfen? Teşekkür eder, harika bir gün geçirmenizi dileriz!</string>
+    <string name="share_message">Yardımınıza ihtiyacımız var! Herkesin BetterLauncher’ı ve faydalarını tanımasını istiyoruz, ancak bunu tek başımıza yapamayız.\n\nBetterLauncher’ı arkadaşlarınızla, ailenizle ve takipçilerinizle paylaşır mısınız? Desteğiniz için teşekkürler! ❤</string>
     <string name="keyboard_message">Merhaba, klavye, BetterLauncher\'da uygulamaları bulmanın ve başlatmanın en hızlı yoludur. Birkaç gün daha kullanıp karar vermenizi rica ederiz.
         \n\nSeçim her zaman sizindir.</string>
     <string name="digital_wellbeing_message">Belirli uygulamalar için zaman sınırları belirlemek istiyorsanız Android\'in Dijital Denge özelliği bunu yapmanıza yardımcı olacaktır.
@@ -223,11 +222,11 @@
     <string name="setting_airplane">Uçak modu</string>
     <string name="setting_data">Ağ ve internet</string>
     <string name="setting_nfc">NFC</string>
-    <string name="setting_display">Görüntülemek</string>
+    <string name="setting_display">Ekran</string>
     <string name="setting_sound">Ses</string>
     <string name="setting_battery">Pil</string>
     <string name="setting_apps">Uygulamalar</string>
-    <string name="setting_storage">Depolamak</string>
+    <string name="setting_storage">Depolama</string>
     <string name="setting_location">Konum</string>
     <string name="setting_security">Güvenlik</string>
     <string name="setting_privacy">Mahremiyet</string>
@@ -395,17 +394,17 @@ Kaldırmak için ≤ 2 olmalıdır</string>
     <string name="move_group_app_up">Uygulamayı grupta yukarı taşı</string>
     <string name="move_group_app_down">Uygulamayı grupta aşağı taşı</string>
     <string name="select_app">Bir uygulama seçin</string>
-    <string name="folder_lock">Klasörü koru</string>
+    <string name="folder_lock">Grubu koru</string>
     <string name="folder_remove_lock">Korumayı kaldır</string>
-    <string name="folder_unlock_duration">Klasörü açık tutma süresi</string>
+    <string name="folder_unlock_duration">Grubun kilidini açık tutma süresi</string>
     <string name="folder_one_minute">1 dakika</string>
     <string name="folder_five_minutes">5 dakika</string>
     <string name="folder_fifteen_minutes">15 dakika</string>
     <string name="folder_until_screen_off">Ekran kapanana kadar</string>
-    <string name="folder_protection_description">Parmak izinizle veya cihaz PIN’iyle kilidi açın. Ekran kapandığında klasör yeniden kilitlenir.</string>
+    <string name="folder_protection_description">Grubun kilidini parmak izinizle veya cihaz PIN’iyle açın. Kilidin ne kadar süre açık kalacağını seçin. Ekran kapandığında grup her zaman yeniden kilitlenir.</string>
     <string name="folder_state_locked">Kilitli</string>
     <string name="folder_state_unlocked">Geçici olarak kilidi açık</string>
-    <string name="folder_unlock">Klasör kilidini aç</string>
+    <string name="folder_unlock">Grubun kilidini aç</string>
     <string name="time_spent_min">%1$s dk</string>
     <string name="time_spent_hour">%1$s sa %2$s dk</string>
     <string name="time_spent_under_minute">&lt;1 dk</string>

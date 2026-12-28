@@ -6,7 +6,7 @@
     <string name="set_as_default_launcher_first">Ange BetterLauncher som förvald först</string>
     <string name="app_text_color">Textfärg</string>
     <string name="double_tap_to_lock_screen">Dubbeltryck för att låsa</string>
-    <string name="admin_permission_message">BetterLauncher lovar att använda skärmlåsningsbehörigheten ansvarsfullt. BetterLauncher varken samlar in eller delar några data.</string>
+    <string name="admin_permission_message">BetterLauncher använder tillgänglighetsbehörigheten ansvarsfullt. BetterLauncher samlar inte in eller delar några data.</string>
     <string name="about">Om</string>
     <string name="off">Av</string>
     <string name="on">På</string>
@@ -53,8 +53,7 @@
         \n\nKom ihåg, om du har några frågor har vår sida Om oss svaret.</string>
     <string name="rate_us_message">Hejsan, du kommer inte att se detta meddelande igen.
         \n\nOm du tycker att BetterLauncher är användbar, skulle du vänligen kunna lämna en 5-stjärnig recension? Det skulle göra oss väldigt glada. Tack!</string>
-    <string name="share_message">Vi behöver din hjälp! Förra året passerade vi en miljon nedladdningar. I år vill vi nå en miljon till, men vi kan inte göra det på egen hand.
-        \n\nKan du dela BetterLauncher med dina vänner? BetterLauncher behöver människor, och människor behöver BetterLauncher.</string>
+    <string name="share_message">Vi behöver din hjälp! Vi vill att alla ska få veta mer om BetterLauncher och dess fördelar, men vi klarar det inte på egen hand.\n\nVill du dela BetterLauncher med dina vänner, din familj och dina följare? Tack för ditt stöd! ❤</string>
     <string name="keyboard_message">Hejsan, tangentbordet är det snabbaste sättet att hitta och starta appar i BetterLauncher. Får vi be dig att behålla denna På i några dagar till innan du bestämmer dig?
         \n\nValet är alltid ditt.</string>
     <string name="digital_wellbeing_message">Om du vill ställa in tidsgränser för vissa appar, kan Digitalt välmående-funktionen i Android hjälpa dig att göra det.
@@ -92,7 +91,7 @@
     <string name="disable">Inaktivera</string>
     <string name="not_working"><u>Fungerar inte?</u></string>
     <string name="info">Info</string>
-    <string name="delete">Radera</string>
+    <string name="delete">Avinstallera</string>
     <string name="text_size">Textstorlek</string>
     <string name="enabled">Aktiverad</string>
     <string name="disabled">Inaktiverad</string>
@@ -139,7 +138,7 @@
     <string name="reorder_completed">Beställningen sparad ✅</string>
     <string name="privacy_policy">Sekretesspolicy</string>
     <string name="clock_alignment">Horisontell klockinställning</string>
-    <string name="icons_alignment">Horisontella ikoner justering</string>
+    <string name="icons_alignment">Horisontell justering av ikoner</string>
     <string name="down">Ner</string>
     <string name="unable_to_open_app_info">Det gick inte att öppna appinformation</string>
     <string name="private_space">Privat utrymme</string>
@@ -221,7 +220,7 @@
     <string name="setting_airplane">Flygplansläge</string>
     <string name="setting_data">Nätverk &amp; internet</string>
     <string name="setting_nfc">NFC</string>
-    <string name="setting_display">Visa</string>
+    <string name="setting_display">Skärm</string>
     <string name="setting_sound">Ljud</string>
     <string name="setting_battery">Batteri</string>
     <string name="setting_apps">Appar</string>
@@ -393,17 +392,17 @@ För att ta bort måste den vara ≤ 2</string>
     <string name="move_group_app_up">Flytta upp appen i gruppen</string>
     <string name="move_group_app_down">Flytta ned appen i gruppen</string>
     <string name="select_app">Välj en app</string>
-    <string name="folder_lock">Skydda mapp</string>
+    <string name="folder_lock">Skydda grupp</string>
     <string name="folder_remove_lock">Ta bort skydd</string>
-    <string name="folder_unlock_duration">Håll mappen upplåst i</string>
+    <string name="folder_unlock_duration">Håll gruppen upplåst i</string>
     <string name="folder_one_minute">1 minut</string>
     <string name="folder_five_minutes">5 minuter</string>
     <string name="folder_fifteen_minutes">15 minuter</string>
     <string name="folder_until_screen_off">Tills skärmen stängs av</string>
-    <string name="folder_protection_description">Lås upp med fingeravtryck eller enhetens PIN-kod. Mappen låses igen när skärmen stängs av.</string>
+    <string name="folder_protection_description">Lås upp gruppen med fingeravtryck eller enhetens PIN-kod. Välj hur länge den ska vara upplåst. När skärmen stängs av låses gruppen alltid igen.</string>
     <string name="folder_state_locked">Låst</string>
     <string name="folder_state_unlocked">Tillfälligt upplåst</string>
-    <string name="folder_unlock">Lås upp mapp</string>
+    <string name="folder_unlock">Lås upp grupp</string>
     <string name="time_spent_min">%1$s min</string>
     <string name="time_spent_hour">%1$s tim %2$s min</string>
     <string name="time_spent_under_minute">&lt;1 min</string>

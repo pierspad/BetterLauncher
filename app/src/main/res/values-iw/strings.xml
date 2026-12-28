@@ -5,7 +5,7 @@
     <string name="set_as_default_launcher_first"><u>הגדר תחילה את BetterLauncher כברירת מחדל</u></string>
     <string name="app_text_color">צבע הטקסט</string>
     <string name="double_tap_to_lock_screen">נעילת המסך בהקשה כפולה</string>
-    <string name="admin_permission_message">יישום BetterLauncher ישתמש בהרשאה של נעילת המסך באופן מתון. יישום BetterLauncher אינו אוסף או משתף נתונים כלל.</string>
+    <string name="admin_permission_message">BetterLauncher מתחייב להשתמש בהרשאת הנגישות באופן אחראי. BetterLauncher אינו אוסף או משתף נתונים.</string>
     <string name="about">מידע כללי</string>
     <string name="off">כבוי</string>
     <string name="on">מופעל</string>
@@ -52,8 +52,7 @@
         \n\nThank you.</string>
     <string name="rate_us_message">היי, לא נציג לך הודעה זו בשנית.
         \n\nאם כיף לך להשתמש ב־BetterLauncher, האם נוכל בבקשה לקבל ממך דירוג של 5 כוכבים? זה יעזור לנו להתקדם בדירוג ויעשה לנו טוב על הלב. תודה מראש!</string>
-    <string name="share_message">שלום, יש לנו משימה ענקית! אנחנו רוצים להגיע למיליון הורדות לפני סוף שנת 2023, ואנו זקוקים לעזרתך.
-        \n\nהיית רוצה אולי לספר לחברים שלך על BetterLauncher? זה יכול לסייע לנו מאוד. תודה רבה!</string>
+    <string name="share_message">אנחנו זקוקים לעזרתכם! אנחנו מאמינים שכדאי לכולם להכיר את BetterLauncher ואת יתרונותיו, אבל לא נוכל לעשות זאת לבד.\n\nתוכלו לשתף את BetterLauncher עם חברים, בני משפחה ועוקבים? תודה על התמיכה! ❤</string>
     <string name="keyboard_message">היי, יותר מהיר למצוא ולפתוח יישומים ב־BetterLauncher בעזרת ההקלדה. אולי בכל זאת היית רוצה להשאיר את ההגדרה הזאת ולתת לה עוד הזדמנות?
         \n\nThe choice is always yours.</string>
     <string name="wallpaper_message">BetterLauncher מציע טפטים חדשים ויפים מדי יום. תנו למסך הבית שלכם מראה חדש ורענן בכל יום, בחינם! רוצים לנסות?</string>
@@ -64,13 +63,13 @@
     <string name="close">סגירה</string>
     <string name="not_now">לא כעת</string>
     <string name="public_roadmap">מפת הדרכים הציבורית של BetterLauncher</string>
-    <string name="roadmap">Roadmap</string>
+    <string name="roadmap">מפת דרכים</string>
     <string name="date">תאריך</string>
     <string name="date_only">תאריך בלבד</string>
     <string name="bottom_on">הצגה למטה: מופעל</string>
     <string name="bottom_off">הצגה למטה: כבוי</string>
     <string name="please_set_olauncher_as_default_first">ראשית, נא להגדיר את BetterLauncher בתור ברירת המחדל למסך בית.</string>
-    <string name="affiliate">Affiliate</string>
+    <string name="affiliate">קישור שותפים</string>
     <string name="tip_start_typing_for_rename">עצה: אפשר להתחיל להקליד בשביל להגיע לאפשרות לשינוי שם של יישומים</string>
     <string name="hidden_apps_message">הערה: בשביל להגיע ליישומים המוסתרים, יש ללחוץ על הכיתוב \'BetterLauncher\' שנמצא בראש עמוד ההגדרות.\n\nפרטים נוספים אפשר למצוא בעמוד ה"מידע כללי" שלנו למטה.</string>
     <string name="swipe_down_for">פעולה בעת החלקה למטה</string>
@@ -81,14 +80,14 @@
     <string name="permission">הרשאה</string>
     <string name="double_tap_lock">לחיצה כפולה לנעילת המסך</string>
     <string name="enable">הפעלה</string>
-    <string name="disable">השבתהe</string>
+    <string name="disable">השבתה</string>
     <string name="not_working"><u>לא עובד?</u></string>
     <string name="info">מידע</string>
-    <string name="delete">מחיקה</string>
+    <string name="delete">הסרת התקנה</string>
     <string name="text_size">גודל הטקסט</string>
     <string name="enabled">מופעל</string>
     <string name="disabled">מושבת</string>
-    <string name="please_turn_on_double_tap_to_unlock">נא להפעיל את מחוות ההקשה הכפולה בשביל לצורך הנעילה</string>
+    <string name="please_turn_on_double_tap_to_unlock">יש להפעיל הקשה כפולה לנעילת המסך</string>
     <string name="launcher_failed_to_lock_device">ל־BetterLauncher אין אפשרות לנעול את המסך.\nנא לבדוק את הגדרות היישום.</string>
     <string name="long_press_to_select_app">לבחירת יישום יש ללחוץ לחיצה ארוכה</string>
     <string name="unable_to_open_app">אין אפשרות לפתוח את המידע על היישום</string>
@@ -215,12 +214,12 @@
     <string name="setting_airplane">מצב מטוס</string>
     <string name="setting_data">רשת ואינטרנט</string>
     <string name="setting_nfc">NFC</string>
-    <string name="setting_display">לְהַצִיג</string>
+    <string name="setting_display">תצוגה</string>
     <string name="setting_sound">קוֹל</string>
     <string name="setting_battery">סוֹלְלָה</string>
     <string name="setting_apps">אפליקציות</string>
-    <string name="setting_storage">אִחסוּן</string>
-    <string name="setting_location">מִקוּם</string>
+    <string name="setting_storage">אחסון</string>
+    <string name="setting_location">מיקום</string>
     <string name="setting_security">בִּטָחוֹן</string>
     <string name="setting_privacy">פְּרָטִיוּת</string>
     <string name="setting_accessibility">נְגִישׁוּת</string>
@@ -387,17 +386,17 @@
     <string name="move_group_app_up">העברת האפליקציה למעלה בקבוצה</string>
     <string name="move_group_app_down">העברת האפליקציה למטה בקבוצה</string>
     <string name="select_app">בחירת יישום</string>
-    <string name="folder_lock">הגנה על תיקייה</string>
+    <string name="folder_lock">הגנה על קבוצה</string>
     <string name="folder_remove_lock">הסרת ההגנה</string>
-    <string name="folder_unlock_duration">השארת התיקייה פתוחה למשך</string>
+    <string name="folder_unlock_duration">משך הזמן שבו הקבוצה תישאר פתוחה</string>
     <string name="folder_one_minute">דקה אחת</string>
     <string name="folder_five_minutes">5 דקות</string>
     <string name="folder_fifteen_minutes">15 דקות</string>
     <string name="folder_until_screen_off">עד כיבוי המסך</string>
-    <string name="folder_protection_description">פתיחה באמצעות טביעת אצבע או קוד ה-PIN של המכשיר. התיקייה תינעל שוב כשהמסך ייכבה.</string>
+    <string name="folder_protection_description">פתחו את הקבוצה באמצעות טביעת אצבע או קוד ה-PIN של המכשיר. בחרו כמה זמן היא תישאר פתוחה. כיבוי המסך תמיד נועל אותה שוב.</string>
     <string name="folder_state_locked">נעולה</string>
     <string name="folder_state_unlocked">פתוחה זמנית</string>
-    <string name="folder_unlock">פתיחת תיקייה</string>
+    <string name="folder_unlock">פתיחת קבוצה</string>
     <string name="time_spent_min">%1$s דק׳</string>
     <string name="time_spent_hour">%1$s ש׳ %2$s דק׳</string>
     <string name="time_spent_under_minute">&lt;1 דק׳</string>

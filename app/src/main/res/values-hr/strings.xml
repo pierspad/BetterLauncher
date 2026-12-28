@@ -6,7 +6,7 @@
     <string name="set_as_default_launcher_first">Postavi kao zadani pokretač</string>
     <string name="app_text_color">Boja teksta</string>
     <string name="double_tap_to_lock_screen">Dvostruki dodir za zaključavanje</string>
-    <string name="admin_permission_message">BetterLauncher obećava da će odgovorno koristiti dozvolu za zaključavanje zaslona.</string>
+    <string name="admin_permission_message">BetterLauncher se obvezuje odgovorno koristiti dopuštenje pristupačnosti. BetterLauncher ne prikuplja niti dijeli podatke.</string>
     <string name="about">Informacije</string>
     <string name="off">Isklj.</string>
     <string name="on">Uklj.</string>
@@ -17,7 +17,7 @@
     <string name="share">Podijeli</string>
     <string name="share_now">Podijeli</string>
     <string name="rate">Ocijeni</string>
-    <string name="rate_now">Ocijeni</string>
+    <string name="rate_now">Ocijeni sada</string>
     <string name="follow">Prati</string>
     <string name="email">E-pošta</string>
     <string name="donate">Doniraj</string>
@@ -53,8 +53,7 @@
         \n\nZapamtite, ako imate bilo kakvih pitanja, naša stranica O nama ima odgovor.</string>
     <string name="rate_us_message">Ovu poruku više nećeš vidjeti.
         \n\nBok, ako uživaš u korištenju BetterLaunchera, možeš li nam dati recenziju s 5 zvijezdica? To nam donosi više korisnika i usrećuje nas.\nHvala ti i sretan ostatak dana!</string>
-    <string name="share_message">Bok, trebamo tvoju pomoć! Prošle godine prešli smo milijun preuzimanja. Ove godine želimo doseći milijun više, ali ne možemo sami.
-        \n\nHoćete li, molim vas, biti ljubazni podijeliti BetterLauncher sa svojim prijateljima? Hvala i ugodan dan!</string>
+    <string name="share_message">Trebamo vašu pomoć! Vjerujemo da bi svi trebali znati za BetterLauncher i njegove prednosti, ali to ne možemo postići sami.\n\nMožete li podijeliti BetterLauncher s prijateljima, obitelji i pratiteljima? Hvala na podršci! ❤</string>
     <string name="keyboard_message">Bok, tipkovnica je najbrži način za pronalaženje i pokretanje aplikacija u BetterLauncheru. Možemo li vas zamoliti da to zadržite uključeno još nekoliko dana, a zatim odlučite?
         \n\nIzbor je uvijek vaš.</string>
     <string name="digital_wellbeing_message">Ako želite postaviti vremenska ograničenja za određene aplikacije, značajka Digital Wellbeing na Androidu može vam pomoći u tome.
@@ -99,24 +98,24 @@
     <string name="disable">Onemogući</string>
     <string name="not_working"><u>Ne radi?</u></string>
     <string name="info">Informacije</string>
-    <string name="delete">Izbriši</string>
+    <string name="delete">Deinstaliraj</string>
     <string name="text_size">Veličina teksta</string>
     <string name="enabled">Omogućeno</string>
     <string name="disabled">Onemogućeno</string>
-    <string name="please_turn_on_double_tap_to_unlock">Molimo vas da uključite dvostruki dodir za otključavanje</string>
+    <string name="please_turn_on_double_tap_to_unlock">Uključite dvostruki dodir za zaključavanje</string>
     <string name="launcher_failed_to_lock_device">BetterLauncher nije uspio zaključati uređaj.\nMolimo provjerite postavke aplikacije.</string>
     <string name="long_press_to_select_app">Dugo pritisnite za odabir aplikacije</string>
-    <string name="unable_to_open_app">Nije moguće otvoriti informacije o aplikaciji</string>
+    <string name="unable_to_open_app">Nije moguće otvoriti aplikaciju</string>
     <string name="copied">Kopirano</string>
     <string name="system_app_cannot_delete">Sistemska aplikacija, ne može se izbrisati</string>
     <string name="type_a_new_app_name_first">Prvo upišite novo ime aplikacije</string>
     <string name="app_not_found">Aplikacija nije pronađena</string>
     <string name="unable_to_launch_app">Nije moguće pokrenuti aplikaciju</string>
     <string name="search_for_Launcher_or_home_app">Pretraži Launcher ili Home aplikaciju</string>
-    <string name="swipe_left_app_enabled">Povucite lijevo, aplikacija omogućena</string>
-    <string name="swipe_right_app_enabled">Povucite desno, aplikacija omogućena</string>
-    <string name="swipe_left_app_disabled">Povucite lijevo, aplikacija onemogućena</string>
-    <string name="swipe_right_app_disabled">Povucite desno, aplikacija onemogućena</string>
+    <string name="swipe_left_app_enabled">Otvaranje aplikacije potezom ulijevo omogućeno</string>
+    <string name="swipe_right_app_enabled">Otvaranje aplikacije potezom udesno omogućeno</string>
+    <string name="swipe_left_app_disabled">Otvaranje aplikacije potezom ulijevo onemogućeno</string>
+    <string name="swipe_right_app_disabled">Otvaranje aplikacije potezom udesno onemogućeno</string>
     <string name="your_wallpaper_will_update_shortly">Vaša pozadina će se uskoro ažurirati</string>
     <string name="olauncher_is_not_default_launcher">BetterLauncher nije zadani. Ažuriranje pozadine će ne uspjeti.</string>
     <string name="long_press_to_enable">Dugo pritisnite za omogućavanje</string>
@@ -161,8 +160,8 @@
     <string name="widget_bind_failed">Nije moguće dodati widget</string>
     <string name="widget_requires_default_launcher">Postavite BetterLauncher kao zadani pokretač za dodavanje widgeta</string>
     <string name="home_icons_count">Omiljene ikone aplikacija</string>
-    <string name="group">Skupina</string>
-    <string name="drawer_groups">Skupine</string>
+    <string name="group">Grupa</string>
+    <string name="drawer_groups">Grupe</string>
     <string name="add_to_group">Dodaj u grupu</string>
     <string name="new_folder">Nova grupa…</string>
     <string name="folder_name">Naziv grupe</string>
@@ -226,8 +225,8 @@
     <string name="setting_sound">Zvuk</string>
     <string name="setting_battery">Baterija</string>
     <string name="setting_apps">aplikacije</string>
-    <string name="setting_storage">Skladištenje</string>
-    <string name="setting_location">Mjesto</string>
+    <string name="setting_storage">Pohrana</string>
+    <string name="setting_location">Lokacija</string>
     <string name="setting_security">Sigurnost</string>
     <string name="setting_privacy">Privatnost</string>
     <string name="setting_accessibility">Pristupačnost</string>
@@ -394,17 +393,17 @@ Za uklanjanje mora biti ≤ 2</string>
     <string name="move_group_app_up">Pomakni aplikaciju gore u grupi</string>
     <string name="move_group_app_down">Pomakni aplikaciju dolje u grupi</string>
     <string name="select_app">Odaberi aplikaciju</string>
-    <string name="folder_lock">Zaštiti mapu</string>
+    <string name="folder_lock">Zaštiti grupu</string>
     <string name="folder_remove_lock">Ukloni zaštitu</string>
-    <string name="folder_unlock_duration">Ostavi mapu otključanu</string>
+    <string name="folder_unlock_duration">Ostavi grupu otključanu</string>
     <string name="folder_one_minute">1 minutu</string>
     <string name="folder_five_minutes">5 minuta</string>
     <string name="folder_fifteen_minutes">15 minuta</string>
     <string name="folder_until_screen_off">Do isključivanja zaslona</string>
-    <string name="folder_protection_description">Otključajte otiskom prsta ili PIN-om uređaja. Mapa se ponovno zaključava kad se zaslon isključi.</string>
+    <string name="folder_protection_description">Otključajte grupu otiskom prsta ili PIN-om uređaja. Odaberite koliko dugo ostaje otključana. Kad se zaslon isključi, grupa se uvijek ponovno zaključava.</string>
     <string name="folder_state_locked">Zaključana</string>
     <string name="folder_state_unlocked">Privremeno otključana</string>
-    <string name="folder_unlock">Otključaj mapu</string>
+    <string name="folder_unlock">Otključaj grupu</string>
     <string name="time_spent_min">%1$s min</string>
     <string name="time_spent_hour">%1$s h %2$s min</string>
     <string name="time_spent_under_minute">&lt;1 min</string>

@@ -4,12 +4,12 @@
     <string name="set_as_default_launcher">Зробити лаунчером за замовчування</string>
     <string name="set_as_default_launcher_u"><u>Зробити лаунчером за замовчування</u></string>
     <string name="set_as_default_launcher_first">Зробити лаунчером за замовчування</string>
-    <string name="app_text_color">Кольор тексту</string>
+    <string name="app_text_color">Колір тексту</string>
     <string name="double_tap_to_lock_screen">Блокування подвійним тапом</string>
-    <string name="admin_permission_message">BetterLauncher обіцяє відповідально використовувати роздільну здатність екрана блокування. BetterLauncher не збирає і не передає будь-які дані.</string>
+    <string name="admin_permission_message">BetterLauncher відповідально використовує дозвіл на спеціальні можливості. BetterLauncher не збирає та не передає дані.</string>
     <string name="about">Про нас</string>
-    <string name="off">Викл</string>
-    <string name="on">Вкл</string>
+    <string name="off">Вимкнено</string>
+    <string name="on">Увімкнено</string>
     <string name="black">Чорний</string>
     <string name="white">Білий</string>
     <string name="change_default_launcher">Змінити лаунчер за замовчуванням</string>
@@ -17,7 +17,7 @@
     <string name="share">Поділитися</string>
     <string name="share_now">Поділитися</string>
     <string name="rate">Оцінити</string>
-    <string name="rate_now">Оцінити</string>
+    <string name="rate_now">Оцінити зараз</string>
     <string name="follow">Перейти</string>
     <string name="email">Электронна пошта</string>
 
@@ -54,8 +54,7 @@
         \n\nПам\'ятайте, якщо у вас є питання, на нашій сторінці «Про нас» є відповідь.</string>
     <string name="rate_us_message">Привіт, ти більше не побачиш це повідомлення.
         \n\nЯкщо вам подобається BetterLauncher, чи можете ви поставити нам 5 зірок? Це допомагає нам покращити наш рейтинг і робить нас щасливими. Дякую тобі!</string>
-    <string name="share_message">Привіт, нам потрібна ваша допомога! Минулого року ми перевищили мільйон завантажень. Цього року ми хочемо досягти мільйона більше, але ми не можемо зробити це поодинці.
-        \n\nБудь ласка, не могли б ви поділитися BetterLauncher зі своїми друзями? Дякую і гарного дня!</string>
+    <string name="share_message">Нам потрібна ваша допомога! Ми хочемо, щоб усі дізналися про BetterLauncher та його переваги, але самотужки нам не впоратися.\n\nПоділіться BetterLauncher із друзями, родиною та підписниками. Дякуємо за підтримку! ❤</string>
     <string name="keyboard_message">Привіт, клавіатура - це найшвидший спосіб знайти та запустити програми в BetterLauncher. Чи можемо ми попросити вас залишити це увімкненим ще на кілька днів, а потім прийняти рішення?
         \n\nВибір завжди за вами.</string>
     <string name="digital_wellbeing_message">Якщо ви хочете встановити часові обмеження для певних програм, функція цифрового добробуту Android може допомогти вам це зробити.
@@ -90,18 +89,18 @@
     <string name="accept">Прийняти</string>
     <string name="permission">Дозвіл</string>
     <string name="double_tap_lock">Блокування подвійним дотиком</string>
-    <string name="enable">Включити</string>
-    <string name="disable">Виключити</string>
+    <string name="enable">Увімкнути</string>
+    <string name="disable">Вимкнути</string>
     <string name="not_working"><u>Не працює?</u></string>
     <string name="info">Інформація</string>
-    <string name="delete">Видалити</string>
+    <string name="delete">Видалити програму</string>
     <string name="text_size">Розмір тексту</string>
-    <string name="enabled">Включено</string>
-    <string name="disabled">Виключено</string>
+    <string name="enabled">Увімкнено</string>
+    <string name="disabled">Вимкнено</string>
     <string name="please_turn_on_double_tap_to_unlock">Будь ласка, увімкніть подвійний дотик для блокування</string>
     <string name="launcher_failed_to_lock_device">BetterLauncher не вдалося заблокувати пристрій.\nБудь ласка, перевірте налаштування вашої програми.</string>
     <string name="long_press_to_select_app">Тривале натискання для вибору програми</string>
-    <string name="unable_to_open_app">Неможливо відкрити інформацію про програму</string>
+    <string name="unable_to_open_app">Неможливо відкрити програму</string>
     <string name="copied">Скопійовано</string>
     <string name="system_app_cannot_delete">Неможливо видалити системну програму</string>
     <string name="type_a_new_app_name_first">Спочатку введіть нове ім\'я програми</string>
@@ -120,7 +119,7 @@
     <string name="adapter_show">Показати</string>
     <string name="adapter_hide">Приховати</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">Ви користуєтеся своїм телефоном, чи ваш телефон використовує вас?</string>
-    <string name="learn_more">Вивчайте більше</string>
+    <string name="learn_more">Дізнатися більше</string>
     <string name="screen_time">Час екрану</string>
     <string name="did_you_know">Ти знав?</string>
     <string name="leave_a_review">Залиште відгук</string>
@@ -227,8 +226,8 @@
     <string name="setting_sound">Звук</string>
     <string name="setting_battery">Акумулятор</string>
     <string name="setting_apps">програми</string>
-    <string name="setting_storage">Зберігання</string>
-    <string name="setting_location">Розташування</string>
+    <string name="setting_storage">Сховище</string>
+    <string name="setting_location">Місцезнаходження</string>
     <string name="setting_security">Безпека</string>
     <string name="setting_privacy">Конфіденційність</string>
     <string name="setting_accessibility">Доступність</string>
@@ -391,21 +390,21 @@
     <string name="photo_widget_unavailable">Не вдалося завантажити фото з цього джерела</string>
     <string name="photo_widget_fit">Ціле фото</string>
     <string name="group_apps_order_hint">Вибрані програми показуються першими. Натисніть і утримуйте вибрану програму, а потім перетягніть її, щоб змінити порядок.</string>
-    <string name="reorder_group_app">Змінити порядок програми в групі</string>
+    <string name="reorder_group_app">Змінити позицію програми в групі</string>
     <string name="move_group_app_up">Перемістити програму вище в групі</string>
     <string name="move_group_app_down">Перемістити програму нижче в групі</string>
     <string name="select_app">Виберіть додаток</string>
-    <string name="folder_lock">Захистити папку</string>
+    <string name="folder_lock">Захистити групу</string>
     <string name="folder_remove_lock">Зняти захист</string>
-    <string name="folder_unlock_duration">Залишити папку розблокованою на</string>
+    <string name="folder_unlock_duration">Залишити групу розблокованою на</string>
     <string name="folder_one_minute">1 хвилину</string>
     <string name="folder_five_minutes">5 хвилин</string>
     <string name="folder_fifteen_minutes">15 хвилин</string>
     <string name="folder_until_screen_off">До вимкнення екрана</string>
-    <string name="folder_protection_description">Розблокуйте відбитком пальця або PIN-кодом пристрою. Папка знову заблокується, коли екран вимкнеться.</string>
+    <string name="folder_protection_description">Розблокуйте групу відбитком пальця або PIN-кодом пристрою. Виберіть, як довго вона залишатиметься розблокованою. Коли екран вимикається, група завжди блокується знову.</string>
     <string name="folder_state_locked">Заблокована</string>
     <string name="folder_state_unlocked">Тимчасово розблокована</string>
-    <string name="folder_unlock">Розблокувати папку</string>
+    <string name="folder_unlock">Розблокувати групу</string>
     <string name="time_spent_min">%1$s хв</string>
     <string name="time_spent_hour">%1$s год %2$s хв</string>
     <string name="time_spent_under_minute">&lt;1 хв</string>

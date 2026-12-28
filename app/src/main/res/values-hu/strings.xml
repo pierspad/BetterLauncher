@@ -6,7 +6,7 @@
     <string name="set_as_default_launcher_first">Beállítás alapértelmezett indítóként</string>
     <string name="app_text_color">Szövegszín</string>
     <string name="double_tap_to_lock_screen">Dupla koppintás a képernyő lezárásához</string>
-    <string name="admin_permission_message">Az BetterLauncher vállalja, hogy felelősségteljesen használja a képernyő lezárásához szükséges engedélyt. Az BetterLauncher nem gyűjt vagy oszt meg semmilyen adatot.</string>
+    <string name="admin_permission_message">A BetterLauncher felelősségteljesen használja a kisegítő lehetőségekhez adott engedélyt. A BetterLauncher nem gyűjt és nem oszt meg adatokat.</string>
     <string name="about">Névjegy</string>
     <string name="off">Ki</string>
     <string name="on">Be</string>
@@ -53,8 +53,7 @@
         \n\nNe feledje, ha bármilyen kérdése van, az „Rólunk” oldalunk tartalmazza a választ.</string>
     <string name="rate_us_message">Üdv, ezt az üzenetet nem fogja újra látni.
         \n\nHa tetszik az BetterLauncher, kérjük, adjon nekünk 5 csillagos értékelést! Ez segít javítani a helyezésünket, és nagyon boldoggá tesz minket. Köszönjük!</string>
-    <string name="share_message">A segítségére van szükségünk! Tavaly átléptük az egymillió letöltést. Idén egy millióval többet szeretnénk elérni, de egyedül nem tudjuk megtenni.
-        \n\nAz BetterLauncher-nek emberekre van szüksége, az embereknek pedig az BetterLauncher-re. Köszönettel vennénk, ha megosztaná másokkal is az BetterLaunchert!</string>
+    <string name="share_message">Szükségünk van a segítségére! Szeretnénk, ha mindenki megismerné a BetterLaunchert és az előnyeit, de ezt egyedül nem tudjuk elérni.\n\nMegosztaná a BetterLaunchert a barátaival, családjával és követőivel? Köszönjük a támogatását! ❤</string>
     <!--    <string name="share_message">Az Ön havi emlékeztetője - használja Ön a telefonját, és ne a telefonja Önt! Csak így tovább! Nagyszerűen csinálja!-->
     <!--        \n\nHa van egy kis ideje, kérjük, ossza meg másokkal is az BetterLauncher-t. Az BetterLauncher-nek szüksége van emberekre. De ami még fontosabb, az embereknek szüksége van az BetterLauncher-re..</string>-->
     <string name="keyboard_message">Üdvözöljük! A billentyűzet a leggyorsabb módja az alkalmazások megtalálásához és elindításához az BetterLauncherben. Megkérhetjük, hogy hagyja bekapcsolva még néhány napig, és utána döntsön?
@@ -96,7 +95,7 @@
     <string name="disable">Letiltás</string>
     <string name="not_working"><u>Nem működik?</u></string>
     <string name="info">Információ</string>
-    <string name="delete">Törlés</string>
+    <string name="delete">Eltávolítás</string>
     <string name="text_size">Szövegméret</string>
     <string name="enabled">Engedélyezve</string>
     <string name="disabled">Letiltva</string>
@@ -184,7 +183,7 @@
     <string name="lock_apps">Alkalmazások védelme</string>
     <string name="app_locked_toast">Alkalmazás zárolva</string>
     <string name="app_unlocked_toast">Alkalmazás feloldva</string>
-    <string name="limit_apps">Használjon kevesebbet (hűtés)</string>
+    <string name="limit_apps">Kevesebb használat (várakozási idő)</string>
     <string name="app_limited_toast">Lehűtés engedélyezve</string>
     <string name="app_unlimited_toast">Lehűtés eltávolítva</string>
     <string name="app_limit_cooldown_over">Most már kinyithatod.</string>
@@ -230,7 +229,7 @@
     <string name="setting_battery">Akkumulátor</string>
     <string name="setting_apps">Alkalmazások elemre</string>
     <string name="setting_storage">Tárolás</string>
-    <string name="setting_location">Elhelyezkedés</string>
+    <string name="setting_location">Helyadatok</string>
     <string name="setting_security">Biztonság</string>
     <string name="setting_privacy">Magánélet</string>
     <string name="setting_accessibility">Megközelíthetőség</string>
@@ -397,17 +396,17 @@ Az eltávolításhoz ≤ 2-nek kell lennie</string>
     <string name="move_group_app_up">Alkalmazás feljebb helyezése a csoportban</string>
     <string name="move_group_app_down">Alkalmazás lejjebb helyezése a csoportban</string>
     <string name="select_app">Válassz alkalmazást</string>
-    <string name="folder_lock">Mappa védelme</string>
+    <string name="folder_lock">Csoport védelme</string>
     <string name="folder_remove_lock">Védelem eltávolítása</string>
-    <string name="folder_unlock_duration">Mappa feloldva tartása</string>
+    <string name="folder_unlock_duration">Csoport feloldva tartásának időtartama</string>
     <string name="folder_one_minute">1 percig</string>
     <string name="folder_five_minutes">5 percig</string>
     <string name="folder_fifteen_minutes">15 percig</string>
     <string name="folder_until_screen_off">A képernyő kikapcsolásáig</string>
-    <string name="folder_protection_description">Feloldás ujjlenyomattal vagy a készülék PIN-kódjával. A mappa a képernyő kikapcsolásakor újra zárolódik.</string>
+    <string name="folder_protection_description">Oldja fel a csoportot ujjlenyomattal vagy a készülék PIN-kódjával. Válassza ki, meddig maradjon feloldva. A képernyő kikapcsolásakor a csoport mindig újra zárolódik.</string>
     <string name="folder_state_locked">Zárolva</string>
     <string name="folder_state_unlocked">Ideiglenesen feloldva</string>
-    <string name="folder_unlock">Mappa feloldása</string>
+    <string name="folder_unlock">Csoport feloldása</string>
     <string name="time_spent_min">%1$s p</string>
     <string name="time_spent_hour">%1$s ó %2$s p</string>
     <string name="time_spent_under_minute">&lt;1 p</string>

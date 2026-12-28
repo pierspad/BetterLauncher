@@ -209,9 +209,47 @@ class TranslationsAndMetadataTest(unittest.TestCase):
                                          normalize_format_specifiers(translated[key]))
 
     def test_hebrew_folders_are_synchronized(self):
-        he_strings, _, _ = parse_strings_xml(RES_DIR / "values-he" / "strings.xml")
-        iw_strings, _, _ = parse_strings_xml(RES_DIR / "values-iw" / "strings.xml")
-        self.assertEqual(he_strings, iw_strings, "values-he and values-iw must stay identical")
+        for base in sorted((RES_DIR / "values").glob("*.xml")):
+            if not parse_strings_xml(base)[0]:
+                continue
+            with self.subTest(file=base.name):
+                he_strings, _, _ = parse_strings_xml(RES_DIR / "values-he" / base.name)
+                iw_strings, _, _ = parse_strings_xml(RES_DIR / "values-iw" / base.name)
+                self.assertEqual(he_strings, iw_strings, "values-he and values-iw must stay identical")
+
+    def test_search_examples_preserve_literal_queries_and_app_names(self):
+        # These are examples users can actually type, not translatable words.
+        for path in [self.base_path, *self.localized_files]:
+            with self.subTest(locale=path.parent.name):
+                strings, _, _ = parse_strings_xml(path)
+                for literal in ("edd", "Reddit", "ton ail", "Proton Mail"):
+                    self.assertIn(literal, strings["search_mode_smart_desc"])
+
+    def test_app_actions_and_errors_keep_their_distinct_meanings(self):
+        for path in [self.base_path, *self.localized_files]:
+            strings, _, _ = parse_strings_xml(path)
+            for first, second in (("delete", "remove"),
+                                  ("unable_to_open_app", "unable_to_open_app_info")):
+                with self.subTest(locale=path.parent.name, first=first, second=second):
+                    self.assertNotEqual(strings[first], strings[second])
+
+    def test_all_string_files_are_free_of_corrupted_paragraph_markers(self):
+        corrupted = re.compile(r"\\nZ\\n|\\n\\nI(?=\s*[^\x00-\x7f])")
+        for directory in [RES_DIR / "values", *(path.parent for path in self.localized_files)]:
+            for path in sorted(directory.glob("*.xml")):
+                strings, _, _ = parse_strings_xml(path)
+                for key, text in strings.items():
+                    with self.subTest(locale=directory.name, file=path.name, key=key):
+                        self.assertNotRegex(text, corrupted)
+                        self.assertNotIn("\ufffd", text)
+
+    def test_group_unlock_durations_have_four_distinct_labels(self):
+        keys = ("folder_one_minute", "folder_five_minutes", "folder_fifteen_minutes",
+                "folder_until_screen_off")
+        for path in [self.base_path, *self.localized_files]:
+            with self.subTest(locale=path.parent.name):
+                strings, _, _ = parse_strings_xml(path)
+                self.assertEqual(len({strings[key] for key in keys}), 4)
 
     def test_fastlane_metadata_listings_and_screenshots(self):
         listings = read_listings(FASTLANE_DIR, PLAY_LOCALES)
