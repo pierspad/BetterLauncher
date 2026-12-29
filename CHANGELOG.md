@@ -1,3 +1,9 @@
+## [1.15.1](https://github.com/pierspad/BetterLauncher/compare/v1.15.0...v1.15.1) (2026-12-29)
+
+### Bug Fixes
+
+* remove REQUEST_INSTALL_PACKAGES and in-app APK installer for Google Play compliance ([7c72093](https://github.com/pierspad/BetterLauncher/commit/7c7209395e79d1eac55cb059833cc24206361191))
+
 ## [1.15.0](https://github.com/pierspad/BetterLauncher/compare/v1.14.1...v1.15.0) (2026-12-29)
 
 ### Features
