@@ -24,7 +24,11 @@ fun runInstalledIconPackRegression(instrumentation: Instrumentation, context: Co
     check(index.drawableFor("sample.app", null) == "first")
     check(index.drawableFor("invalid", null) == null)
     val pack = instrumentation.context.packageName
-    check(InstalledIconPacks.available(context).any { it.packageName == pack }) {
+    InstalledIconPacks.clearCache()
+    check(InstalledIconPacks.available(context).none { it.packageName == pack }) {
+        "Instrumentation test package must be excluded from icon pack chooser by default"
+    }
+    check(InstalledIconPacks.available(context, includeTestPackage = true).any { it.packageName == pack }) {
         "A resource-only installed icon pack must be discoverable"
     }
     fun color(icon: Drawable?): Int {

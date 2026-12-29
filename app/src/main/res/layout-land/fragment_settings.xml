@@ -1259,7 +1259,7 @@
                     android:minHeight="52dp" android:padding="8dp" android:gravity="start|center_vertical"
                     android:background="?attr/selectableItemBackground" android:clickable="true" android:focusable="true"
                     android:text="@string/icon_pack" android:drawablePadding="12dp"
-                    app:drawableStartCompat="@drawable/ic_sc_grid" app:drawableTint="?attr/primaryColor"
+                    app:drawableStartCompat="@drawable/ic_icon_pack" app:drawableTint="?attr/primaryColor"
                     android:tag="settings:icon_pack,icon_pack_add" />
 
                 <!-- Icons in app drawer (switch) -->

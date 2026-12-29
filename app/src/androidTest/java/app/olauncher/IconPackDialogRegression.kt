@@ -36,6 +36,23 @@ fun runIconPackDialogRegression(instrumentation: Instrumentation) {
             check(install.type == IconPackInstaller.APK_MIME)
             check(install.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
             check(install.clipData!!.getItemAt(0).uri == uri)
+            InstalledIconPacks.clearCache()
+            val fastStart = android.os.SystemClock.elapsedRealtime()
+            val fast = InstalledIconPacks.fastAvailable(activity)
+            val fastElapsed = android.os.SystemClock.elapsedRealtime() - fastStart
+            check(fastElapsed < 500) { "InstalledIconPacks.fastAvailable took too long: ${fastElapsed}ms" }
+            check(fast.none { it.packageName == "${activity.packageName}.test" }) {
+                "Test package must not appear in fast icon pack chooser"
+            }
+            val discovered = InstalledIconPacks.available(activity)
+            check(discovered.none { it.packageName == "${activity.packageName}.test" }) {
+                "Test package must not appear in icon pack chooser"
+            }
+            val cachedStart = android.os.SystemClock.elapsedRealtime()
+            val cached = InstalledIconPacks.available(activity)
+            val cachedElapsed = android.os.SystemClock.elapsedRealtime() - cachedStart
+            check(cachedElapsed < 100) { "Cached InstalledIconPacks.available took too long: ${cachedElapsed}ms" }
+            check(cached == discovered)
             val languages = listOf("en", "ar", "bn", "ca", "de", "es-ES", "es-US", "fr", "he", "hi", "hr", "hu",
                 "id", "it", "ja", "ko", "nl", "pl", "pt-BR", "ru", "sv", "tr", "uk", "zh")
             val packs = (0 until 40).map { InstalledIconPacks.Pack("pack.$it", "Pack $it") }
@@ -62,6 +79,9 @@ fun runIconPackDialogRegression(instrumentation: Instrumentation) {
                         Quad(picker, R.id.packSurface, R.id.packScroll, listOf(R.id.packGithub, R.id.packInstall)),
                         Quad(help, R.id.packHelpSurface, R.id.packHelpScroll, listOf(R.id.packHelpGithub, R.id.packHelpClose)),
                     )) {
+                        check(dialog.window?.attributes?.gravity == android.view.Gravity.CENTER) {
+                            "Dialog must be centered vertically"
+                        }
                         val root = dialog.findViewById<ViewGroup>(rootId)!!
                         root.layoutDirection = config.layoutDirection
                         root.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
@@ -94,8 +114,10 @@ fun runIconPackDialogRegression(instrumentation: Instrumentation) {
                         }
                     }
                     val options = picker.findViewById<android.widget.RadioGroup>(R.id.packOptions)!!
-                    check((options.getChildAt(0) as AppCompatRadioButton).isChecked)
-                    check((options.getChildAt(0) as TextView).text == context.getString(R.string.icon_pack_default))
+                    val defaultRow = options.getChildAt(0) as AppCompatRadioButton
+                    check(defaultRow.isChecked)
+                    check(defaultRow.text == context.getString(R.string.icon_pack_default))
+                    check(defaultRow.compoundDrawablesRelative[0] != null) { "Lawnicons row must have a monochrome icon" }
                     options.getChildAt(1).performClick()
                     check(selected == "pack.0")
                     picker.findViewById<View>(R.id.packGithub)!!.performClick()
@@ -108,4 +130,4 @@ fun runIconPackDialogRegression(instrumentation: Instrumentation) {
     } finally { main { activity.finish() }; instrumentation.waitForIdleSync() }
 }
 
-private data class Quad(val dialog: androidx.appcompat.app.AlertDialog, val root: Int, val scroll: Int, val actions: List<Int>)
+private data class Quad(val dialog: android.app.Dialog, val root: Int, val scroll: Int, val actions: List<Int>)

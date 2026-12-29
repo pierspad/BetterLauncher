@@ -212,6 +212,8 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+        val appContext = requireContext().applicationContext
+        viewLifecycleOwner.lifecycleScope.launch(Dispatchers.IO) { InstalledIconPacks.available(appContext) }
         enableWallpaperAfterPicker = savedInstanceState?.getBoolean("enableWallpaperAfterPicker") == true
         reopenIconPackChooser = savedInstanceState?.getBoolean("reopenIconPackChooser") == true
         savedInstanceState?.getBundle("pendingFontDraft")?.let {
@@ -624,10 +626,11 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         populateIconsSettings()
     }
 
-    private var iconPackDialog: AlertDialog? = null
+    private var iconPackDialog: android.app.Dialog? = null
     private var reopenIconPackChooser = false
     private val iconPackInstaller = IconPackInstaller(this,
         onFinished = {
+            InstalledIconPacks.clearCache()
             reopenIconPackChooser = true
             if (_binding != null && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
                 reopenIconPackChooser = false
@@ -649,21 +652,33 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         if (iconPackDialog?.isShowing == true) return
         binding.iconPack.isEnabled = false
         val context = requireContext()
+        val onSelected: (String) -> Unit = { selected ->
+            prefs.iconPackPackage = selected
+            IconManager.clearCache()
+            IconManager.ready.value = true
+            viewModel.refreshHome(false)
+            populateIconsSettings()
+        }
         viewLifecycleOwner.lifecycleScope.launch {
-            try {
-                val packs = withContext(Dispatchers.IO) { InstalledIconPacks.available(context) }
-                iconPackDialog = IconPackDialogs.chooser(context, packs, prefs.iconPackPackage,
-                    onSelected = { selected ->
-                        prefs.iconPackPackage = selected
-                        IconManager.clearCache()
-                        IconManager.ready.value = true
-                        viewModel.refreshHome(false)
-                        populateIconsSettings()
-                    },
-                    onCreate = ::openIconPackCreator,
-                    onInstall = { iconPackInstaller.chooseApk() },
-                    onHelp = ::showIconPackHelp).also { it.show() }
-            } finally { _binding?.iconPack?.isEnabled = true }
+            val initialPacks = try {
+                withContext(Dispatchers.IO) { InstalledIconPacks.fastAvailable(context) }
+            } finally {
+                _binding?.iconPack?.isEnabled = true
+            }
+            if (_binding == null) return@launch
+            val dialog = IconPackDialogs.chooser(context, initialPacks, prefs.iconPackPackage,
+                onSelected = onSelected,
+                onCreate = ::openIconPackCreator,
+                onInstall = { iconPackInstaller.chooseApk() },
+                onHelp = ::showIconPackHelp).also { it.show() }
+            iconPackDialog = dialog
+            if (!InstalledIconPacks.hasCachedAvailable()) {
+                val appContext = context.applicationContext
+                val fullPacks = withContext(Dispatchers.IO) { InstalledIconPacks.available(appContext) }
+                if (_binding != null && dialog.isShowing && fullPacks != initialPacks) {
+                    IconPackDialogs.updatePacks(dialog, fullPacks, prefs.iconPackPackage, onSelected)
+                }
+            }
         }
     }
 

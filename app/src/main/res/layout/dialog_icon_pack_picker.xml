@@ -9,7 +9,7 @@
         <androidx.appcompat.widget.AppCompatTextView android:id="@+id/packTitle" style="@style/TextSectionTitle"
             android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
             android:text="@string/icon_pack" android:textSize="20sp" android:gravity="center_vertical"
-            android:drawablePadding="12dp" app:drawableStartCompat="@drawable/ic_sc_grid"
+            android:drawablePadding="12dp" app:drawableStartCompat="@drawable/ic_icon_pack"
             app:drawableTint="?attr/primaryColor" />
         <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/packHelp"
             android:layout_width="48dp" android:layout_height="48dp"
@@ -29,8 +29,8 @@
         android:text="@string/icon_pack_creator" android:drawablePadding="12dp"
         app:drawableStartCompat="@drawable/ic_github" app:drawableTint="@color/dialogActionText" />
     <androidx.appcompat.widget.AppCompatTextView android:id="@+id/packInstall" style="@style/DialogSecondaryAction"
-        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
-        android:paddingStart="14dp" android:paddingEnd="14dp"
-        android:text="@string/icon_pack_install" android:drawablePadding="12dp"
-        app:drawableStartCompat="@drawable/ic_sc_download" app:drawableTint="?attr/primaryColorTrans80" />
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="10dp"
+        android:background="@drawable/dialog_secondary_action_button" android:padding="14dp"
+        android:text="@string/icon_pack_install" android:textColor="?attr/primaryColor" android:drawablePadding="12dp"
+        app:drawableStartCompat="@drawable/ic_sc_download" app:drawableTint="?attr/primaryColor" />
 </LinearLayout>

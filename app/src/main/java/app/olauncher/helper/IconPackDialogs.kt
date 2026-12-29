@@ -1,15 +1,18 @@
 package app.olauncher.helper
 
+import android.app.Dialog
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Color
+import androidx.core.content.ContextCompat
 import androidx.core.graphics.drawable.toDrawable
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.Window
+import android.widget.RadioGroup
 import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.AppCompatRadioButton
 import androidx.core.view.ViewCompat
 import app.olauncher.R
@@ -17,7 +20,7 @@ import app.olauncher.databinding.DialogIconPackHelpBinding
 import app.olauncher.databinding.DialogIconPackPickerBinding
 
 internal object IconPackDialogs {
-    private fun style(context: Context, root: View, title: TextView, scroll: View, actions: List<TextView>): AlertDialog {
+    private fun style(context: Context, root: View, title: TextView, scroll: View, actions: List<TextView>): Dialog {
         fun fonts(view: View) {
             if (view is TextView) FontHelper.applyTo(view)
             if (view is ViewGroup) for (i in 0 until view.childCount) fonts(view.getChildAt(i))
@@ -36,24 +39,34 @@ internal object IconPackDialogs {
                 (action.layoutParams as? ViewGroup.MarginLayoutParams)?.topMargin = 4.dpToPx()
             }
         }
-        return AlertDialog.Builder(context).setView(root).create().apply {
-            window?.setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
+        return Dialog(context).apply {
+            requestWindowFeature(Window.FEATURE_NO_TITLE)
+            setContentView(root)
+            setCanceledOnTouchOutside(true)
+            window?.apply {
+                setBackgroundDrawable(Color.TRANSPARENT.toDrawable())
+                decorView.setPadding(0, 0, 0, 0)
+                setGravity(Gravity.CENTER)
+                attributes = attributes.apply {
+                    gravity = Gravity.CENTER
+                    y = 0
+                }
+            }
             setOnShowListener {
                 val config = context.resources.configuration
                 val density = context.resources.displayMetrics.density
                 val width = (minOf(380, config.screenWidthDp - 32).coerceAtLeast(1) * density).toInt()
                 val height = (minOf(560, config.screenHeightDp - 32).coerceAtLeast(1) * density).toInt()
+                window?.setGravity(Gravity.CENTER)
                 window?.setLayout(width, height)
             }
         }
     }
 
-    fun chooser(context: Context, packs: List<InstalledIconPacks.Pack>, selected: String,
-                onSelected: (String) -> Unit, onCreate: () -> Unit, onInstall: () -> Unit,
-                onHelp: () -> Unit): AlertDialog {
-        val content = DialogIconPackPickerBinding.inflate(LayoutInflater.from(context))
-        val dialog = style(context, content.root, content.packTitle, content.packScroll,
-            listOf(content.packGithub, content.packInstall))
+    fun populateOptions(dialog: Dialog, options: RadioGroup, packs: List<InstalledIconPacks.Pack>,
+                        selected: String, onSelected: (String) -> Unit) {
+        val context = options.context
+        options.removeAllViews()
         val entries = listOf(InstalledIconPacks.Pack("", context.getString(R.string.icon_pack_default))) + packs
         for (pack in entries) {
             val row = AppCompatRadioButton(context).apply {
@@ -66,19 +79,43 @@ internal object IconPackDialogs {
                 buttonTintList = ColorStateList.valueOf(context.getColorFromAttr(R.attr.primaryColor))
                 minHeight = 52.dpToPx()
                 setPaddingRelative(8.dpToPx(), 12.dpToPx(), 8.dpToPx(), 12.dpToPx())
-                compoundDrawablePadding = 12.dpToPx()
+                if (pack.packageName.isEmpty()) {
+                    val leaf = ContextCompat.getDrawable(context, R.drawable.ic_sc_leaf)?.mutate()?.apply {
+                        setTint(context.getColorFromAttr(R.attr.primaryColor))
+                        setBounds(0, 0, 20.dpToPx(), 20.dpToPx())
+                    }
+                    setCompoundDrawablesRelative(leaf, null, null, null)
+                    compoundDrawablePadding = 10.dpToPx()
+                } else {
+                    compoundDrawablePadding = 12.dpToPx()
+                }
                 setOnClickListener { onSelected(pack.packageName); dialog.dismiss() }
             }
-            content.packOptions.addView(row, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
-            if (pack.packageName == selected) content.packOptions.check(row.id)
+            options.addView(row, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT)
+            if (pack.packageName == selected) options.check(row.id)
         }
+    }
+
+    fun updatePacks(dialog: Dialog, packs: List<InstalledIconPacks.Pack>, selected: String,
+                    onSelected: (String) -> Unit) {
+        val options = dialog.findViewById<RadioGroup>(R.id.packOptions) ?: return
+        populateOptions(dialog, options, packs, selected, onSelected)
+    }
+
+    fun chooser(context: Context, packs: List<InstalledIconPacks.Pack>, selected: String,
+                onSelected: (String) -> Unit, onCreate: () -> Unit, onInstall: () -> Unit,
+                onHelp: () -> Unit): Dialog {
+        val content = DialogIconPackPickerBinding.inflate(LayoutInflater.from(context))
+        val dialog = style(context, content.root, content.packTitle, content.packScroll,
+            listOf(content.packGithub, content.packInstall))
+        populateOptions(dialog, content.packOptions, packs, selected, onSelected)
         content.packGithub.setOnClickListener { dialog.dismiss(); onCreate() }
         content.packInstall.setOnClickListener { dialog.dismiss(); onInstall() }
         content.packHelp.setOnClickListener { dialog.dismiss(); onHelp() }
         return dialog
     }
 
-    fun help(context: Context, onCreate: () -> Unit): AlertDialog {
+    fun help(context: Context, onCreate: () -> Unit): Dialog {
         val content = DialogIconPackHelpBinding.inflate(LayoutInflater.from(context))
         val dialog = style(context, content.root, content.packHelpTitle, content.packHelpScroll,
             listOf(content.packHelpGithub, content.packHelpClose))
