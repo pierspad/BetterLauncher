@@ -19,7 +19,7 @@
     </LinearLayout>
     <androidx.core.widget.NestedScrollView android:id="@+id/packScroll"
         android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
-        android:layout_marginTop="12dp" android:paddingEnd="10dp" android:scrollbarStyle="outsideOverlay"
+        android:layout_marginTop="12dp" android:paddingStart="0dp" android:paddingEnd="10dp" android:scrollbarStyle="outsideOverlay"
         android:scrollbars="vertical" android:fillViewport="true">
         <RadioGroup android:id="@+id/packOptions" android:layout_width="match_parent"
             android:layout_height="wrap_content" android:orientation="vertical" />

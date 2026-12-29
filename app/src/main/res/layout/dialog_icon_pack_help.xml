@@ -10,7 +10,7 @@
         app:drawableStartCompat="@drawable/ic_icon_pack" app:drawableTint="?attr/primaryColor" />
     <androidx.core.widget.NestedScrollView android:id="@+id/packHelpScroll"
         android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
-        android:layout_marginTop="16dp" android:paddingEnd="10dp" android:scrollbarStyle="outsideOverlay"
+        android:layout_marginTop="16dp" android:paddingStart="0dp" android:paddingEnd="10dp" android:scrollbarStyle="outsideOverlay"
         android:scrollbars="vertical">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="vertical">
