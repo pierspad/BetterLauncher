@@ -24,6 +24,9 @@ fun runLawniconIndexRegression() {
 fun runLawniconRenderingRegression(context: Context) {
     val assets = listOf(
         "lawnicons/svgs/whatsapp.svg",
+        "lawnicons/svgs/google_gemini.svg",
+        "lawnicons/svgs/mr_gun.svg",
+        "lawnicons/svgs/quick_cursor.svg",
         "lawnicons/svgs/clockify.svg",
         "lawnicons/svgs/yazio.svg",
     )
@@ -62,7 +65,9 @@ fun runLawniconRenderingRegression(context: Context) {
                     "$assetPath at ${size}px clipped or too close to edge: [$minX..$maxX, $minY..$maxY]"
                 }
                 val minSpan = (size * 0.60f).toInt()
-                check((maxX - minX) >= minSpan && (maxY - minY) >= minSpan) {
+                // The cursor artwork is intentionally wider than it is tall.
+                val minVerticalSpan = if (assetPath.endsWith("/quick_cursor.svg")) (size * 0.50f).toInt() else minSpan
+                check((maxX - minX) >= minSpan && (maxY - minY) >= minVerticalSpan) {
                     "$assetPath at ${size}px underscaled: span=${maxX - minX}x${maxY - minY} (<$minSpan)"
                 }
             } finally {
