@@ -441,8 +441,6 @@ No es permet amagar dreceres fixades</string>
     <string name="icon_pack_help">A Renkin, tria les apps, assigna-hi icones i crea el fitxer .apk.</string>
     <string name="icon_pack_add">Afegeix un paquet d’icones</string>
     <string name="icon_pack_create">Crea el teu paquet</string>
-    <string name="icon_pack_install">Instal·la un paquet (.apk)</string>
-    <string name="icon_pack_install_failed">No s’ha pogut obrir aquest APK</string>
-    <string name="icon_pack_step_install">Tria un fitxer .apk amb «Instal·la un paquet». Android et demanarà que confirmis la instal·lació.</string>
+    <string name="icon_pack_step_install">Instal·la un paquet d’icones des d’una botiga o obre el seu fitxer .apk al dispositiu.</string>
     <string name="icon_pack_step_choose">Després d’instal·lar-lo, toca el nom del paquet a la llista.</string>
 </resources>

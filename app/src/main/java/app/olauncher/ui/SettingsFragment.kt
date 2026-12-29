@@ -38,7 +38,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import app.olauncher.helper.IconPackDialogs
-import app.olauncher.helper.IconPackInstaller
 import app.olauncher.helper.InstalledIconPacks
 import androidx.appcompat.app.AlertDialog
 import androidx.core.graphics.drawable.toDrawable
@@ -166,7 +165,6 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        iconPackInstaller.restore(savedInstanceState)
         // onDestroy can run for a restored fragment before it ever creates a view.
         // Initialize this activity-scoped dependency before any lifecycle callback
         // that may use it, rather than waiting for onViewCreated.
@@ -628,16 +626,6 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
 
     private var iconPackDialog: android.app.Dialog? = null
     private var reopenIconPackChooser = false
-    private val iconPackInstaller = IconPackInstaller(this,
-        onFinished = {
-            InstalledIconPacks.clearCache()
-            reopenIconPackChooser = true
-            if (_binding != null && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
-                reopenIconPackChooser = false
-                chooseIconPack()
-            }
-        },
-        onError = { context?.showToast(getString(R.string.icon_pack_install_failed)) })
 
     private fun openIconPackCreator() {
         reopenIconPackChooser = true
@@ -669,7 +657,6 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
             val dialog = IconPackDialogs.chooser(context, initialPacks, prefs.iconPackPackage,
                 onSelected = onSelected,
                 onCreate = ::openIconPackCreator,
-                onInstall = { iconPackInstaller.chooseApk() },
                 onHelp = ::showIconPackHelp).also { it.show() }
             iconPackDialog = dialog
             if (!InstalledIconPacks.hasCachedAvailable()) {
@@ -1644,7 +1631,6 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
-        iconPackInstaller.save(outState)
         outState.putBoolean("reopenIconPackChooser", reopenIconPackChooser)
         outState.putInt(KEY_PENDING_WIDGET_ID, pendingWidgetId)
         outState.putBoolean("enableWallpaperAfterPicker", enableWallpaperAfterPicker)

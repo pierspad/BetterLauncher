@@ -9,16 +9,14 @@ installato.
 
 1. Apri **BetterLauncher → Impostazioni → Icone** e tocca **Pacchetto icone: nome**.
 2. Se il pacchetto è già installato, tocca il suo nome nella lista.
-3. Se hai un file `.apk`, usa **Installa pacchetto (.apk)**, il pulsante fisso in
-   fondo al selettore, e scegli il file.
-4. Conferma l’installazione con Android. Se richiesto, consenti prima a
-   BetterLauncher di avviare installazioni da questa sorgente. L’installazione
-   resta sempre soggetta alla conferma del sistema.
-5. Al ritorno, scegli il pacchetto nella lista aggiornata.
+3. Altrimenti installa il pacchetto dallo store oppure apri il file `.apk` dal
+   browser o dal file manager del dispositivo e conferma l’installazione con
+   Android.
+4. Torna in BetterLauncher e scegli il pacchetto nella lista aggiornata.
 
-La lista scorre, mentre i pulsanti **Renkin · GitHub** e **Installa pacchetto (.apk)**
-restano visibili in basso. L’icona informazioni nell’intestazione apre una breve
-guida. Per tornare alle icone predefinite, seleziona **Lawnicons (predefinito)**.
+La lista scorre, mentre il pulsante **Renkin · GitHub** resta visibile in basso.
+L’icona informazioni nell’intestazione apre una breve guida. Per tornare alle
+icone predefinite, seleziona **Lawnicons (predefinito)**.
 Se vuoi conservare i colori del pacchetto, attiva **Usa le icone colorate**;
 altrimenti le icone associate vengono colorate come il testo del launcher.
 
@@ -35,7 +33,7 @@ un editor che crea pacchetti Android installabili.
 4. Installa il pacchetto generato. Avere installato soltanto Renkin non basta:
    occorre installare anche il pacchetto che hai creato.
 5. Torna in BetterLauncher, tocca **Pacchetto icone: nome** e scegli il
-   pacchetto generato. Se non è ancora installato, usa **Installa pacchetto (.apk)**.
+   pacchetto generato.
 
 Dopo aver modificato altre icone, crea nuovamente e aggiorna il pacchetto.
 BetterLauncher aggiorna le icone quando il pacchetto viene sostituito.

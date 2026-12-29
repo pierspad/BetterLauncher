@@ -413,8 +413,6 @@ Untuk menghapus harus ≤ 2</string>
     <string name="icon_pack_help">Di Renkin, pilih aplikasi, tetapkan ikonnya, lalu buat berkas .apk.</string>
     <string name="icon_pack_add">Tambahkan paket ikon</string>
     <string name="icon_pack_create">Buat paket sendiri</string>
-    <string name="icon_pack_install">Instal paket (.apk)</string>
-    <string name="icon_pack_install_failed">Tidak dapat membuka APK ini</string>
-    <string name="icon_pack_step_install">Pilih berkas .apk melalui “Instal paket”. Android akan meminta konfirmasi instalasi.</string>
+    <string name="icon_pack_step_install">Instal paket ikon dari toko aplikasi, atau buka berkas .apk-nya di perangkat Anda.</string>
     <string name="icon_pack_step_choose">Setelah instalasi, ketuk nama paket dalam daftar.</string>
 </resources><!-- Indonesian -->

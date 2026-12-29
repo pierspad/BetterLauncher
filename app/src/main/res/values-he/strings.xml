@@ -407,8 +407,6 @@
     <string name="icon_pack_help">ב-Renkin, בחרו אפליקציות, הקצו להן סמלים וצרו את קובץ ה-.apk.</string>
     <string name="icon_pack_add">הוספת ערכת סמלים</string>
     <string name="icon_pack_create">יצירת ערכה משלכם</string>
-    <string name="icon_pack_install">התקנת ערכה (.apk)</string>
-    <string name="icon_pack_install_failed">לא ניתן לפתוח את קובץ ה-APK הזה</string>
-    <string name="icon_pack_step_install">בחרו קובץ .apk דרך ״התקנת ערכה״. Android יבקש לאשר את ההתקנה.</string>
+    <string name="icon_pack_step_install">התקינו ערכת סמלים מחנות אפליקציות, או פתחו את קובץ ה-.apk שלה במכשיר.</string>
     <string name="icon_pack_step_choose">לאחר ההתקנה, הקישו על שם הערכה ברשימה.</string>
 </resources>

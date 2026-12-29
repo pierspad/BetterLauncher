@@ -414,8 +414,6 @@ Za uklanjanje mora biti ≤ 2</string>
     <string name="icon_pack_help">U Renkinu odaberite aplikacije, dodijelite im ikone i izradite datoteku .apk.</string>
     <string name="icon_pack_add">Dodavanje paketa ikona</string>
     <string name="icon_pack_create">Izradite vlastiti paket</string>
-    <string name="icon_pack_install">Instaliraj paket (.apk)</string>
-    <string name="icon_pack_install_failed">Nije moguće otvoriti ovaj APK</string>
-    <string name="icon_pack_step_install">Odaberite datoteku .apk putem opcije „Instaliraj paket”. Android će tražiti potvrdu instalacije.</string>
+    <string name="icon_pack_step_install">Instalirajte paket ikona iz trgovine ili otvorite njegovu .apk datoteku na uređaju.</string>
     <string name="icon_pack_step_choose">Nakon instalacije dodirnite naziv paketa na popisu.</string>
 </resources><!-- Croatian -->

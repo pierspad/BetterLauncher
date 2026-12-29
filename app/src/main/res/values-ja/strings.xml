@@ -414,8 +414,6 @@
     <string name="icon_pack_help">Renkinでアプリを選び、アイコンを割り当てて.apkファイルを作成します。</string>
     <string name="icon_pack_add">アイコンパックの追加</string>
     <string name="icon_pack_create">自分のパックを作成</string>
-    <string name="icon_pack_install">パックをインストール（.apk）</string>
-    <string name="icon_pack_install_failed">このAPKを開けませんでした</string>
-    <string name="icon_pack_step_install">「パックをインストール」で.apkファイルを選びます。Androidでインストールの確認が求められます。</string>
+    <string name="icon_pack_step_install">ストアからアイコンパックをインストールするか、端末で.apkファイルを開いてください。</string>
     <string name="icon_pack_step_choose">インストール後、一覧でパック名をタップしてください。</string>
 </resources> <!-- Japanese -->

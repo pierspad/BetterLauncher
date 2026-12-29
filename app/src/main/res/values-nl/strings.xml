@@ -415,8 +415,6 @@ Om te verwijderen moet dit ≤ 2 zijn</string>
     <string name="icon_pack_help">Kies in Renkin apps, wijs pictogrammen toe en maak het .apk-bestand.</string>
     <string name="icon_pack_add">Pictogrampakket toevoegen</string>
     <string name="icon_pack_create">Eigen pakket maken</string>
-    <string name="icon_pack_install">Pakket installeren (.apk)</string>
-    <string name="icon_pack_install_failed">Kan deze APK niet openen</string>
-    <string name="icon_pack_step_install">Kies een .apk-bestand met ‘Pakket installeren’. Android vraagt om bevestiging van de installatie.</string>
+    <string name="icon_pack_step_install">Installeer een iconenpakket uit een appwinkel of open het .apk-bestand op je apparaat.</string>
     <string name="icon_pack_step_choose">Tik na de installatie op de pakketnaam in de lijst.</string>
 </resources><!-- Dutch -->

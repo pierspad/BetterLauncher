@@ -413,8 +413,6 @@
     <string name="icon_pack_help">في Renkin، اختر التطبيقات وعيّن أيقوناتها ثم أنشئ ملف .apk.</string>
     <string name="icon_pack_add">إضافة حزمة أيقونات</string>
     <string name="icon_pack_create">إنشاء حزمة خاصة بك</string>
-    <string name="icon_pack_install">تثبيت حزمة (.apk)</string>
-    <string name="icon_pack_install_failed">تعذر فتح ملف APK هذا</string>
-    <string name="icon_pack_step_install">اختر ملف .apk عبر «تثبيت حزمة». سيطلب Android تأكيد التثبيت.</string>
+    <string name="icon_pack_step_install">ثبّت حزمة أيقونات من متجر التطبيقات، أو افتح ملف .apk الخاص بها على جهازك.</string>
     <string name="icon_pack_step_choose">بعد التثبيت، اضغط على اسم الحزمة في القائمة.</string>
 </resources>

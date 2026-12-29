@@ -416,8 +416,6 @@
     <string name="icon_pack_help">在 Renkin 中选择应用并为其指定图标，然后生成 .apk 文件。</string>
     <string name="icon_pack_add">添加图标包</string>
     <string name="icon_pack_create">制作自己的图标包</string>
-    <string name="icon_pack_install">安装图标包（.apk）</string>
-    <string name="icon_pack_install_failed">无法打开此 APK</string>
-    <string name="icon_pack_step_install">通过“安装图标包”选择 .apk 文件，Android 将要求您确认安装。</string>
+    <string name="icon_pack_step_install">从应用商店安装图标包，或在设备上打开其 .apk 文件。</string>
     <string name="icon_pack_step_choose">安装后，点按列表中的图标包名称。</string>
 </resources><!-- Chinese -->

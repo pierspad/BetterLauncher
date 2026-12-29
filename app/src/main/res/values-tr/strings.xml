@@ -415,8 +415,6 @@ Kaldırmak için ≤ 2 olmalıdır</string>
     <string name="icon_pack_help">Renkin’de uygulamaları seçin, simgeleri atayın ve .apk dosyasını oluşturun.</string>
     <string name="icon_pack_add">Simge paketi ekleme</string>
     <string name="icon_pack_create">Kendi paketinizi oluşturun</string>
-    <string name="icon_pack_install">Paket yükle (.apk)</string>
-    <string name="icon_pack_install_failed">Bu APK açılamadı</string>
-    <string name="icon_pack_step_install">“Paket yükle” ile bir .apk dosyası seçin. Android yüklemeyi onaylamanızı isteyecektir.</string>
+    <string name="icon_pack_step_install">Bir mağazadan simge paketi yükleyin veya cihazınızda .apk dosyasını açın.</string>
     <string name="icon_pack_step_choose">Yüklemeden sonra listedeki paket adına dokunun.</string>
 </resources><!-- Turkish -->

@@ -6,7 +6,6 @@ import android.content.res.Configuration
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Rect
-import android.net.Uri
 import android.view.ContextThemeWrapper
 import android.view.View
 import android.view.ViewGroup
@@ -14,7 +13,6 @@ import android.widget.TextView
 import androidx.appcompat.widget.AppCompatRadioButton
 import androidx.core.widget.NestedScrollView
 import app.olauncher.helper.IconPackDialogs
-import app.olauncher.helper.IconPackInstaller
 import app.olauncher.helper.InstalledIconPacks
 import java.util.Locale
 
@@ -30,12 +28,6 @@ fun runIconPackDialogRegression(instrumentation: Instrumentation) {
     }
     try {
         main {
-            val uri = Uri.parse("content://documents/icon-pack.apk")
-            val install = IconPackInstaller.installIntent(uri)
-            check(install.action == Intent.ACTION_VIEW && install.data == uri)
-            check(install.type == IconPackInstaller.APK_MIME)
-            check(install.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION != 0)
-            check(install.clipData!!.getItemAt(0).uri == uri)
             InstalledIconPacks.clearCache()
             val fastStart = android.os.SystemClock.elapsedRealtime()
             val fast = InstalledIconPacks.fastAvailable(activity)
@@ -66,17 +58,16 @@ fun runIconPackDialogRegression(instrumentation: Instrumentation) {
                 }
                 val context = ContextThemeWrapper(activity.createConfigurationContext(config), R.style.AppTheme)
                 var selected: String? = null
-                var installCount = 0
                 var githubCount = 0
                 var helpCount = 0
                 val picker = IconPackDialogs.chooser(context, packs, "", { selected = it },
-                    { githubCount++ }, { installCount++ }, { helpCount++ }).apply { create() }
+                    { githubCount++ }, { helpCount++ }).apply { create() }
                 val help = IconPackDialogs.help(context) {}.apply { create() }
                 try {
                     val width = (minOf(380, config.screenWidthDp - 32) * context.resources.displayMetrics.density).toInt()
                     val height = (minOf(560, config.screenHeightDp - 32) * context.resources.displayMetrics.density).toInt()
                     for ((dialog, rootId, scrollId, actions) in listOf(
-                        Quad(picker, R.id.packSurface, R.id.packScroll, listOf(R.id.packGithub, R.id.packInstall)),
+                        Quad(picker, R.id.packSurface, R.id.packScroll, listOf(R.id.packGithub)),
                         Quad(help, R.id.packHelpSurface, R.id.packHelpScroll, listOf(R.id.packHelpGithub, R.id.packHelpClose)),
                     )) {
                         check(dialog.window?.attributes?.gravity == android.view.Gravity.CENTER) {
@@ -121,9 +112,8 @@ fun runIconPackDialogRegression(instrumentation: Instrumentation) {
                     options.getChildAt(1).performClick()
                     check(selected == "pack.0")
                     picker.findViewById<View>(R.id.packGithub)!!.performClick()
-                    picker.findViewById<View>(R.id.packInstall)!!.performClick()
                     picker.findViewById<View>(R.id.packHelp)!!.performClick()
-                    check(githubCount == 1 && installCount == 1 && helpCount == 1)
+                    check(githubCount == 1 && helpCount == 1)
                 } finally { picker.dismiss(); help.dismiss() }
             }
         }

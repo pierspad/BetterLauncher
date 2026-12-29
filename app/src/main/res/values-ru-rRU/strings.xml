@@ -416,8 +416,6 @@
     <string name="icon_pack_help">В Renkin выберите приложения, назначьте значки и создайте файл .apk.</string>
     <string name="icon_pack_add">Добавление набора значков</string>
     <string name="icon_pack_create">Создать свой набор</string>
-    <string name="icon_pack_install">Установить набор (.apk)</string>
-    <string name="icon_pack_install_failed">Не удалось открыть этот APK</string>
-    <string name="icon_pack_step_install">Выберите файл .apk кнопкой «Установить набор». Android запросит подтверждение установки.</string>
+    <string name="icon_pack_step_install">Установите набор значков из магазина приложений или откройте его файл .apk на устройстве.</string>
     <string name="icon_pack_step_choose">После установки нажмите на название набора в списке.</string>
 </resources><!-- Russian -->

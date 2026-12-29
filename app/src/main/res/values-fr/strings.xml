@@ -415,8 +415,6 @@ Pour la supprimer, il doit être ≤ 2</string>
     <string name="icon_pack_help">Dans Renkin, choisissez les apps, attribuez leurs icônes et créez le fichier .apk.</string>
     <string name="icon_pack_add">Ajouter un pack d’icônes</string>
     <string name="icon_pack_create">Créer votre pack</string>
-    <string name="icon_pack_install">Installer un pack (.apk)</string>
-    <string name="icon_pack_install_failed">Impossible d’ouvrir cet APK</string>
-    <string name="icon_pack_step_install">Choisissez un fichier .apk avec « Installer un pack ». Android vous demandera de confirmer l’installation.</string>
+    <string name="icon_pack_step_install">Installez un pack d’icônes depuis une boutique ou ouvrez son fichier .apk sur votre appareil.</string>
     <string name="icon_pack_step_choose">Après l’installation, touchez le nom du pack dans la liste.</string>
 </resources><!-- French -->

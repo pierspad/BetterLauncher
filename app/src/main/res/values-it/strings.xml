@@ -440,8 +440,6 @@ L\'app è attualmente in cooldown/bloccata!</string>
     <string name="icon_pack_help">In Renkin scegli le app, assegna le icone e crea il file .apk.</string>
     <string name="icon_pack_add">Aggiungere un pacchetto</string>
     <string name="icon_pack_create">Crea il tuo pacchetto</string>
-    <string name="icon_pack_install">Installa pacchetto (.apk)</string>
-    <string name="icon_pack_install_failed">Impossibile aprire questo APK</string>
-    <string name="icon_pack_step_install">Scegli un file .apk con “Installa pacchetto”. Android ti chiederà conferma.</string>
+    <string name="icon_pack_step_install">Installa un pacchetto icone dallo store oppure apri il suo file .apk sul dispositivo.</string>
     <string name="icon_pack_step_choose">Dopo l’installazione, tocca il nome del pacchetto nella lista.</string>
 </resources><!-- Italian -->

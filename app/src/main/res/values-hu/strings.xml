@@ -417,8 +417,6 @@ Az eltávolításhoz ≤ 2-nek kell lennie</string>
     <string name="icon_pack_help">A Renkinben válasszon appokat, rendeljen hozzájuk ikonokat, és készítse el az .apk-fájlt.</string>
     <string name="icon_pack_add">Ikoncsomag hozzáadása</string>
     <string name="icon_pack_create">Saját csomag készítése</string>
-    <string name="icon_pack_install">Csomag telepítése (.apk)</string>
-    <string name="icon_pack_install_failed">Nem sikerült megnyitni ezt az APK-t</string>
-    <string name="icon_pack_step_install">Válasszon .apk-fájlt a „Csomag telepítése” gombbal. Az Android a telepítés megerősítését kéri.</string>
+    <string name="icon_pack_step_install">Telepítsen egy ikoncsomagot egy áruházból, vagy nyissa meg az .apk-fájlját az eszközön.</string>
     <string name="icon_pack_step_choose">Telepítés után koppintson a csomag nevére a listában.</string>
 </resources><!-- Hungarian -->

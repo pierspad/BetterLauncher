@@ -400,8 +400,6 @@
     <string name="icon_pack_help">Renkin-এ অ্যাপ বেছে তাদের আইকন ঠিক করে .apk ফাইল তৈরি করুন।</string>
     <string name="icon_pack_add">আইকন প্যাক যোগ করুন</string>
     <string name="icon_pack_create">নিজের প্যাক তৈরি করুন</string>
-    <string name="icon_pack_install">প্যাক ইনস্টল করুন (.apk)</string>
-    <string name="icon_pack_install_failed">এই APK খোলা যায়নি</string>
-    <string name="icon_pack_step_install">“প্যাক ইনস্টল করুন” দিয়ে একটি .apk ফাইল বেছে নিন। Android ইনস্টল করার অনুমোদন চাইবে।</string>
+    <string name="icon_pack_step_install">অ্যাপ স্টোর থেকে একটি আইকন প্যাক ইনস্টল করুন, অথবা আপনার ডিভাইসে এর .apk ফাইল খুলুন।</string>
     <string name="icon_pack_step_choose">ইনস্টল হয়ে গেলে তালিকায় প্যাকের নামে ট্যাপ করুন।</string>
 </resources>

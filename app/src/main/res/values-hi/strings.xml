@@ -402,8 +402,6 @@
     <string name="icon_pack_help">Renkin में ऐप चुनें, उनके आइकन तय करें और .apk फ़ाइल बनाएँ।</string>
     <string name="icon_pack_add">आइकन पैक जोड़ें</string>
     <string name="icon_pack_create">अपना पैक बनाएँ</string>
-    <string name="icon_pack_install">पैक इंस्टॉल करें (.apk)</string>
-    <string name="icon_pack_install_failed">यह APK नहीं खुल सका</string>
-    <string name="icon_pack_step_install">“पैक इंस्टॉल करें” से .apk फ़ाइल चुनें। Android इंस्टॉल करने की पुष्टि माँगेगा।</string>
+    <string name="icon_pack_step_install">ऐप स्टोर से आइकन पैक इंस्टॉल करें, या अपने डिवाइस पर इसकी .apk फ़ाइल खोलें।</string>
     <string name="icon_pack_step_choose">इंस्टॉल होने के बाद सूची में पैक के नाम पर टैप करें।</string>
 </resources>

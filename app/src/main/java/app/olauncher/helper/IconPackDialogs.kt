@@ -103,14 +103,13 @@ internal object IconPackDialogs {
     }
 
     fun chooser(context: Context, packs: List<InstalledIconPacks.Pack>, selected: String,
-                onSelected: (String) -> Unit, onCreate: () -> Unit, onInstall: () -> Unit,
+                onSelected: (String) -> Unit, onCreate: () -> Unit,
                 onHelp: () -> Unit): Dialog {
         val content = DialogIconPackPickerBinding.inflate(LayoutInflater.from(context))
         val dialog = style(context, content.root, content.packTitle, content.packScroll,
-            listOf(content.packGithub, content.packInstall))
+            listOf(content.packGithub))
         populateOptions(dialog, content.packOptions, packs, selected, onSelected)
         content.packGithub.setOnClickListener { dialog.dismiss(); onCreate() }
-        content.packInstall.setOnClickListener { dialog.dismiss(); onInstall() }
         content.packHelp.setOnClickListener { dialog.dismiss(); onHelp() }
         return dialog
     }

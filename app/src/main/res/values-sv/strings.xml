@@ -413,8 +413,6 @@ För att ta bort måste den vara ≤ 2</string>
     <string name="icon_pack_help">Välj appar i Renkin, tilldela ikoner och skapa .apk-filen.</string>
     <string name="icon_pack_add">Lägg till ett ikonpaket</string>
     <string name="icon_pack_create">Skapa ett eget paket</string>
-    <string name="icon_pack_install">Installera paket (.apk)</string>
-    <string name="icon_pack_install_failed">Det gick inte att öppna denna APK</string>
-    <string name="icon_pack_step_install">Välj en .apk-fil med ”Installera paket”. Android ber dig bekräfta installationen.</string>
+    <string name="icon_pack_step_install">Installera ett ikonpaket från en appbutik eller öppna dess .apk-fil på enheten.</string>
     <string name="icon_pack_step_choose">Tryck på paketets namn i listan efter installationen.</string>
 </resources><!-- Swedish -->

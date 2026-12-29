@@ -400,8 +400,6 @@
     <string name="icon_pack_help">Renkin에서 앱을 선택하고 아이콘을 지정한 다음 .apk 파일을 만드세요.</string>
     <string name="icon_pack_add">아이콘 팩 추가</string>
     <string name="icon_pack_create">나만의 팩 만들기</string>
-    <string name="icon_pack_install">팩 설치 (.apk)</string>
-    <string name="icon_pack_install_failed">이 APK를 열 수 없습니다</string>
-    <string name="icon_pack_step_install">“팩 설치”에서 .apk 파일을 선택하세요. Android에서 설치 확인을 요청합니다.</string>
+    <string name="icon_pack_step_install">스토어에서 아이콘 팩을 설치하거나 기기에서 .apk 파일을 여세요.</string>
     <string name="icon_pack_step_choose">설치 후 목록에서 팩 이름을 탭하세요.</string>
 </resources>

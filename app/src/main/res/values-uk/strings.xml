@@ -415,8 +415,6 @@
     <string name="icon_pack_help">У Renkin виберіть програми, призначте піктограми та створіть файл .apk.</string>
     <string name="icon_pack_add">Додавання набору піктограм</string>
     <string name="icon_pack_create">Створити власний набір</string>
-    <string name="icon_pack_install">Установити набір (.apk)</string>
-    <string name="icon_pack_install_failed">Не вдалося відкрити цей APK</string>
-    <string name="icon_pack_step_install">Виберіть файл .apk кнопкою «Установити набір». Android попросить підтвердити встановлення.</string>
+    <string name="icon_pack_step_install">Установіть набір значків із магазину або відкрийте його файл .apk на пристрої.</string>
     <string name="icon_pack_step_choose">Після встановлення торкніться назви набору в списку.</string>
 </resources><!-- Ukrainian -->

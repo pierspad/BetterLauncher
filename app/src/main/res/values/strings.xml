@@ -482,8 +482,6 @@ Hiding pinned shortcuts is not allowed</string>
     <string name="icon_pack_add">Add an icon pack</string>
     <string name="icon_pack_creator" translatable="false">Renkin · GitHub</string>
     <string name="icon_pack_create">Create your own</string>
-    <string name="icon_pack_install">Install pack (.apk)</string>
-    <string name="icon_pack_install_failed">Could not open this APK</string>
-    <string name="icon_pack_step_install">Choose an .apk file with “Install pack”. Android will ask you to confirm installation.</string>
+    <string name="icon_pack_step_install">Install an icon pack from a store, or open its .apk file on your device.</string>
     <string name="icon_pack_step_choose">After installation, tap the pack’s name in the list.</string>
 </resources>
