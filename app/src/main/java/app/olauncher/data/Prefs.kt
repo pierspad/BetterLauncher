@@ -126,6 +126,7 @@ class Prefs(private val context: Context) {
     var drawerGroupOrderLocked by bool("DRAWER_GROUP_ORDER_LOCKED", homeLayoutLocked)
     var showHomeOnlyIcons by bool("SHOW_HOME_ONLY_ICONS")
     var useColorfulIcons by bool("USE_COLORFUL_ICONS")
+    var iconPackPackage by string("ICON_PACK_PACKAGE")
 
     // Scrim intensity (0f..1f) for the home screen and the app drawer respectively.
     // A value of 0 means no scrim.

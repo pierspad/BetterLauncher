@@ -20,7 +20,7 @@ An Android launcher based on [Olauncher](https://github.com/tanujnotes/olauncher
 - A compact font editor: link Settings and Home/drawer styles with a lock, or customize them separately. New configurations start at 80% text size; saved choices are preserved.
 - Up to eight home apps and eight customizable shortcut icons; drag to reorder.
 - Collapsible app groups with drag-to-reorder and searchable multi-app selection.
-- A home-screen widget slot with long-press replacement and size sliders, a built-in photo widget, hidden apps and optional monochrome Lawnicons.
+- A home-screen widget slot with long-press replacement and size sliders, a built-in photo widget, hidden apps, updated monochrome Lawnicons and [installed icon packs](docs/icon-packs.md).
 - App opening protected by device credentials or biometrics within the launcher.
 - Optional app limits with progressive cooldowns.
 - Precise and flexible app search, with optional contact and Android settings results.

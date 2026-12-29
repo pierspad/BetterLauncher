@@ -411,4 +411,9 @@
     <string name="time_spent_under_minute">&lt;1 мин</string>
     <string name="folder_show_apps_only_in_group">Показывать приложения только в этой группе</string>
     <string name="remove">Убрать</string>
+    <string name="icon_pack">Набор значков</string>
+    <string name="icon_pack_default">Lawnicons (встроенные)</string>
+    <string name="icon_pack_help">1. Установите набор значков Android (.apk).\n2. Вернитесь сюда и выберите установленный набор.\n\nДля создания своего набора выберите приложения и назначьте значки в Renkin, затем соберите и установите набор.</string>
+    <string name="icon_pack_choose">Выбрать установленный набор</string>
+    <string name="icon_pack_add">Как добавить набор (.apk)</string>
 </resources><!-- Russian -->

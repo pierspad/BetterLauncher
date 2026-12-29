@@ -33,6 +33,11 @@ import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.lifecycle.lifecycleScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import app.olauncher.helper.InstalledIconPacks
 import androidx.appcompat.app.AlertDialog
 import androidx.core.graphics.drawable.toDrawable
 import androidx.core.net.toUri
@@ -179,6 +184,7 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         }
         populateAlignment()
         populateClockCalendarApps()
+        populateIconsSettings()
         if (reopenFontEditor) {
             reopenFontEditor = false
             // Resume the staged draft after the importer updates the shared custom file.
@@ -395,6 +401,8 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
             R.id.switchHomeIcons -> toggleHomeIcons()
             R.id.switchHomeOnlyIcons -> toggleHomeOnlyIcons()
             R.id.switchColorfulIcons -> toggleColorfulIcons()
+            R.id.iconPack -> chooseIconPack()
+            R.id.iconPackHelp -> showIconPackHelp()
             R.id.clockAppearanceRow -> editClockAppearance()
             R.id.clockAppRow -> showAppListIfEnabled(Constants.FLAG_SET_CLOCK_APP)
             R.id.calendarAppRow -> showAppListIfEnabled(Constants.FLAG_SET_CALENDAR_APP)
@@ -475,6 +483,8 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         binding.switchHomeIcons.setOnClickListener(this)
         binding.switchHomeOnlyIcons.setOnClickListener(this)
         binding.switchColorfulIcons.setOnClickListener(this)
+        binding.iconPack.setOnClickListener(this)
+        binding.iconPackHelp.setOnClickListener(this)
         binding.clockAppearanceRow.setOnClickListener(this)
         binding.swipeLeftApp.setOnClickListener(this)
         binding.swipeRightApp.setOnClickListener(this)
@@ -608,7 +618,50 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         populateIconsSettings()
     }
 
+    private var iconPackDialog: AlertDialog? = null
+
+    private fun showIconPackHelp() {
+        iconPackDialog = AlertDialog.Builder(requireContext())
+            .setTitle(R.string.icon_pack_add)
+            .setMessage(R.string.icon_pack_help)
+            .setPositiveButton(R.string.icon_pack_creator) { _, _ ->
+                requireContext().openUrl("https://github.com/renkindevbugs/Renkin#readme")
+            }
+            .setNegativeButton(R.string.close, null)
+            .show()
+    }
+
+    private fun chooseIconPack() {
+        binding.iconPack.isEnabled = false
+        val context = requireContext()
+        viewLifecycleOwner.lifecycleScope.launch {
+            try {
+                val packs = withContext(Dispatchers.IO) { InstalledIconPacks.available(context) }
+                val labels = arrayOf(getString(R.string.icon_pack_default), *packs.map { it.label }.toTypedArray())
+                val selected = packs.indexOfFirst { it.packageName == prefs.iconPackPackage } + 1
+                iconPackDialog = AlertDialog.Builder(context)
+                    .setTitle(R.string.icon_pack)
+                    .setSingleChoiceItems(labels, selected) { dialog, index ->
+                        prefs.iconPackPackage = packs.getOrNull(index - 1)?.packageName.orEmpty()
+                        IconManager.clearCache()
+                        IconManager.ready.value = true
+                        viewModel.refreshHome(false)
+                        populateIconsSettings()
+                        dialog.dismiss()
+                    }
+                    .setNegativeButton(android.R.string.cancel, null)
+                    .show()
+            } finally { _binding?.iconPack?.isEnabled = true }
+        }
+    }
+
     private fun populateIconsSettings() {
+        val packLabel = runCatching {
+            val pm = requireContext().packageManager
+            @Suppress("DEPRECATION")
+            pm.getApplicationLabel(pm.getApplicationInfo(prefs.iconPackPackage, 0)).toString()
+        }.getOrNull() ?: getString(R.string.icon_pack_default)
+        binding.iconPackCurrent.text = getString(R.string.icon_pack) + ": " + packLabel
         binding.switchDrawerIcons.isChecked = prefs.showDrawerIcons
         binding.switchHomeIcons.isChecked = prefs.showHomeIcons
         binding.switchHomeOnlyIcons.isChecked = prefs.showHomeOnlyIcons
@@ -1548,6 +1601,8 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
     }
 
     override fun onDestroyView() {
+        iconPackDialog?.dismiss()
+        iconPackDialog = null
         fontEditor?.dismiss()
         fontEditor = null
         wallpaperDialog?.dismiss()

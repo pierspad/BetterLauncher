@@ -436,4 +436,9 @@ No es permet amagar dreceres fixades</string>
     <string name="time_spent_under_minute">&lt;1 min</string>
     <string name="folder_show_apps_only_in_group">Mostra les aplicacions només en aquest grup</string>
     <string name="remove">Elimina</string>
+    <string name="icon_pack">Paquet d’icones</string>
+    <string name="icon_pack_default">Lawnicons (integrades)</string>
+    <string name="icon_pack_help">1. Instal·la un paquet d’icones Android (.apk).\n2. Torna aquí i tria el paquet instal·lat.\n\nPer crear-ne un, utilitza Renkin per triar les apps, assignar icones i crear i instal·lar el paquet.</string>
+    <string name="icon_pack_choose">Tria un paquet instal·lat</string>
+    <string name="icon_pack_add">Com afegir un paquet (.apk)</string>
 </resources>

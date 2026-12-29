@@ -408,4 +408,9 @@ För att ta bort måste den vara ≤ 2</string>
     <string name="time_spent_under_minute">&lt;1 min</string>
     <string name="folder_show_apps_only_in_group">Visa appar endast i den här gruppen</string>
     <string name="remove">Ta bort</string>
+    <string name="icon_pack">Ikonpaket</string>
+    <string name="icon_pack_default">Lawnicons (inbyggda)</string>
+    <string name="icon_pack_help">1. Installera ett Android-ikonpaket (.apk).\n2. Kom tillbaka hit och välj det installerade paketet.\n\nSkapa ett eget i Renkin genom att välja appar, tilldela ikoner och sedan bygga och installera paketet.</string>
+    <string name="icon_pack_choose">Välj installerat paket</string>
+    <string name="icon_pack_add">Så lägger du till ett paket (.apk)</string>
 </resources><!-- Swedish -->

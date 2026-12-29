@@ -1254,6 +1254,25 @@
                     android:layout_marginBottom="12dp"
                     android:text="@string/settings_icons_title"  android:tag="settings:settings_icons_title" />
 
+                <TextView android:id="@+id/iconPackCurrent" style="@style/TextSmall"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:paddingHorizontal="8dp" android:paddingBottom="4dp"
+                    android:text="@string/icon_pack_default" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/iconPack"
+                    style="?attr/borderlessButtonStyle"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:minHeight="52dp" android:gravity="start|center_vertical"
+                    android:textAllCaps="false" android:text="@string/icon_pack_choose"
+                    android:textColor="?attr/primaryColor"
+                    android:tag="settings:icon_pack,icon_pack_choose" />
+                <androidx.appcompat.widget.AppCompatButton android:id="@+id/iconPackHelp"
+                    style="?attr/borderlessButtonStyle"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:minHeight="52dp" android:gravity="start|center_vertical"
+                    android:textAllCaps="false" android:text="@string/icon_pack_add"
+                    android:textColor="?attr/primaryColor"
+                    android:tag="settings:icon_pack_add,icon_pack_help" />
+
                 <!-- Icons in app drawer (switch) -->
                 <LinearLayout
                     android:layout_width="match_parent"

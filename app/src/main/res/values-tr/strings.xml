@@ -410,4 +410,9 @@ Kaldırmak için ≤ 2 olmalıdır</string>
     <string name="time_spent_under_minute">&lt;1 dk</string>
     <string name="folder_show_apps_only_in_group">Uygulamaları yalnızca bu grupta göster</string>
     <string name="remove">Kaldır</string>
+    <string name="icon_pack">Simge paketi</string>
+    <string name="icon_pack_default">Lawnicons (yerleşik)</string>
+    <string name="icon_pack_help">1. Bir Android simge paketi (.apk) yükleyin.\n2. Buraya dönüp yüklü paketi seçin.\n\nKendi paketinizi oluşturmak için Renkin’de uygulamaları seçip simgeleri atayın, ardından paketi oluşturup yükleyin.</string>
+    <string name="icon_pack_choose">Yüklü paketi seç</string>
+    <string name="icon_pack_add">Paket ekleme (.apk)</string>
 </resources><!-- Turkish -->

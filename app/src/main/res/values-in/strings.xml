@@ -408,4 +408,9 @@ Untuk menghapus harus ≤ 2</string>
     <string name="time_spent_under_minute">&lt;1 mnt</string>
     <string name="folder_show_apps_only_in_group">Tampilkan aplikasi hanya di grup ini</string>
     <string name="remove">Hapus</string>
+    <string name="icon_pack">Paket ikon</string>
+    <string name="icon_pack_default">Lawnicons (bawaan)</string>
+    <string name="icon_pack_help">1. Instal paket ikon Android (.apk).\n2. Kembali ke sini dan pilih paket terinstal.\n\nUntuk membuatnya, gunakan Renkin untuk memilih aplikasi, menetapkan ikon, lalu membuat dan menginstal paket.</string>
+    <string name="icon_pack_choose">Pilih paket terinstal</string>
+    <string name="icon_pack_add">Cara menambahkan paket (.apk)</string>
 </resources><!-- Indonesian -->

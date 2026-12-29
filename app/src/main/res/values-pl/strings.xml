@@ -408,4 +408,9 @@ Aby go usunąć, musi wynosić ≤ 2</string>
     <string name="time_spent_under_minute">&lt;1 min</string>
     <string name="folder_show_apps_only_in_group">Pokazuj aplikacje tylko w tej grupie</string>
     <string name="remove">Usuń</string>
+    <string name="icon_pack">Pakiet ikon</string>
+    <string name="icon_pack_default">Lawnicons (wbudowane)</string>
+    <string name="icon_pack_help">1. Zainstaluj pakiet ikon Androida (.apk).\n2. Wróć tutaj i wybierz zainstalowany pakiet.\n\nAby utworzyć własny, wybierz aplikacje i przypisz ikony w Renkin, a następnie zbuduj i zainstaluj pakiet.</string>
+    <string name="icon_pack_choose">Wybierz zainstalowany pakiet</string>
+    <string name="icon_pack_add">Jak dodać pakiet (.apk)</string>
 </resources><!-- Polish -->

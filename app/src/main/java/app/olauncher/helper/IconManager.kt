@@ -57,7 +57,7 @@ object IconManager {
     }
 
     private fun cache(key: String, drawable: Drawable, generation: Long, grayscale: Boolean = false) {
-        val state = drawable.constantState ?: return
+        val state = drawable.constantState?.newDrawable()?.mutate()?.constantState ?: return
         val bytes = (drawable as? BitmapDrawable)?.bitmap?.allocationByteCount ?: 32 * 1024
         synchronized(cacheLock) {
             if (generation == cacheGeneration) iconCache.put(key, CachedIcon(state, bytes, grayscale))
@@ -153,15 +153,15 @@ object IconManager {
         return null
     }
 
-    private fun appCacheKey(packageName: String, user: UserHandle, tint: Int?, colorful: Boolean) =
-        "$packageName|$user|$tint|$colorful|$initialized"
+    private fun appCacheKey(packageName: String, user: UserHandle, tint: Int?, colorful: Boolean, activity: String?, pack: String) =
+        "$packageName|$user|$tint|$colorful|$initialized|$activity|$pack"
 
     private fun shortcutCacheKey(packageName: String, shortcutId: String, user: UserHandle) =
         "$packageName|shortcut|$shortcutId|$user"
 
     internal fun cachedModelIcon(context: Context, model: AppModel, tint: Int, colorful: Boolean): Drawable? {
         return when (model) {
-            is AppModel.App -> cached(context, appCacheKey(model.appPackage, model.user, tint, colorful))
+            is AppModel.App -> cached(context, appCacheKey(model.appPackage, model.user, tint, colorful, model.activityClassName, Prefs(context).iconPackPackage))
             is AppModel.PinnedShortcut -> cached(context, shortcutCacheKey(model.appPackage, model.shortcutId, model.user))
                 ?.withGrayscale(!colorful)
             else -> null
@@ -178,8 +178,19 @@ object IconManager {
         init(context)
         val colorful = useColorfulIcons(context)
         val generation = cacheGeneration
-        val cacheKey = appCacheKey(packageName, userHandle, tintColor, colorful)
+        val pack = Prefs(context).iconPackPackage
+        val cacheKey = appCacheKey(packageName, userHandle, tintColor, colorful, activityClassName, pack)
         cached(context, cacheKey)?.let { return it }
+
+        if (pack.isNotBlank()) {
+            val activity = activityClassName?.takeIf { it.isNotBlank() }
+                ?: context.packageManager.getLaunchIntentForPackage(packageName)?.component?.className
+            InstalledIconPacks.icon(context, pack, packageName, activity)?.let { icon ->
+                if (!colorful && tintColor != null) icon.setTint(tintColor)
+                cache(cacheKey, icon, generation)
+                return icon
+            }
+        }
 
         if (!colorful) {
             val lawnicon = getLawnicon(context, packageName, activityClassName)
@@ -277,6 +288,7 @@ object IconManager {
 
     fun clearCache() = synchronized(cacheLock) {
         cacheGeneration++
+        InstalledIconPacks.clearCache()
         iconCache.evictAll()
     }
 }

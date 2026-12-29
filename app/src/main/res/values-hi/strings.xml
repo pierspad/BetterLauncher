@@ -397,4 +397,9 @@
     <string name="time_spent_under_minute">1 मिनट से कम</string>
     <string name="folder_show_apps_only_in_group">ऐप केवल इस समूह में दिखाएँ</string>
     <string name="remove">हटाएं</string>
+    <string name="icon_pack">आइकन पैक</string>
+    <string name="icon_pack_default">Lawnicons (बिल्ट-इन)</string>
+    <string name="icon_pack_help">1. Android आइकन पैक (.apk) इंस्टॉल करें।\n2. यहाँ लौटकर इंस्टॉल किया हुआ पैक चुनें।\n\nपैक बनाने के लिए Renkin में ऐप चुनें, उनके आइकन तय करें और फिर पैक बनाकर इंस्टॉल करें।</string>
+    <string name="icon_pack_choose">इंस्टॉल किया हुआ पैक चुनें</string>
+    <string name="icon_pack_add">पैक कैसे जोड़ें (.apk)</string>
 </resources>

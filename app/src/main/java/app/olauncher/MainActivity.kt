@@ -69,10 +69,21 @@ class MainActivity : AppCompatActivity() {
     private var launcherRefreshCallback: LauncherRefreshCallback? = null
     private var packageRefreshJob: Job? = null
 
+    private var iconPackReceiverRegistered = false
+    private val iconPackReceiver = object : BroadcastReceiver() {
+        override fun onReceive(context: Context?, intent: Intent?) {
+            if (intent?.data?.schemeSpecificPart == prefs.iconPackPackage) {
+                IconManager.clearCache()
+                IconManager.ready.value = true
+            }
+        }
+    }
+
     private fun registerLauncherRefresh() {
         val launcher = getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps
         val callback = LauncherRefreshCallback { packageName, user ->
-            IconManager.invalidatePackage(packageName, user)
+            if (prefs.iconPackPackage == packageName) IconManager.clearCache()
+            else IconManager.invalidatePackage(packageName, user)
             packageRefreshJob?.cancel()
             packageRefreshJob = lifecycleScope.launch {
                 delay(100) // Package replacement can emit several consecutive callbacks.
@@ -82,6 +93,14 @@ class MainActivity : AppCompatActivity() {
         }
         launcher.registerCallback(callback)
         launcherRefreshCallback = callback
+        androidx.core.content.ContextCompat.registerReceiver(this, iconPackReceiver,
+            IntentFilter().apply {
+                addAction(Intent.ACTION_PACKAGE_ADDED)
+                addAction(Intent.ACTION_PACKAGE_REMOVED)
+                addAction(Intent.ACTION_PACKAGE_REPLACED)
+                addDataScheme("package")
+            }, androidx.core.content.ContextCompat.RECEIVER_NOT_EXPORTED)
+        iconPackReceiverRegistered = true
     }
 
 //    override fun onBackPressed() {
@@ -446,6 +465,7 @@ class MainActivity : AppCompatActivity() {
             (getSystemService(Context.LAUNCHER_APPS_SERVICE) as LauncherApps).unregisterCallback(it)
         }
         packageRefreshJob?.cancel()
+        if (iconPackReceiverRegistered) unregisterReceiver(iconPackReceiver)
         profileReceiver?.let {
             try {
                 unregisterReceiver(it)

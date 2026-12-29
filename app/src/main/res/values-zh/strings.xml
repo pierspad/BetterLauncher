@@ -411,4 +411,9 @@
     <string name="time_spent_under_minute">不足1分钟</string>
     <string name="folder_show_apps_only_in_group">仅在此分组中显示应用</string>
     <string name="remove">移除</string>
+    <string name="icon_pack">图标包</string>
+    <string name="icon_pack_default">Lawnicons（内置）</string>
+    <string name="icon_pack_help">1. 安装 Android 图标包（.apk）。\n2. 返回此处，选择已安装的图标包。\n\n要自行制作，请在 Renkin 中选择应用并为其指定图标，然后生成并安装图标包。</string>
+    <string name="icon_pack_choose">选择已安装的图标包</string>
+    <string name="icon_pack_add">如何添加图标包（.apk）</string>
 </resources><!-- Chinese -->

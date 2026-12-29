@@ -408,4 +408,9 @@
     <string name="time_spent_under_minute">أقل من دقيقة</string>
     <string name="folder_show_apps_only_in_group">إظهار التطبيقات داخل هذه المجموعة فقط</string>
     <string name="remove">إزالة</string>
+    <string name="icon_pack">حزمة الأيقونات</string>
+    <string name="icon_pack_default">Lawnicons (مدمجة)</string>
+    <string name="icon_pack_help">1. ثبّت حزمة أيقونات Android (.apk).\n2. عُد إلى هنا واختر الحزمة المثبّتة.\n\nلإنشاء حزمة، استخدم Renkin لاختيار التطبيقات وتعيين أيقوناتها، ثم أنشئ الحزمة وثبّتها.</string>
+    <string name="icon_pack_choose">اختيار حزمة مثبّتة</string>
+    <string name="icon_pack_add">كيفية إضافة حزمة (.apk)</string>
 </resources>

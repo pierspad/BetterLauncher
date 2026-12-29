@@ -409,4 +409,9 @@ Za uklanjanje mora biti ≤ 2</string>
     <string name="time_spent_under_minute">&lt;1 min</string>
     <string name="folder_show_apps_only_in_group">Prikaži aplikacije samo u ovoj grupi</string>
     <string name="remove">Ukloni</string>
+    <string name="icon_pack">Paket ikona</string>
+    <string name="icon_pack_default">Lawnicons (ugrađene)</string>
+    <string name="icon_pack_help">1. Instalirajte Android paket ikona (.apk).\n2. Vratite se ovdje i odaberite instalirani paket.\n\nZa izradu paketa u Renkinu odaberite aplikacije, dodijelite ikone te izradite i instalirajte paket.</string>
+    <string name="icon_pack_choose">Odaberi instalirani paket</string>
+    <string name="icon_pack_add">Kako dodati paket (.apk)</string>
 </resources><!-- Croatian -->

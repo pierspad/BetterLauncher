@@ -711,10 +711,8 @@ class AppDrawerFragment : Fragment() {
     }
 
     private fun initObservers() {
-        var iconsWereReady = IconManager.ready.value == true
         IconManager.ready.observe(viewLifecycleOwner) { ready ->
-            if (ready && !iconsWereReady) {
-                iconsWereReady = true
+            if (ready) {
                 adapter.notifyItemRangeChanged(0, adapter.itemCount)
             }
         }

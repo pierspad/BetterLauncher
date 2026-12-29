@@ -395,4 +395,9 @@
     <string name="time_spent_under_minute">1분 미만</string>
     <string name="folder_show_apps_only_in_group">이 그룹 안에서만 앱 표시</string>
     <string name="remove">삭제</string>
+    <string name="icon_pack">아이콘 팩</string>
+    <string name="icon_pack_default">Lawnicons (기본 제공)</string>
+    <string name="icon_pack_help">1. Android 아이콘 팩(.apk)을 설치하세요.\n2. 여기로 돌아와 설치된 팩을 선택하세요.\n\n직접 만들려면 Renkin에서 앱을 선택하고 아이콘을 지정한 다음 팩을 만들어 설치하세요.</string>
+    <string name="icon_pack_choose">설치된 팩 선택</string>
+    <string name="icon_pack_add">팩 추가 방법 (.apk)</string>
 </resources>

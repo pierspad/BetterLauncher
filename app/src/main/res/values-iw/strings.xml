@@ -402,4 +402,9 @@
     <string name="time_spent_under_minute">&lt;1 דק׳</string>
     <string name="folder_show_apps_only_in_group">הצגת אפליקציות רק בקבוצה הזו</string>
     <string name="remove">הסרה</string>
+    <string name="icon_pack">ערכת סמלים</string>
+    <string name="icon_pack_default">Lawnicons (מובנים)</string>
+    <string name="icon_pack_help">1. התקינו ערכת סמלים ל-Android (.apk).\n2. חזרו לכאן ובחרו את הערכה המותקנת.\n\nכדי ליצור ערכה, השתמשו ב-Renkin לבחירת אפליקציות ולהקצאת סמלים, ואז צרו והתקינו את הערכה.</string>
+    <string name="icon_pack_choose">בחירת ערכה מותקנת</string>
+    <string name="icon_pack_add">איך מוסיפים ערכה (.apk)</string>
 </resources>

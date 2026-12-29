@@ -410,4 +410,9 @@ Om te verwijderen moet dit ≤ 2 zijn</string>
     <string name="time_spent_under_minute">&lt;1 min</string>
     <string name="folder_show_apps_only_in_group">Apps alleen in deze groep tonen</string>
     <string name="remove">Verwijderen</string>
+    <string name="icon_pack">Pictogrampakket</string>
+    <string name="icon_pack_default">Lawnicons (ingebouwd)</string>
+    <string name="icon_pack_help">1. Installeer een Android-pictogrampakket (.apk).\n2. Keer hier terug en kies het geïnstalleerde pakket.\n\nKies in Renkin apps en wijs pictogrammen toe om zelf een pakket te maken. Bouw en installeer daarna het pakket.</string>
+    <string name="icon_pack_choose">Geïnstalleerd pakket kiezen</string>
+    <string name="icon_pack_add">Een pakket toevoegen (.apk)</string>
 </resources><!-- Dutch -->

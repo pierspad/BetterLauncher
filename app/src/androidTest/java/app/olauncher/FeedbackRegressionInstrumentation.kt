@@ -89,6 +89,7 @@ class FeedbackRegressionInstrumentation : Instrumentation() {
                 checkCase("idle folder scheduling, folder snapshots and asynchronous home icons") { runIdleWorkRegression(this, isolated) }
                 checkCase("package callbacks") { runLauncherRefreshRegression() }
                 checkCase("loading") { runLoadingRuntimeRegression(this, isolated) }
+                checkCase("installed icon packs") { runInstalledIconPackRegression(this, isolated) }
                 checkCase("lawnicon index") { runLawniconIndexRegression() }
                 checkCase("lawnicon svg scaling") { runLawniconRenderingRegression(isolated) }
                 check(failures.isEmpty()) { failures.joinToString("\n") }

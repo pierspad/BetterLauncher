@@ -41,6 +41,7 @@ fun runBackupCoverageRegression(base: Context) {
         prefs.homeTextSizeScale = 0.7f
         prefs.drawerTextSizeScale = 1.3f
         prefs.showHomeOnlyIcons = true
+        prefs.iconPackPackage = "demo.icons"
         prefs.homeContrastProtection = false
         prefs.drawerGroupOrderLocked = true
         prefs.searchMode = 2

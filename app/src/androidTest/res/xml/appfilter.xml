@@ -1,0 +1,4 @@
+<resources>
+    <item component="ComponentInfo{com.pierspad.betterlauncher.debug/app.olauncher.MainActivity}" drawable="pack_first" />
+    <item component="ComponentInfo{com.pierspad.betterlauncher.debug/app.olauncher.SecondActivity}" drawable="pack_second" />
+</resources>
