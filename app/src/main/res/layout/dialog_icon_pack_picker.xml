@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/packSurface" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@drawable/rounded_dialog_surface"
+    android:padding="20dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <androidx.appcompat.widget.AppCompatTextView android:id="@+id/packTitle" style="@style/TextSectionTitle"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="@string/icon_pack" android:textSize="20sp" android:gravity="center_vertical"
+            android:drawablePadding="12dp" app:drawableStartCompat="@drawable/ic_sc_grid"
+            app:drawableTint="?attr/primaryColor" />
+        <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/packHelp"
+            android:layout_width="48dp" android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless" android:padding="12dp"
+            android:contentDescription="@string/icon_pack_add" app:srcCompat="@drawable/ic_info"
+            app:tint="?attr/primaryColor" />
+    </LinearLayout>
+    <androidx.core.widget.NestedScrollView android:id="@+id/packScroll"
+        android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:layout_marginTop="12dp" android:paddingEnd="10dp" android:scrollbarStyle="outsideOverlay"
+        android:scrollbars="vertical" android:fillViewport="true">
+        <RadioGroup android:id="@+id/packOptions" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:orientation="vertical" />
+    </androidx.core.widget.NestedScrollView>
+    <androidx.appcompat.widget.AppCompatTextView android:id="@+id/packGithub" style="@style/DialogPrimaryAction"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp"
+        android:text="@string/icon_pack_creator" android:drawablePadding="12dp"
+        app:drawableStartCompat="@drawable/ic_github" app:drawableTint="@color/dialogActionText" />
+    <androidx.appcompat.widget.AppCompatTextView android:id="@+id/packInstall" style="@style/DialogSecondaryAction"
+        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
+        android:paddingStart="14dp" android:paddingEnd="14dp"
+        android:text="@string/icon_pack_install" android:drawablePadding="12dp"
+        app:drawableStartCompat="@drawable/ic_sc_download" app:drawableTint="?attr/primaryColorTrans80" />
+</LinearLayout>

@@ -37,6 +37,8 @@ import androidx.lifecycle.lifecycleScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import app.olauncher.helper.IconPackDialogs
+import app.olauncher.helper.IconPackInstaller
 import app.olauncher.helper.InstalledIconPacks
 import androidx.appcompat.app.AlertDialog
 import androidx.core.graphics.drawable.toDrawable
@@ -164,6 +166,7 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        iconPackInstaller.restore(savedInstanceState)
         // onDestroy can run for a restored fragment before it ever creates a view.
         // Initialize this activity-scoped dependency before any lifecycle callback
         // that may use it, rather than waiting for onViewCreated.
@@ -199,6 +202,10 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
                 if (currentQuery.isNotBlank()) settingsSearch?.filter(currentQuery)
             }
         }, 500)
+        if (reopenIconPackChooser) {
+            reopenIconPackChooser = false
+            chooseIconPack()
+        }
         val query = binding.settingsSearch.text.toString()
         if (query.isNotBlank()) binding.settingsNoResults.isVisible = settingsSearch?.filter(query) == 0
     }
@@ -206,6 +213,7 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         enableWallpaperAfterPicker = savedInstanceState?.getBoolean("enableWallpaperAfterPicker") == true
+        reopenIconPackChooser = savedInstanceState?.getBoolean("reopenIconPackChooser") == true
         savedInstanceState?.getBundle("pendingFontDraft")?.let {
             pendingFontDraft = FontAppearance(it.getString("settingsFamily").orEmpty(),
                 it.getString("homeFamily").orEmpty(), it.getString("drawerFamily").orEmpty(),
@@ -402,7 +410,6 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
             R.id.switchHomeOnlyIcons -> toggleHomeOnlyIcons()
             R.id.switchColorfulIcons -> toggleColorfulIcons()
             R.id.iconPack -> chooseIconPack()
-            R.id.iconPackHelp -> showIconPackHelp()
             R.id.clockAppearanceRow -> editClockAppearance()
             R.id.clockAppRow -> showAppListIfEnabled(Constants.FLAG_SET_CLOCK_APP)
             R.id.calendarAppRow -> showAppListIfEnabled(Constants.FLAG_SET_CALENDAR_APP)
@@ -484,7 +491,6 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         binding.switchHomeOnlyIcons.setOnClickListener(this)
         binding.switchColorfulIcons.setOnClickListener(this)
         binding.iconPack.setOnClickListener(this)
-        binding.iconPackHelp.setOnClickListener(this)
         binding.clockAppearanceRow.setOnClickListener(this)
         binding.swipeLeftApp.setOnClickListener(this)
         binding.swipeRightApp.setOnClickListener(this)
@@ -619,38 +625,44 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
     }
 
     private var iconPackDialog: AlertDialog? = null
+    private var reopenIconPackChooser = false
+    private val iconPackInstaller = IconPackInstaller(this,
+        onFinished = {
+            reopenIconPackChooser = true
+            if (_binding != null && lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) {
+                reopenIconPackChooser = false
+                chooseIconPack()
+            }
+        },
+        onError = { context?.showToast(getString(R.string.icon_pack_install_failed)) })
+
+    private fun openIconPackCreator() {
+        reopenIconPackChooser = true
+        requireContext().openUrl("https://github.com/renkindevbugs/Renkin#readme")
+    }
 
     private fun showIconPackHelp() {
-        iconPackDialog = AlertDialog.Builder(requireContext())
-            .setTitle(R.string.icon_pack_add)
-            .setMessage(R.string.icon_pack_help)
-            .setPositiveButton(R.string.icon_pack_creator) { _, _ ->
-                requireContext().openUrl("https://github.com/renkindevbugs/Renkin#readme")
-            }
-            .setNegativeButton(R.string.close, null)
-            .show()
+        iconPackDialog = IconPackDialogs.help(requireContext(), ::openIconPackCreator).also { it.show() }
     }
 
     private fun chooseIconPack() {
+        if (iconPackDialog?.isShowing == true) return
         binding.iconPack.isEnabled = false
         val context = requireContext()
         viewLifecycleOwner.lifecycleScope.launch {
             try {
                 val packs = withContext(Dispatchers.IO) { InstalledIconPacks.available(context) }
-                val labels = arrayOf(getString(R.string.icon_pack_default), *packs.map { it.label }.toTypedArray())
-                val selected = packs.indexOfFirst { it.packageName == prefs.iconPackPackage } + 1
-                iconPackDialog = AlertDialog.Builder(context)
-                    .setTitle(R.string.icon_pack)
-                    .setSingleChoiceItems(labels, selected) { dialog, index ->
-                        prefs.iconPackPackage = packs.getOrNull(index - 1)?.packageName.orEmpty()
+                iconPackDialog = IconPackDialogs.chooser(context, packs, prefs.iconPackPackage,
+                    onSelected = { selected ->
+                        prefs.iconPackPackage = selected
                         IconManager.clearCache()
                         IconManager.ready.value = true
                         viewModel.refreshHome(false)
                         populateIconsSettings()
-                        dialog.dismiss()
-                    }
-                    .setNegativeButton(android.R.string.cancel, null)
-                    .show()
+                    },
+                    onCreate = ::openIconPackCreator,
+                    onInstall = { iconPackInstaller.chooseApk() },
+                    onHelp = ::showIconPackHelp).also { it.show() }
             } finally { _binding?.iconPack?.isEnabled = true }
         }
     }
@@ -661,7 +673,7 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
             @Suppress("DEPRECATION")
             pm.getApplicationLabel(pm.getApplicationInfo(prefs.iconPackPackage, 0)).toString()
         }.getOrNull() ?: getString(R.string.icon_pack_default)
-        binding.iconPackCurrent.text = getString(R.string.icon_pack) + ": " + packLabel
+        binding.iconPack.text = getString(R.string.icon_pack) + ": " + packLabel
         binding.switchDrawerIcons.isChecked = prefs.showDrawerIcons
         binding.switchHomeIcons.isChecked = prefs.showHomeIcons
         binding.switchHomeOnlyIcons.isChecked = prefs.showHomeOnlyIcons
@@ -1617,6 +1629,8 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
 
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
+        iconPackInstaller.save(outState)
+        outState.putBoolean("reopenIconPackChooser", reopenIconPackChooser)
         outState.putInt(KEY_PENDING_WIDGET_ID, pendingWidgetId)
         outState.putBoolean("enableWallpaperAfterPicker", enableWallpaperAfterPicker)
         pendingFontDraft?.let { draft ->

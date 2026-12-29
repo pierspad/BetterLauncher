@@ -413,8 +413,12 @@ Az eltávolításhoz ≤ 2-nek kell lennie</string>
     <string name="folder_show_apps_only_in_group">Alkalmazások megjelenítése csak ebben a csoportban</string>
     <string name="remove">Törlés</string>
     <string name="icon_pack">Ikoncsomag</string>
-    <string name="icon_pack_default">Lawnicons (beépített)</string>
-    <string name="icon_pack_help">1. Telepítsen egy Android-ikoncsomagot (.apk).\n2. Térjen vissza ide, és válassza ki a telepített csomagot.\n\nSaját csomaghoz válasszon appokat a Renkinben, rendeljen hozzájuk ikonokat, majd készítse el és telepítse a csomagot.</string>
-    <string name="icon_pack_choose">Telepített csomag kiválasztása</string>
-    <string name="icon_pack_add">Csomag hozzáadása (.apk)</string>
+    <string name="icon_pack_default">Lawnicons (alapértelmezett)</string>
+    <string name="icon_pack_help">A Renkinben válasszon appokat, rendeljen hozzájuk ikonokat, és készítse el az .apk-fájlt.</string>
+    <string name="icon_pack_add">Ikoncsomag hozzáadása</string>
+    <string name="icon_pack_create">Saját csomag készítése</string>
+    <string name="icon_pack_install">Csomag telepítése (.apk)</string>
+    <string name="icon_pack_install_failed">Nem sikerült megnyitni ezt az APK-t</string>
+    <string name="icon_pack_step_install">Válasszon .apk-fájlt a „Csomag telepítése” gombbal. Az Android a telepítés megerősítését kéri.</string>
+    <string name="icon_pack_step_choose">Telepítés után koppintson a csomag nevére a listában.</string>
 </resources><!-- Hungarian -->

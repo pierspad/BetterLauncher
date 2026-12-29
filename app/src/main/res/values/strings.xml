@@ -477,9 +477,13 @@ Hiding pinned shortcuts is not allowed</string>
     <string name="folder_show_apps_only_in_group">Show apps only in this group</string>
     <string name="remove">Remove</string>
     <string name="icon_pack">Icon pack</string>
-    <string name="icon_pack_default">Lawnicons (built-in)</string>
-    <string name="icon_pack_help">1. Install an Android icon pack (.apk).\n2. Return here and choose the installed pack.\n\nTo create one, use Renkin to choose apps, assign icons, then build and install the pack.</string>
-    <string name="icon_pack_choose">Choose installed pack</string>
-    <string name="icon_pack_add">How to add a pack (.apk)</string>
+    <string name="icon_pack_default">Lawnicons (default)</string>
+    <string name="icon_pack_help">In Renkin, choose apps, assign their icons and build the .apk file.</string>
+    <string name="icon_pack_add">Add an icon pack</string>
     <string name="icon_pack_creator" translatable="false">Renkin · GitHub</string>
+    <string name="icon_pack_create">Create your own</string>
+    <string name="icon_pack_install">Install pack (.apk)</string>
+    <string name="icon_pack_install_failed">Could not open this APK</string>
+    <string name="icon_pack_step_install">Choose an .apk file with “Install pack”. Android will ask you to confirm installation.</string>
+    <string name="icon_pack_step_choose">After installation, tap the pack’s name in the list.</string>
 </resources>

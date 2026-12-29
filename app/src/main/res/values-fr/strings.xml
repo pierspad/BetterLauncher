@@ -411,8 +411,12 @@ Pour la supprimer, il doit être ≤ 2</string>
     <string name="folder_show_apps_only_in_group">Afficher les applications uniquement dans ce groupe</string>
     <string name="remove">Retirer</string>
     <string name="icon_pack">Pack d’icônes</string>
-    <string name="icon_pack_default">Lawnicons (intégrées)</string>
-    <string name="icon_pack_help">1. Installez un pack d’icônes Android (.apk).\n2. Revenez ici et choisissez le pack installé.\n\nPour en créer un, utilisez Renkin pour choisir les apps, attribuer leurs icônes, puis créer et installer le pack.</string>
-    <string name="icon_pack_choose">Choisir un pack installé</string>
-    <string name="icon_pack_add">Comment ajouter un pack (.apk)</string>
+    <string name="icon_pack_default">Lawnicons (par défaut)</string>
+    <string name="icon_pack_help">Dans Renkin, choisissez les apps, attribuez leurs icônes et créez le fichier .apk.</string>
+    <string name="icon_pack_add">Ajouter un pack d’icônes</string>
+    <string name="icon_pack_create">Créer votre pack</string>
+    <string name="icon_pack_install">Installer un pack (.apk)</string>
+    <string name="icon_pack_install_failed">Impossible d’ouvrir cet APK</string>
+    <string name="icon_pack_step_install">Choisissez un fichier .apk avec « Installer un pack ». Android vous demandera de confirmer l’installation.</string>
+    <string name="icon_pack_step_choose">Après l’installation, touchez le nom du pack dans la liste.</string>
 </resources><!-- French -->

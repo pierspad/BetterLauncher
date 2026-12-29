@@ -436,8 +436,12 @@ L\'app è attualmente in cooldown/bloccata!</string>
     <string name="folder_show_apps_only_in_group">Mostra le app solo in questo gruppo</string>
     <string name="remove">Rimuovi</string>
     <string name="icon_pack">Pacchetto icone</string>
-    <string name="icon_pack_default">Lawnicons (integrate)</string>
-    <string name="icon_pack_help">1. Installa un pacchetto icone Android (.apk).\n2. Torna qui e scegli il pacchetto installato.\n\nVuoi crearlo? Con Renkin scegli le app, assegna le icone, poi crea e installa il pacchetto.</string>
-    <string name="icon_pack_choose">Scegli pacchetto installato</string>
-    <string name="icon_pack_add">Come aggiungere un pacchetto (.apk)</string>
+    <string name="icon_pack_default">Lawnicons (predefinito)</string>
+    <string name="icon_pack_help">In Renkin scegli le app, assegna le icone e crea il file .apk.</string>
+    <string name="icon_pack_add">Aggiungere un pacchetto</string>
+    <string name="icon_pack_create">Crea il tuo pacchetto</string>
+    <string name="icon_pack_install">Installa pacchetto (.apk)</string>
+    <string name="icon_pack_install_failed">Impossibile aprire questo APK</string>
+    <string name="icon_pack_step_install">Scegli un file .apk con “Installa pacchetto”. Android ti chiederà conferma.</string>
+    <string name="icon_pack_step_choose">Dopo l’installazione, tocca il nome del pacchetto nella lista.</string>
 </resources><!-- Italian -->

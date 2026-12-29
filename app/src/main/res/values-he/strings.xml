@@ -403,8 +403,12 @@
     <string name="folder_show_apps_only_in_group">הצגת אפליקציות רק בקבוצה הזו</string>
     <string name="remove">הסרה</string>
     <string name="icon_pack">ערכת סמלים</string>
-    <string name="icon_pack_default">Lawnicons (מובנים)</string>
-    <string name="icon_pack_help">1. התקינו ערכת סמלים ל-Android (.apk).\n2. חזרו לכאן ובחרו את הערכה המותקנת.\n\nכדי ליצור ערכה, השתמשו ב-Renkin לבחירת אפליקציות ולהקצאת סמלים, ואז צרו והתקינו את הערכה.</string>
-    <string name="icon_pack_choose">בחירת ערכה מותקנת</string>
-    <string name="icon_pack_add">איך מוסיפים ערכה (.apk)</string>
+    <string name="icon_pack_default">Lawnicons (ברירת מחדל)</string>
+    <string name="icon_pack_help">ב-Renkin, בחרו אפליקציות, הקצו להן סמלים וצרו את קובץ ה-.apk.</string>
+    <string name="icon_pack_add">הוספת ערכת סמלים</string>
+    <string name="icon_pack_create">יצירת ערכה משלכם</string>
+    <string name="icon_pack_install">התקנת ערכה (.apk)</string>
+    <string name="icon_pack_install_failed">לא ניתן לפתוח את קובץ ה-APK הזה</string>
+    <string name="icon_pack_step_install">בחרו קובץ .apk דרך ״התקנת ערכה״. Android יבקש לאשר את ההתקנה.</string>
+    <string name="icon_pack_step_choose">לאחר ההתקנה, הקישו על שם הערכה ברשימה.</string>
 </resources>

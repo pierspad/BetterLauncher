@@ -396,8 +396,12 @@
     <string name="folder_show_apps_only_in_group">অ্যাপগুলি শুধু এই গ্রুপে দেখান</string>
     <string name="remove">সরান</string>
     <string name="icon_pack">আইকন প্যাক</string>
-    <string name="icon_pack_default">Lawnicons (অন্তর্ভুক্ত)</string>
-    <string name="icon_pack_help">1. একটি Android আইকন প্যাক (.apk) ইনস্টল করুন।\n2. এখানে ফিরে ইনস্টল করা প্যাক বেছে নিন।\n\nপ্যাক তৈরি করতে Renkin-এ অ্যাপ ও তাদের আইকন বেছে নিয়ে প্যাক তৈরি ও ইনস্টল করুন।</string>
-    <string name="icon_pack_choose">ইনস্টল করা প্যাক বেছে নিন</string>
-    <string name="icon_pack_add">প্যাক যোগ করার উপায় (.apk)</string>
+    <string name="icon_pack_default">Lawnicons (ডিফল্ট)</string>
+    <string name="icon_pack_help">Renkin-এ অ্যাপ বেছে তাদের আইকন ঠিক করে .apk ফাইল তৈরি করুন।</string>
+    <string name="icon_pack_add">আইকন প্যাক যোগ করুন</string>
+    <string name="icon_pack_create">নিজের প্যাক তৈরি করুন</string>
+    <string name="icon_pack_install">প্যাক ইনস্টল করুন (.apk)</string>
+    <string name="icon_pack_install_failed">এই APK খোলা যায়নি</string>
+    <string name="icon_pack_step_install">“প্যাক ইনস্টল করুন” দিয়ে একটি .apk ফাইল বেছে নিন। Android ইনস্টল করার অনুমোদন চাইবে।</string>
+    <string name="icon_pack_step_choose">ইনস্টল হয়ে গেলে তালিকায় প্যাকের নামে ট্যাপ করুন।</string>
 </resources>

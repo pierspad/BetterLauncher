@@ -411,8 +411,12 @@
     <string name="folder_show_apps_only_in_group">Показувати програми лише в цій групі</string>
     <string name="remove">Прибрати</string>
     <string name="icon_pack">Набір піктограм</string>
-    <string name="icon_pack_default">Lawnicons (вбудовані)</string>
-    <string name="icon_pack_help">1. Установіть набір піктограм Android (.apk).\n2. Поверніться сюди й виберіть установлений набір.\n\nДля створення власного набору виберіть програми та призначте піктограми в Renkin, потім зберіть і встановіть набір.</string>
-    <string name="icon_pack_choose">Вибрати встановлений набір</string>
-    <string name="icon_pack_add">Як додати набір (.apk)</string>
+    <string name="icon_pack_default">Lawnicons (типовий)</string>
+    <string name="icon_pack_help">У Renkin виберіть програми, призначте піктограми та створіть файл .apk.</string>
+    <string name="icon_pack_add">Додавання набору піктограм</string>
+    <string name="icon_pack_create">Створити власний набір</string>
+    <string name="icon_pack_install">Установити набір (.apk)</string>
+    <string name="icon_pack_install_failed">Не вдалося відкрити цей APK</string>
+    <string name="icon_pack_step_install">Виберіть файл .apk кнопкою «Установити набір». Android попросить підтвердити встановлення.</string>
+    <string name="icon_pack_step_choose">Після встановлення торкніться назви набору в списку.</string>
 </resources><!-- Ukrainian -->

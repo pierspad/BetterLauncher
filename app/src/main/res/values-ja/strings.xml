@@ -410,8 +410,12 @@
     <string name="folder_show_apps_only_in_group">アプリをこのグループ内にのみ表示</string>
     <string name="remove">削除</string>
     <string name="icon_pack">アイコンパック</string>
-    <string name="icon_pack_default">Lawnicons（内蔵）</string>
-    <string name="icon_pack_help">1. Androidアイコンパック（.apk）をインストールします。\n2. ここに戻ってインストール済みパックを選びます。\n\n自作するには、Renkinでアプリを選び、アイコンを割り当ててからパックを作成してインストールします。</string>
-    <string name="icon_pack_choose">インストール済みパックを選択</string>
-    <string name="icon_pack_add">パックの追加方法（.apk）</string>
+    <string name="icon_pack_default">Lawnicons (デフォルト)</string>
+    <string name="icon_pack_help">Renkinでアプリを選び、アイコンを割り当てて.apkファイルを作成します。</string>
+    <string name="icon_pack_add">アイコンパックの追加</string>
+    <string name="icon_pack_create">自分のパックを作成</string>
+    <string name="icon_pack_install">パックをインストール（.apk）</string>
+    <string name="icon_pack_install_failed">このAPKを開けませんでした</string>
+    <string name="icon_pack_step_install">「パックをインストール」で.apkファイルを選びます。Androidでインストールの確認が求められます。</string>
+    <string name="icon_pack_step_choose">インストール後、一覧でパック名をタップしてください。</string>
 </resources> <!-- Japanese -->

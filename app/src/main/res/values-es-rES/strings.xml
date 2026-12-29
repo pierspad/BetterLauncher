@@ -411,8 +411,12 @@ Para eliminarlo debe ser ≤ 2</string>
     <string name="folder_show_apps_only_in_group">Mostrar las aplicaciones solo en este grupo</string>
     <string name="remove">Quitar</string>
     <string name="icon_pack">Paquete de iconos</string>
-    <string name="icon_pack_default">Lawnicons (integrados)</string>
-    <string name="icon_pack_help">1. Instala un paquete de iconos Android (.apk).\n2. Vuelve aquí y elige el paquete instalado.\n\nPara crear uno, usa Renkin para elegir las apps, asignar iconos y crear e instalar el paquete.</string>
-    <string name="icon_pack_choose">Elegir paquete instalado</string>
-    <string name="icon_pack_add">Cómo añadir un paquete (.apk)</string>
+    <string name="icon_pack_default">Lawnicons (predeterminado)</string>
+    <string name="icon_pack_help">En Renkin, elige las apps, asigna sus iconos y crea el archivo .apk.</string>
+    <string name="icon_pack_add">Añadir un paquete de iconos</string>
+    <string name="icon_pack_create">Crea tu propio paquete</string>
+    <string name="icon_pack_install">Instalar paquete (.apk)</string>
+    <string name="icon_pack_install_failed">No se pudo abrir este APK</string>
+    <string name="icon_pack_step_install">Elige un archivo .apk con «Instalar paquete». Android te pedirá que confirmes la instalación.</string>
+    <string name="icon_pack_step_choose">Tras instalarlo, toca el nombre del paquete en la lista.</string>
 </resources><!-- Spanish -->

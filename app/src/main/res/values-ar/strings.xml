@@ -409,8 +409,12 @@
     <string name="folder_show_apps_only_in_group">إظهار التطبيقات داخل هذه المجموعة فقط</string>
     <string name="remove">إزالة</string>
     <string name="icon_pack">حزمة الأيقونات</string>
-    <string name="icon_pack_default">Lawnicons (مدمجة)</string>
-    <string name="icon_pack_help">1. ثبّت حزمة أيقونات Android (.apk).\n2. عُد إلى هنا واختر الحزمة المثبّتة.\n\nلإنشاء حزمة، استخدم Renkin لاختيار التطبيقات وتعيين أيقوناتها، ثم أنشئ الحزمة وثبّتها.</string>
-    <string name="icon_pack_choose">اختيار حزمة مثبّتة</string>
-    <string name="icon_pack_add">كيفية إضافة حزمة (.apk)</string>
+    <string name="icon_pack_default">Lawnicons (الافتراضي)</string>
+    <string name="icon_pack_help">في Renkin، اختر التطبيقات وعيّن أيقوناتها ثم أنشئ ملف .apk.</string>
+    <string name="icon_pack_add">إضافة حزمة أيقونات</string>
+    <string name="icon_pack_create">إنشاء حزمة خاصة بك</string>
+    <string name="icon_pack_install">تثبيت حزمة (.apk)</string>
+    <string name="icon_pack_install_failed">تعذر فتح ملف APK هذا</string>
+    <string name="icon_pack_step_install">اختر ملف .apk عبر «تثبيت حزمة». سيطلب Android تأكيد التثبيت.</string>
+    <string name="icon_pack_step_choose">بعد التثبيت، اضغط على اسم الحزمة في القائمة.</string>
 </resources>

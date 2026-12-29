@@ -2,10 +2,17 @@
 
 [Guida in italiano: installazione, creazione e associazione delle icone](icon-packs.it.md)
 
-Open **Settings → Icons → Choose installed pack** and select an installed Android icon pack.
-**How to add a pack (.apk)** opens short installation steps and the Renkin creation guide on GitHub.
-Select **Lawnicons (built-in)** to restore the previous behavior. Install the APK
-exported by your icon editor first; importing individual SVG files is not needed.
+Tap **Settings → Icons → Icon pack: name**. The fixed-size selector shows the
+installed packs in a scrollable list. Tap a pack to apply it. Its two fixed footer
+actions open **Renkin · GitHub** to create a pack, or **Install pack (.apk)** to
+choose an APK with Android's file picker. The information icon opens a styled,
+step-by-step guide.
+
+APK installation is handed to Android. On Android 8 and later, Android may first
+ask you to allow BetterLauncher as an installation source. Installation still
+requires confirmation in the system installer; the launcher never installs in
+the background. The list refreshes when you return, including after cancellation.
+Select **Lawnicons (default)** to restore the default set.
 
 The selected pack takes priority for app icons on Home and in the drawer. An
 unmapped app falls back to the built-in Lawnicons in monochrome mode, then to the

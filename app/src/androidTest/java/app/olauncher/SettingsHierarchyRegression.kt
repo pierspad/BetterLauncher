@@ -56,7 +56,7 @@ fun runAttachedSettingsHierarchyRegression(instrumentation: android.app.Instrume
                     group.createAccessibilityNodeInfo()?.recycle()
                 }
                 verify(root)
-                for (id in listOf(R.id.reorderItems, R.id.iconPack, R.id.iconPackHelp, R.id.switchDrawerIcons, R.id.swipeLeftApp, R.id.homeOpacitySeekBar)) {
+                for (id in listOf(R.id.reorderItems, R.id.iconPack, R.id.switchDrawerIcons, R.id.swipeLeftApp, R.id.homeOpacitySeekBar)) {
                     val control = root.findViewById<View>(id)
                     val body = control.parent as ViewGroup
                     check(body.isAttachedToWindow) { "Inline setting was detached: $id" }
@@ -70,11 +70,9 @@ fun runAttachedSettingsHierarchyRegression(instrumentation: android.app.Instrume
                     val title = root.findViewWithTag<android.widget.TextView>(tag)
                     check((title.parent as ViewGroup).childCount == 1) { "Expanded section still has a collapse button: $tag" }
                 }
-                val choose = root.findViewById<android.widget.Button>(R.id.iconPack)
-                val help = root.findViewById<android.widget.Button>(R.id.iconPackHelp)
-                check(choose.text == choose.context.getString(R.string.icon_pack_choose))
-                check(help.text == help.context.getString(R.string.icon_pack_add))
-                check(choose.isClickable && help.isClickable)
+                val pack = root.findViewById<android.widget.TextView>(R.id.iconPack)
+                check(pack.isClickable && pack.isFocusable)
+                check(pack.compoundDrawablesRelative[0] != null) { "Icon pack row must have a monochrome icon" }
                 check(root.findViewById<android.widget.TextView>(R.id.fontAppearanceRow).compoundDrawablesRelative[2] == null)
                 root.addFocusables(arrayListOf(), View.FOCUS_FORWARD)
                 val editor = root.findViewById<EditText>(R.id.settingsSearch)

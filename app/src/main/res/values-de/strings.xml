@@ -411,8 +411,12 @@ Zum Entfernen muss er ≤ 2 sein</string>
     <string name="folder_show_apps_only_in_group">Apps nur in dieser Gruppe anzeigen</string>
     <string name="remove">Entfernen</string>
     <string name="icon_pack">Symbolpaket</string>
-    <string name="icon_pack_default">Lawnicons (integriert)</string>
-    <string name="icon_pack_help">1. Installiere ein Android-Symbolpaket (.apk).\n2. Kehre hierher zurück und wähle das installierte Paket.\n\nZum Erstellen kannst du in Renkin Apps auswählen, Symbole zuweisen und das Paket erstellen und installieren.</string>
-    <string name="icon_pack_choose">Installiertes Paket auswählen</string>
-    <string name="icon_pack_add">Paket hinzufügen (.apk)</string>
+    <string name="icon_pack_default">Lawnicons (Standard)</string>
+    <string name="icon_pack_help">Wähle in Renkin Apps aus, weise ihre Symbole zu und erstelle die .apk-Datei.</string>
+    <string name="icon_pack_add">Symbolpaket hinzufügen</string>
+    <string name="icon_pack_create">Eigenes Paket erstellen</string>
+    <string name="icon_pack_install">Paket installieren (.apk)</string>
+    <string name="icon_pack_install_failed">Diese APK konnte nicht geöffnet werden</string>
+    <string name="icon_pack_step_install">Wähle mit „Paket installieren“ eine .apk-Datei aus. Android bittet dich, die Installation zu bestätigen.</string>
+    <string name="icon_pack_step_choose">Tippe nach der Installation auf den Paketnamen in der Liste.</string>
 </resources>

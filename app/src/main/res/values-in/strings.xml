@@ -410,7 +410,11 @@ Untuk menghapus harus ≤ 2</string>
     <string name="remove">Hapus</string>
     <string name="icon_pack">Paket ikon</string>
     <string name="icon_pack_default">Lawnicons (bawaan)</string>
-    <string name="icon_pack_help">1. Instal paket ikon Android (.apk).\n2. Kembali ke sini dan pilih paket terinstal.\n\nUntuk membuatnya, gunakan Renkin untuk memilih aplikasi, menetapkan ikon, lalu membuat dan menginstal paket.</string>
-    <string name="icon_pack_choose">Pilih paket terinstal</string>
-    <string name="icon_pack_add">Cara menambahkan paket (.apk)</string>
+    <string name="icon_pack_help">Di Renkin, pilih aplikasi, tetapkan ikonnya, lalu buat berkas .apk.</string>
+    <string name="icon_pack_add">Tambahkan paket ikon</string>
+    <string name="icon_pack_create">Buat paket sendiri</string>
+    <string name="icon_pack_install">Instal paket (.apk)</string>
+    <string name="icon_pack_install_failed">Tidak dapat membuka APK ini</string>
+    <string name="icon_pack_step_install">Pilih berkas .apk melalui “Instal paket”. Android akan meminta konfirmasi instalasi.</string>
+    <string name="icon_pack_step_choose">Setelah instalasi, ketuk nama paket dalam daftar.</string>
 </resources><!-- Indonesian -->
