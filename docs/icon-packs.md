@@ -51,10 +51,14 @@ regressions exercise actual SVG rendering and an installed fixture icon pack.
 
 ## Validation
 
-The debug build and Android test APK compile successfully, and Android lint has
-no new findings relative to the existing baseline. The 38 Python and 4 Node
-tests pass. All 15 Android regression groups pass on the connected phone,
-including a real installed fixture pack, activity-specific caching, monochrome
-and colorful rendering, backup round trips and portrait/landscape settings
-controls. The test APK is removed after this verification so it does not appear
-as an icon pack during manual review.
+Verified on 2026-12-29 against the current implementation using an Android 10
+(API 29) emulator: the debug app and test APK compile, Android lint reports no new
+findings against the existing baseline, all 38 Python and 4 Node tests pass, and
+all 15 Android regression groups pass.
+
+The Android suite covers an installed fixture pack, activity-specific caching,
+monochrome/colorful rendering, backup round trips and portrait/landscape settings
+controls. Dialog checks exercise 24 language/region configurations at 100% and
+200% text scale, including RTL, fixed footers and scrolling. Italian and Arabic
+rendered previews were also visually reviewed. The fixture APK is removed after
+verification so it does not appear among selectable packs during manual review.

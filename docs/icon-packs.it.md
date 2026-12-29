@@ -52,3 +52,11 @@ Il supporto attuale legge le associazioni standard `appfilter.xml`. Maschere,
 composizione di sfondi e icone dinamiche di calendario/orologio non sono incluse.
 I simboli dei preferiti scelti manualmente e le immagini delle scorciatoie restano
 indipendenti dal pacchetto.
+
+## Verifica del 29 dicembre 2026
+
+Build debug, lint, 38 test Python, 4 test Node e tutti i 15 gruppi di regressione
+Android sono passati sull’emulatore Android 10 (API 29). Il dialogo è verificato in
+24 configurazioni linguistiche, anche RTL, con testo al 100% e al 200%, sia in
+verticale sia in orizzontale. Sono state controllate anche le anteprime renderizzate
+in italiano e arabo.
