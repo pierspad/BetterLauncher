@@ -1,3 +1,10 @@
+## [1.15.2](https://github.com/pierspad/BetterLauncher/compare/v1.15.1...v1.15.2) (2026-12-29)
+
+### Bug Fixes
+
+* align icon pack help title with the reading direction ([3ad36d6](https://github.com/pierspad/BetterLauncher/commit/3ad36d678c4840a3b994c6dff2f083471c29bd51))
+* make icon pack help immediate and preserve back navigation ([0992dad](https://github.com/pierspad/BetterLauncher/commit/0992dad882d1e474e0bc267c227e2daf935a9c79))
+
 ## [1.15.1](https://github.com/pierspad/BetterLauncher/compare/v1.15.0...v1.15.1) (2026-12-29)
 
 ### Bug Fixes
