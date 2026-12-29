@@ -4,8 +4,10 @@
 
 Tap **Settings → Icons → Icon pack: name**. The fixed-size selector shows the
 installed packs in a scrollable list. Tap a pack to apply it. Its fixed footer
-action opens **Renkin · GitHub** to create a pack. The information icon opens a
-styled, step-by-step guide.
+action opens **Renkin · GitHub** to create a pack. The information icon switches
+to a prepared help panel in the same window, without reloading the pack list.
+The top Back arrow and Android Back restore the list and its scroll position.
+Tapping outside either panel closes the entire dialog.
 
 Install icon packs from an app store or by opening an `.apk` file on your device
 (for example from your browser or file manager). The app does not include an
@@ -51,8 +53,8 @@ regressions exercise actual SVG rendering and an installed fixture icon pack.
 
 ## Validation
 
-Verified on 2026-12-29 against the current implementation using an Android 10
-(API 29) emulator: the debug app and test APK compile, Android lint reports no new
+Verified on 2026-12-29 against the current implementation using the connected
+Android 14 (API 34) phone: the debug app and test APK compile, Android lint reports no new
 findings against the existing baseline, all 38 Python and 4 Node tests pass, and
 all 15 Android regression groups pass.
 

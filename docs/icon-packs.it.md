@@ -15,7 +15,9 @@ installato.
 4. Torna in BetterLauncher e scegli il pacchetto nella lista aggiornata.
 
 La lista scorre, mentre il pulsante **Renkin · GitHub** resta visibile in basso.
-L’icona informazioni nell’intestazione apre una breve guida. Per tornare alle
+L’icona informazioni mostra subito la guida nella stessa finestra. La freccia
+Indietro in alto e il tasto Indietro di Android riportano alla lista, conservandone
+la posizione. Un tocco fuori dal dialogo lo chiude completamente. Per tornare alle
 icone predefinite, seleziona **Lawnicons (predefinito)**.
 Se vuoi conservare i colori del pacchetto, attiva **Usa le icone colorate**;
 altrimenti le icone associate vengono colorate come il testo del launcher.
@@ -56,7 +58,7 @@ indipendenti dal pacchetto.
 ## Verifica del 29 dicembre 2026
 
 Build debug, lint, 38 test Python, 4 test Node e tutti i 15 gruppi di regressione
-Android sono passati sull’emulatore Android 10 (API 29). Il dialogo è verificato in
+Android sono passati sul telefono Android 14 (API 34). Il dialogo è verificato in
 24 configurazioni linguistiche, anche RTL, con testo al 100% e al 200%, sia in
 verticale sia in orizzontale. Sono state controllate anche le anteprime renderizzate
 in italiano e arabo.

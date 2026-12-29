@@ -632,10 +632,6 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
         requireContext().openUrl("https://github.com/renkindevbugs/Renkin#readme")
     }
 
-    private fun showIconPackHelp() {
-        iconPackDialog = IconPackDialogs.help(requireContext(), ::openIconPackCreator).also { it.show() }
-    }
-
     private fun chooseIconPack() {
         if (iconPackDialog?.isShowing == true) return
         binding.iconPack.isEnabled = false
@@ -656,8 +652,7 @@ class SettingsFragment : Fragment(), View.OnClickListener, View.OnLongClickListe
             if (_binding == null) return@launch
             val dialog = IconPackDialogs.chooser(context, initialPacks, prefs.iconPackPackage,
                 onSelected = onSelected,
-                onCreate = ::openIconPackCreator,
-                onHelp = ::showIconPackHelp).also { it.show() }
+                onCreate = ::openIconPackCreator).also { it.show() }
             iconPackDialog = dialog
             if (!InstalledIconPacks.hasCachedAvailable()) {
                 val appContext = context.applicationContext

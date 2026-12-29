@@ -11,7 +11,11 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.Window
+import android.widget.FrameLayout
 import android.widget.RadioGroup
+import androidx.activity.ComponentDialog
+import androidx.activity.addCallback
+import androidx.core.view.doOnPreDraw
 import android.widget.TextView
 import androidx.appcompat.widget.AppCompatRadioButton
 import androidx.core.view.ViewCompat
@@ -20,7 +24,7 @@ import app.olauncher.databinding.DialogIconPackHelpBinding
 import app.olauncher.databinding.DialogIconPackPickerBinding
 
 internal object IconPackDialogs {
-    private fun style(context: Context, root: View, title: TextView, scroll: View, actions: List<TextView>): Dialog {
+    private fun preparePanel(context: Context, root: View, title: TextView, scroll: View, actions: List<TextView>) {
         fun fonts(view: View) {
             if (view is TextView) FontHelper.applyTo(view)
             if (view is ViewGroup) for (i in 0 until view.childCount) fonts(view.getChildAt(i))
@@ -39,7 +43,11 @@ internal object IconPackDialogs {
                 (action.layoutParams as? ViewGroup.MarginLayoutParams)?.topMargin = 4.dpToPx()
             }
         }
-        return Dialog(context).apply {
+    }
+
+    private fun dialog(context: Context, root: View, onBack: () -> Boolean): Dialog {
+        return ComponentDialog(context).apply {
+            onBackPressedDispatcher.addCallback { if (!onBack()) cancel() }
             requestWindowFeature(Window.FEATURE_NO_TITLE)
             setContentView(root)
             setCanceledOnTouchOutside(true)
@@ -103,23 +111,45 @@ internal object IconPackDialogs {
     }
 
     fun chooser(context: Context, packs: List<InstalledIconPacks.Pack>, selected: String,
-                onSelected: (String) -> Unit, onCreate: () -> Unit,
-                onHelp: () -> Unit): Dialog {
+                onSelected: (String) -> Unit, onCreate: () -> Unit): Dialog {
         val content = DialogIconPackPickerBinding.inflate(LayoutInflater.from(context))
-        val dialog = style(context, content.root, content.packTitle, content.packScroll,
-            listOf(content.packGithub))
+        preparePanel(context, content.root, content.packTitle, content.packScroll, listOf(content.packGithub))
+        val host = FrameLayout(context).apply {
+            addView(content.root, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+        }
+        var help: DialogIconPackHelpBinding? = null
+        fun showChooser() {
+            help?.root?.visibility = View.GONE
+            content.root.visibility = View.VISIBLE
+            content.packHelp.requestFocus()
+        }
+        val dialog = dialog(context, host) {
+            if (help?.root?.visibility == View.VISIBLE) { showChooser(); true } else false
+        }
+        fun prepareHelp(): DialogIconPackHelpBinding = help ?: run {
+            val page = DialogIconPackHelpBinding.inflate(LayoutInflater.from(context))
+            preparePanel(context, page.root, page.packHelpTitle, page.packHelpScroll, listOf(page.packHelpGithub))
+            page.root.visibility = View.GONE
+            page.packHelpBack.setOnClickListener { showChooser() }
+            page.packHelpGithub.setOnClickListener { dialog.dismiss(); onCreate() }
+            host.addView(page.root, ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT)
+            ViewCompat.setAccessibilityPaneTitle(page.root, context.getString(R.string.icon_pack_add))
+            help = page
+            page
+        }
         populateOptions(dialog, content.packOptions, packs, selected, onSelected)
         content.packGithub.setOnClickListener { dialog.dismiss(); onCreate() }
-        content.packHelp.setOnClickListener { dialog.dismiss(); onHelp() }
-        return dialog
-    }
-
-    fun help(context: Context, onCreate: () -> Unit): Dialog {
-        val content = DialogIconPackHelpBinding.inflate(LayoutInflater.from(context))
-        val dialog = style(context, content.root, content.packHelpTitle, content.packHelpScroll,
-            listOf(content.packHelpGithub, content.packHelpClose))
-        content.packHelpGithub.setOnClickListener { dialog.dismiss(); onCreate() }
-        content.packHelpClose.setOnClickListener { dialog.dismiss() }
+        content.packHelp.setOnClickListener {
+            val page = prepareHelp()
+            content.root.visibility = View.GONE
+            page.root.visibility = View.VISIBLE
+            page.packHelpBack.requestFocus()
+        }
+        // Prepare after the chooser's first frame. The information tap then only
+        // swaps panels: no APK discovery, inflation or window transition.
+        content.root.doOnPreDraw {
+            content.root.post { if (dialog.isShowing) prepareHelp() }
+        }
         return dialog
     }
 }

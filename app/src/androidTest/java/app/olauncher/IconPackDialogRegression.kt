@@ -10,6 +10,8 @@ import android.view.ContextThemeWrapper
 import android.view.View
 import android.view.ViewGroup
 import android.widget.TextView
+import android.view.MotionEvent
+import androidx.activity.ComponentDialog
 import androidx.appcompat.widget.AppCompatRadioButton
 import androidx.core.widget.NestedScrollView
 import app.olauncher.helper.IconPackDialogs
@@ -59,20 +61,26 @@ fun runIconPackDialogRegression(instrumentation: Instrumentation) {
                 val context = ContextThemeWrapper(activity.createConfigurationContext(config), R.style.AppTheme)
                 var selected: String? = null
                 var githubCount = 0
-                var helpCount = 0
                 val picker = IconPackDialogs.chooser(context, packs, "", { selected = it },
-                    { githubCount++ }, { helpCount++ }).apply { create() }
-                val help = IconPackDialogs.help(context) {}.apply { create() }
+                    { githubCount++ }).apply { create() }
+                val window = picker.window
+                picker.findViewById<View>(R.id.packHelp)!!.performClick()
+                val preparedHelp = picker.findViewById<View>(R.id.packHelpSurface)!!
+                picker.findViewById<View>(R.id.packHelpBack)!!.performClick()
                 try {
                     val width = (minOf(380, config.screenWidthDp - 32) * context.resources.displayMetrics.density).toInt()
                     val height = (minOf(560, config.screenHeightDp - 32) * context.resources.displayMetrics.density).toInt()
                     for ((dialog, rootId, scrollId, actions) in listOf(
                         Quad(picker, R.id.packSurface, R.id.packScroll, listOf(R.id.packGithub)),
-                        Quad(help, R.id.packHelpSurface, R.id.packHelpScroll, listOf(R.id.packHelpGithub, R.id.packHelpClose)),
+                        Quad(picker, R.id.packHelpSurface, R.id.packHelpScroll, listOf(R.id.packHelpGithub)),
                     )) {
                         check(dialog.window?.attributes?.gravity == android.view.Gravity.CENTER) {
                             "Dialog must be centered vertically"
                         }
+                        if (rootId == R.id.packHelpSurface) picker.findViewById<View>(R.id.packHelp)!!.performClick()
+                        else picker.findViewById<View>(R.id.packHelpBack)!!.performClick()
+                        check(picker.window === window) { "Info must reuse the chooser window" }
+                        check(picker.findViewById<View>(R.id.packHelpSurface) === preparedHelp) { "Help must be reused" }
                         val root = dialog.findViewById<ViewGroup>(rootId)!!
                         root.layoutDirection = config.layoutDirection
                         root.measure(View.MeasureSpec.makeMeasureSpec(width, View.MeasureSpec.EXACTLY),
@@ -89,7 +97,7 @@ fun runIconPackDialogRegression(instrumentation: Instrumentation) {
                                 "Footer clipped: $language $scale landscape=$landscape $bounds"
                             }
                             check(action.isClickable && action.layout.height <= action.height - action.compoundPaddingTop - action.compoundPaddingBottom)
-                            if (id != R.id.packHelpClose) check(action.compoundDrawablesRelative[0] != null)
+                            check(action.compoundDrawablesRelative[0] != null)
                             action.top
                         }
                         scroll.scrollTo(0, scroll.getChildAt(0).height)
@@ -104,6 +112,16 @@ fun runIconPackDialogRegression(instrumentation: Instrumentation) {
                             image.recycle()
                         }
                     }
+                    val back = picker.findViewById<android.widget.ImageButton>(R.id.packHelpBack)!!
+                    check(back.drawable != null && back.contentDescription == context.getString(R.string.dialog_back))
+                    back.performClick()
+                    val packScroll = picker.findViewById<NestedScrollView>(R.id.packScroll)!!
+                    packScroll.scrollTo(0, packScroll.getChildAt(0).height)
+                    val savedScroll = packScroll.scrollY
+                    picker.findViewById<View>(R.id.packHelp)!!.performClick()
+                    (picker as ComponentDialog).onBackPressedDispatcher.onBackPressed()
+                    check(preparedHelp.visibility == View.GONE && picker.findViewById<View>(R.id.packSurface)!!.visibility == View.VISIBLE)
+                    check(packScroll.scrollY == savedScroll) { "Back must preserve the pack list position" }
                     val options = picker.findViewById<android.widget.RadioGroup>(R.id.packOptions)!!
                     val defaultRow = options.getChildAt(0) as AppCompatRadioButton
                     check(defaultRow.isChecked)
@@ -112,11 +130,46 @@ fun runIconPackDialogRegression(instrumentation: Instrumentation) {
                     options.getChildAt(1).performClick()
                     check(selected == "pack.0")
                     picker.findViewById<View>(R.id.packGithub)!!.performClick()
-                    picker.findViewById<View>(R.id.packHelp)!!.performClick()
-                    check(githubCount == 1 && helpCount == 1)
-                } finally { picker.dismiss(); help.dismiss() }
+                    check(githubCount == 1)
+                } finally { picker.dismiss() }
             }
         }
+        lateinit var shown: android.app.Dialog
+        main {
+            shown = IconPackDialogs.chooser(activity, emptyList(), "", {}, {}).apply { show() }
+        }
+        try {
+            var prepared = false
+            for (attempt in 0 until 50) {
+                instrumentation.waitForIdleSync()
+                main { prepared = shown.findViewById<View>(R.id.packHelpSurface) != null }
+                if (prepared) break
+                android.os.SystemClock.sleep(20)
+            }
+            check(prepared) { "Help must be prepared after the chooser's first frame" }
+            main {
+                val window = shown.window
+                val initialSize = window!!.attributes.width to window.attributes.height
+                val start = android.os.SystemClock.uptimeMillis()
+                shown.findViewById<View>(R.id.packHelp)!!.performClick()
+                val elapsed = android.os.SystemClock.uptimeMillis() - start
+                instrumentation.sendStatus(0, android.os.Bundle().apply {
+                    putString("stream", "Icon pack info panel swap: ${elapsed}ms\n")
+                })
+                check(shown.isShowing && shown.window === window)
+                check(initialSize == (window.attributes.width to window.attributes.height))
+                shown.findViewById<View>(R.id.packHelpBack)!!.performClick()
+                check(shown.isShowing && shown.findViewById<View>(R.id.packSurface)!!.visibility == View.VISIBLE)
+                shown.findViewById<View>(R.id.packHelp)!!.performClick()
+                (shown as ComponentDialog).onBackPressedDispatcher.onBackPressed()
+                check(shown.isShowing && shown.findViewById<View>(R.id.packSurface)!!.visibility == View.VISIBLE)
+                shown.findViewById<View>(R.id.packHelp)!!.performClick()
+                val now = android.os.SystemClock.uptimeMillis()
+                val outside = MotionEvent.obtain(now, now, MotionEvent.ACTION_OUTSIDE, -1f, -1f, 0)
+                try { shown.onTouchEvent(outside) } finally { outside.recycle() }
+                check(!shown.isShowing) { "Tapping outside help must close the entire dialog" }
+            }
+        } finally { main { shown.dismiss() } }
     } finally { main { activity.finish() }; instrumentation.waitForIdleSync() }
 }
 

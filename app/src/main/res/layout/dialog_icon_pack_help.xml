@@ -4,10 +4,17 @@
     android:id="@+id/packHelpSurface" android:layout_width="match_parent" android:layout_height="match_parent"
     android:orientation="vertical" android:background="@drawable/rounded_dialog_surface"
     android:padding="20dp">
-    <androidx.appcompat.widget.AppCompatTextView android:id="@+id/packHelpTitle" style="@style/TextSectionTitle"
-        android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:text="@string/icon_pack_add" android:textSize="20sp" android:drawablePadding="12dp" android:gravity="center_vertical"
-        app:drawableStartCompat="@drawable/ic_icon_pack" app:drawableTint="?attr/primaryColor" />
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:orientation="horizontal" android:gravity="center_vertical">
+        <androidx.appcompat.widget.AppCompatImageButton android:id="@+id/packHelpBack"
+            android:layout_width="48dp" android:layout_height="48dp" android:layout_marginEnd="4dp"
+            android:background="?attr/selectableItemBackgroundBorderless" android:padding="12dp"
+            android:contentDescription="@string/dialog_back" app:srcCompat="@drawable/ic_arrow_back"
+            app:tint="?attr/primaryColor" />
+        <androidx.appcompat.widget.AppCompatTextView android:id="@+id/packHelpTitle" style="@style/TextSectionTitle"
+            android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+            android:text="@string/icon_pack_add" android:textSize="20sp" android:gravity="center_vertical" />
+    </LinearLayout>
     <androidx.core.widget.NestedScrollView android:id="@+id/packHelpScroll"
         android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
         android:layout_marginTop="16dp" android:paddingStart="0dp" android:paddingEnd="10dp" android:scrollbarStyle="outsideOverlay"
@@ -35,7 +42,4 @@
         android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp"
         android:text="@string/icon_pack_creator" android:drawablePadding="12dp"
         app:drawableStartCompat="@drawable/ic_github" app:drawableTint="@color/dialogActionText" />
-    <TextView android:id="@+id/packHelpClose" style="@style/DialogSecondaryAction"
-        android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp"
-        android:text="@string/close" />
 </LinearLayout>
