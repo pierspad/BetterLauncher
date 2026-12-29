@@ -1,3 +1,19 @@
+## [1.15.0](https://github.com/pierspad/BetterLauncher/compare/v1.14.1...v1.15.0) (2026-12-29)
+
+### Features
+
+* add group-only drawer visibility and harden drawer actions ([349d873](https://github.com/pierspad/BetterLauncher/commit/349d8731b5d1f4d85689951daf474d446819a044))
+* add styled icon pack picker dialog and APK installer ([d2444e9](https://github.com/pierspad/BetterLauncher/commit/d2444e911a90be5e64043d0b8bcd398c9d20bff8))
+* support installed icon packs with guided setup ([6666a11](https://github.com/pierspad/BetterLauncher/commit/6666a1174ff5253eb044395e2a37f96948a15025))
+
+### Bug Fixes
+
+* add paddingStart for RTL symmetry in icon pack dialogs ([f5ab254](https://github.com/pierspad/BetterLauncher/commit/f5ab254d89245793534ef1d03f2f4012bdbb68f0))
+* clarify group unlock choices and correct translations ([f486aeb](https://github.com/pierspad/BetterLauncher/commit/f486aeb99fd5e14471ee27df74f281c12bac0369))
+* polish icon pack dialog speed, centering, icons and actions ([28cfac4](https://github.com/pierspad/BetterLauncher/commit/28cfac46d25630522eaef2f9c92a625d77623cfa))
+* port upstream gesture and usage session corrections ([9896217](https://github.com/pierspad/BetterLauncher/commit/9896217121fe2fcaa4b2262fbcc1e3be8de12455))
+* refresh bundled Lawnicons artwork and mappings ([6f241c4](https://github.com/pierspad/BetterLauncher/commit/6f241c4860b083523f3599cf65056e97e87f5b33))
+
 ## [1.14.1](https://github.com/pierspad/BetterLauncher/compare/v1.14.0...v1.14.1) (2026-12-14)
 
 ### Bug Fixes
